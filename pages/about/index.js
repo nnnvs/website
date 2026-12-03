@@ -27,21 +27,21 @@ const About = () => {
                   </div>
                   <div className={styles.info}>
                      <div>
-                     I'm currently working on LLMs as a Principal Data Scientist at Capital One. 
-                     Previously, I did my Master's in Computer Science at {''}
-                     <a href="https://cims.nyu.edu/">
-                        NYU
-                     </a>{''}.
+                        I'm currently based out of NYC and working as an MLE at Meta.
+                        Previously, I did my Master's in Computer Science at {''}
+                        <a href="https://cims.nyu.edu/">
+                           NYU Courant
+                        </a>{''}. These days, as a side project I'm working on finding new exo-planets from the vast space data!
                      </div>
                      <div>
-                        Before that I've worked at {''}
+                        Previously, I've worked at Capital One, {''}
                         <a href="https://www.joveo.com/">
                            Joveo
                         </a>{''} and {''}
                         <a href="https://www.here.com/">
                            HERE Technologies
                         </a>{''}, where I have independently
-                        initiated and driven several research & development projects in Data Sciences & Backend Engineering.
+                        initiated and driven several research & development projects in ML & Backend Engineering.
                      </div>
                      <div>
                         As a Deep Learning enthusiast, I try to work out an keep a hang of what’s going on
@@ -107,7 +107,7 @@ const About = () => {
                   </div>
                   <div className={styles.info}>
                      <div>
-                        All views contained herein are my own and do not represent the views of my employers or any affiliate. Last updated - Dec 2023.
+                        All views contained herein are my own and do not represent the views of my employers or any affiliate. Last updated - Dec 2026.
                      </div>
                   </div>
                </div>

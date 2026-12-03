@@ -17,12 +17,6 @@ const Navigation = () => {
             </Link>
 
 
-            {''}<a key={0}
-               className={cx(styles.right)}
-               href="https://drive.google.com/file/d/1Vb6AM1phHvjrVF7sj8uyRM4MOx3meUs9/view?usp=sharing">
-               Resume
-            </a>{''}
-
             {pages.map((x, i) => (
 
                <Link

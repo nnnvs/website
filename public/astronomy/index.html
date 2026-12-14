@@ -120,7 +120,7 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 1580px;
+    min-width: 1780px;
   }
   thead th {
     position: sticky;
@@ -188,8 +188,10 @@
   .fu-updated { background: var(--amber-bg); color: var(--amber-fg); border: 1px solid rgba(245,158,11,0.42); }
   .fu-none { background: var(--slate-bg); color: var(--muted); border: 1px solid rgba(148,163,184,0.28); }
   .verdict-note { margin-top: 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
-  .confirm-note, .followup-note { font-size: 0.81rem; color: var(--muted); line-height: 1.45; }
-  .confirm-note strong, .followup-note strong { color: var(--text); }
+  .val-na { background: var(--slate-bg); color: var(--slate-fg); border: 1px solid rgba(148,163,184,0.32); }
+  .val-halted { background: var(--red-bg); color: var(--red-fg); border: 1px solid rgba(239,68,68,0.38); }
+  .confirm-note, .followup-note, .val-note { font-size: 0.80rem; color: var(--muted); line-height: 1.45; }
+  .confirm-note strong, .followup-note strong, .val-note strong { color: var(--text); }
   .followup-note a { color: var(--accent); text-decoration: none; font-weight: 600; }
   .followup-note a:hover { text-decoration: underline; }
   .links a {
@@ -202,15 +204,16 @@
   }
   .links a:hover { text-decoration: underline; }
   .links .status-line { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
-  .col-obj { width: 11%; }
-  .col-eli5 { width: 14%; }
-  .col-how { width: 13%; }
-  .col-novel-method { width: 12%; }
-  .col-truly { width: 9%; }
-  .col-confirm { width: 13%; }
-  .col-followup { width: 11%; }
-  .col-uploaded { width: 8%; }
-  .col-links { width: 9%; }
+  .col-obj { width: 10%; }
+  .col-what { width: 13%; }
+  .col-how { width: 12%; }
+  .col-novel-method { width: 10%; }
+  .col-truly { width: 8%; }
+  .col-validation { width: 12%; }
+  .col-confirm { width: 11%; }
+  .col-followup { width: 9%; }
+  .col-uploaded { width: 7%; }
+  .col-links { width: 8%; }
   .sort-select {
     background: var(--panel);
     color: var(--text);
@@ -226,7 +229,6 @@
   thead th.sortable { cursor: pointer; user-select: none; }
   thead th.sortable:hover { color: #fff; background: #16213d; }
   .sort-ind { margin-left: 4px; font-size: 0.8rem; color: var(--accent); }
-  .col-uploaded { width: 9%; }
   .uploaded-main { font-weight: 700; color: #fff; font-size: 0.82rem; white-space: nowrap; }
   .uploaded-sub { font-size: 0.74rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; white-space: nowrap; }
   .uploaded-upd { font-size: 0.73rem; color: var(--amber-fg); margin-top: 4px; }
@@ -264,18 +266,18 @@
   <header>
     <div>
       <h1>Astronomy Discovery Ledger</h1>
-      <p class="subtitle">Plain-English guide to every object, how we found it, what was genuinely novel, verification &amp; confirmation roadmap, SkyDex peer-review follow-ups, and live SkyDex, Zenodo &amp; MPC links. Updated 2026-12-12 (61 ledger entries across NASA Roman First-Light, JWST VENUS, Gaia DR4 SIP-CRN ML, unWISE, DECam, TESS &amp; OGLE — all live on SkyDex, Zenodo Preprints #1&ndash;#20, and the IAU MPC).</p>
+      <p class="subtitle">Plain-English guide to every object, how we found it, what was genuinely novel, TRICERATOPS &amp; validation metrics, confirmation roadmap, SkyDex peer-review follow-ups, and live SkyDex, Zenodo &amp; MPC links. Updated 2026-12-13 (62 cataloged rows across Gaia DR4 SIP-CRN ML, NASA Roman First-Light, JWST VENUS, unWISE, DECam, TESS &amp; OGLE &mdash; 45 SkyDex cards / 70 objects, Zenodo Preprints #1&ndash;#21, and the IAU MPC).</p>
     </div>
     <div class="private-badge"><a href="https://orcid.org/0009-0007-9457-0096" target="_blank" style="color:inherit;text-decoration:none;">Unlisted Research Log &middot; ORCID 0009-0007-9457-0096</a></div>
   </header>
 
   <div class="stats">
-    <div class="stat-card"><div class="stat-num">44 Live Merged</div><div class="stat-lbl">SkyDex Findings (+2 live visual follow-up cards: <code>#578</code>, <code>#579</code> = <strong>46 merged SkyDex PRs!</strong>)</div></div>
-    <div class="stat-card"><div class="stat-num">20 Published DOIs</div><div class="stat-lbl">Independently Refereed Zenodo Preprints (<code>#1&ndash;#20</code>, incl. <code>#17</code> Roman <code>25127269</code>, <code>#18 v2</code> JWST <code>25131462</code>, <code>#19</code> SIP-CRN <code>25128058</code>, <code>#20</code> unWISE <code>25134107</code>)</div></div>
+    <div class="stat-card"><div class="stat-num">45 Live SkyDex Cards (70 Objects)</div><div class="stat-lbl">45 live merged cards incl. Wave 4 PR <code>#1413</code> (<code>batch_count: 25</code> = <strong>70 total SkyDex objects</strong>) + 2 visual follow-ups (<code>#578</code>, <code>#579</code>)</div></div>
+    <div class="stat-card"><div class="stat-num">21 Published DOIs</div><div class="stat-lbl">Independently Refereed Zenodo Preprints (<code>#1&ndash;#21</code>, incl. <code>#21</code> Wave 4 SIP-CRN 25-Orbit Catalog <code>25173801</code>, <code>#19</code> SIP-CRN <code>25128058</code>, <code>#18 v2</code> JWST <code>25131462</code>)</div></div>
     <div class="stat-card"><div class="stat-num">11 MPC Submissions</div><div class="stat-lbl"><strong>8/8 MPC ADES Precoveries Accepted (<code>42</code> unique MPC obsIDs!)</strong> + 3 ITF linkages (ID API)</div></div>
-    <div class="stat-card"><div class="stat-num">Multi-Mission Frontier</div><div class="stat-lbl">Roman First-Light (<code>#781&ndash;#783</code>), SIP-CRN ML (<code>#794/#796/#797</code>), JWST VENUS (<code>#826&ndash;#828</code>) + <code>unWISE</code> 14-yr census</div></div>
-    <div class="stat-card"><div class="stat-num">4 / 6 Scorecard Pass</div><div class="stat-lbl">4 DR4 dark remnants SURVIVE R1+R3 (<code>@rpinho</code>); 2 audited &amp; updated + 2 long-period orbits live</div></div>
-    <div class="stat-card"><div class="stat-num">15 Kills &amp; Clean Nulls</div><div class="stat-lbl">Forensic refutations + benchmarked all-sky censuses (incl. Roman falsifications &amp; 414-star <code>unWISE</code> Y-dwarf census)</div></div>
+    <div class="stat-card"><div class="stat-num">Wave 4 Blind ML Live</div><div class="stat-lbl">Frozen <code>SIP-CRN</code> scaled blind from 3 &rarr; <strong>28 verified Gaia DR4 <code>nss=0</code> orbits</strong> (<code>PR #1413</code>, <code>16</code> Platinum + <code>9</code> Gold) + Roman, JWST VENUS &amp; <code>unWISE</code></div></div>
+    <div class="stat-card"><div class="stat-num">62 Cataloged Rows</div><div class="stat-lbl">2 dynamically confirmed 3D exoplanets (<code>LP 768-113 b</code>, <code>HIP 64443 b</code>), 5 TRICERATOPS-vetted transiting candidates, 4/6 dark-remnant scorecard passes</div></div>
+    <div class="stat-card"><div class="stat-num">15 Kills &amp; Clean Nulls</div><div class="stat-lbl">Forensic refutations + benchmarked all-sky censuses (incl. Wave 4 10/35 red-team culls, Roman falsifications &amp; 414-star <code>unWISE</code> Y-dwarf census)</div></div>
   </div>
 
   <div class="controls">
@@ -304,10 +306,11 @@
       <thead>
         <tr>
           <th class="col-obj">Discovery</th>
-          <th class="col-eli5">What Is It?</th>
+          <th class="col-what">What Is It?</th>
           <th class="col-how">How We Found It</th>
           <th class="col-novel-method">Did We Do Something Novel?</th>
           <th class="col-truly">Truly Novel &amp; Status</th>
+          <th class="col-validation">TRICERATOPS &amp; Validation</th>
           <th class="col-confirm">Verified or Confirmed? (How to Confirm)</th>
           <th class="col-followup">SkyDex Follow-Ups &amp; Outcome</th>
           <th class="col-uploaded sortable" id="th-uploaded" title="Click to sort by SkyDex upload time">Uploaded to SkyDex <span class="sort-ind" id="sort-ind">&#8645;</span></th>
@@ -315,8 +318,41 @@
         </tr>
       </thead>
       <tbody>
-
-        <tr data-cat="jwst" data-idx="1" data-uploaded="2026-12-12T18:15:10Z">
+        <tr data-cat="mlorbit" data-idx="1" data-uploaded="2026-12-14T02:43:01Z">
+          <td>
+            <div class="obj-name">SIP-CRN Wave 4 Blind Catalog (25 New Gaia DR4 Orbits)</div>
+            <div class="obj-sub">batch_count: 25 &middot; 16 PLATINUM + 9 GOLD &middot; 28 Total SIP-CRN Orbits</div>
+            <span class="tag t-mlorbit">SIP-CRN Wave 4 (25 Orbits)</span>
+          </td>
+          <td>Blind scale-up of our frozen Preprint #19 <code>SIP-CRN</code> physics-informed ML model across <strong><code>758,492</code> Gaia DR4 Golden Sample stars</strong> (<code>11/12</code> HEALPix faces, Face 5 absent), uncovering <strong>25 brand-new, 100% unclaimed <code>non_single_star = 0</code> binary orbits</strong> (<code>&Delta;BIC<sub>ast</sub> = 100.9&ndash;308.8</code>, <code>&chi;&sup2;<sub>&nu;</sub> = 0.65&ndash;2.96</code>, <code>P = 81.4&ndash;1151.3 d</code>, <code>e = 0.015&ndash;0.848</code>), including 2 flagship 3D Joint Astrometry+RVS binaries (<code>Gaia DR4 6774562867873303040</code> <code>&Delta;BIC<sub>joint</sub> = 323.6</code>, <code>M<sub>2</sub> = 0.619 M<sub>&odot;</sub></code> around an <code>R = 9.31 R<sub>&odot;</sub></code> RGB giant [optically degenerate K-dwarf <code>&#8467; = 0.29%</code> vs WD]; <code>6170523890043734912</code> <code>&Delta;BIC<sub>joint</sub> = 146.1</code>, <code>&kappa;<sub>phot</sub> = 0.785</code>, <code>&#8467; = 8.3%</code> luminous K/M dwarf), 1 modest-RVS eccentric binary (<code>6784455483225348992</code>, <code>e = 0.711</code>), and 4 Shahaf AMRF Class II WD-or-triple candidates.</td>
+          <td>Bit-for-bit verified (<code>0.00e+00</code>) Parquet <code>OffsetIndex</code> HTTP <code>Range:</code> slicer on ESA&rsquo;s static CDN (<code>1.9225 GB</code> total, <code>3.5&ndash;3.9 MB/star</code>) + empirical <code>ipd_gof_harmonic_amplitude &lt; 0.25</code> pre-filter + frozen Preprint #19 <code>SIP-CRN</code> weights (zero retraining!) + 8-gate profiled-REML vetting + brutal 3-auditor red-team audit (culled 10/35: 5 hierarchical triples + 5 parallax degeneracies including a <code>53 M<sub>Jup</sub></code> substellar candidate; fixed 3 pipeline bugs; <code>0/500</code> null permutation false positives; <code>0/25</code> prior claims across 66 Gaia tables, SIMBAD, VizieR, NEA, SkyDex, Zenodo, arXiv).</td>
+          <td><strong>Yes.</strong> Blind zero-retraining validation of <code>SIP-CRN</code> scaling from 3 to 28 verified orbits + Parquet <code>OffsetIndex</code> CDN page-slicer + zero-dependency stdlib verifier (<code>python3 -I verify.py</code>).</td>
+          <td><span class="tag v-yes">YES &mdash; 100% Novel (25/25 Unclaimed)</span><div class="verdict-note">25/25 unclaimed Gaia DR4 <code>nss = 0</code> binary orbits (<code>16</code> Platinum + <code>9</code> Gold). Batch PR <code>#1413</code> (<code>batch_count: 25</code>) &amp; Zenodo Preprint #21 (<code>25173801</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Astrometric/SB1 Orbits</span>
+            <div class="val-note"><strong>Red-Team Verified 25/25; 0/500 Null.</strong> Non-exoplanet Gaia DR4 binary orbit catalog (3-auditor audit culled 10/35 impostors).</div>
+          </td>
+          <td>
+            <span class="status-pill st-confirmed">Red-Team Verified (16 Platinum, 9 Gold)</span>
+            <div class="confirm-note">Red-team verified (<code>16</code> Platinum, <code>9</code> Gold; 2 flagship 3D Joint Ast+RVS orbits; 100% stdlib reproducible); UV/high-res spectroscopy follow-up breaks RGB-giant K-dwarf vs WD degeneracy and Class II WD-vs-triple degeneracy.</div>
+          </td>
+          <td>
+            <span class="status-pill fu-survives">PR Audit: APPROVE</span>
+            <div class="followup-note">Batch catalog <a href="https://github.com/macrogrants/skydex/pull/1413" target="_blank">PR #1413</a> (<code>batch_count: 25</code>) &mdash; passed SkyDex CI, <code>check_finding.py --offline</code>, <code>check_pr_policy.py</code>, and independent PR audit (<strong>VERDICT: APPROVE</strong>), <strong>MERGED LIVE</strong> at <code>2026-12-14T02:43Z</code>.</div>
+          </td>
+          <td>
+            <div class="uploaded-main">Dec 13, 2026</div>
+            <div class="uploaded-sub">2026-12-14 02:43 UTC &middot; MERGED #1413 (batch: 25)</div>
+          </td>
+          <td class="links">
+            <a href="https://skydex.org/sip-crn-gaia-dr4-25-orbits" target="_blank">SkyDex Card (batch: 25)</a><br/>
+            <a href="https://github.com/macrogrants/skydex/pull/1413" target="_blank">SkyDex PR #1413</a><br/>
+            <a href="https://doi.org/10.5281/zenodo.25173801" target="_blank">Zenodo 25173801 (Preprint #21)</a><br/>
+            <a href="https://doi.org/10.5281/zenodo.25128058" target="_blank">Zenodo 25128058 (Preprint #19)</a>
+            <div class="status-line">PR #1413 &middot; Concept 25173800</div>
+          </td>
+        </tr>
+        <tr data-cat="jwst" data-idx="2" data-uploaded="2026-12-12T18:15:10Z">
           <td>
             <div class="obj-name">JWST-VENUS-LRD2</div>
             <div class="obj-sub">MACSJ1931-2635 &middot; z<sub>phot</sub> &approx; 6.5&ndash;8.0 &middot; F444W = 23.51</div>
@@ -326,6 +362,10 @@
           <td>Mined public JWST Cycle 4 VENUS (<code>GO-6882</code>) NIRCam imaging using our lean HTTP byte-range <code>i2d</code>/<code>cal</code> 4-dither pipeline (<code>1.405 GB</code> total download), verifying both the compact red LRD core (<code>F444W = 23.51</code>) and its resolved <code>0.204&Prime;</code> blue UV companion across <code>4/4</code> unique Stage-2 <code>*_cal.fits</code> dithers free of cosmic rays or detector artifacts.</td>
           <td><strong>Yes.</strong> Truly novel unclaimed JWST Cycle 4 high-z discovery powered by an HTTP byte-range <code>i2d</code>/<code>cal</code> 4-dither pipeline (<code>1.405 GB</code> total) that vets individual Stage-2 dithers directly without bulk mosaic downloads.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Truly novel unclaimed JWST VENUS discovery. Live on SkyDex (<code>PR #826</code>) &amp; Zenodo Preprint #18 v2 (<code>25131462</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Extragalactic</span>
+            <div class="val-note">Non-exoplanet JWST high-z galaxy / AGN candidate.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 4/4 Dithers &mdash; Needs NIRSpec</span>
             <div class="confirm-note">Verified across <code>4/4</code> unique Stage-2 <code>*_cal.fits</code> dithers (<code>0.204&Prime;</code> pair, <code>F090W</code>-dropout); <strong>JWST <code>NIRSpec</code> spectroscopy</strong> pins the exact redshift (<code>z &approx; 6.5&ndash;8.0</code>) and tests for broad Balmer AGN emission.</div>
@@ -345,8 +385,7 @@
             <div class="status-line">Merged (#826) &middot; Concept 25128907</div>
           </td>
         </tr>
-
-        <tr data-cat="jwst" data-idx="2" data-uploaded="2026-12-12T18:16:25Z">
+        <tr data-cat="jwst" data-idx="3" data-uploaded="2026-12-12T18:16:25Z">
           <td>
             <div class="obj-name">JWST-VENUS-LRD1</div>
             <div class="obj-sub">MACSJ0308+2645 &middot; F444W = 23.41 (202&sigma;) &middot; z &lt; 6.5</div>
@@ -356,6 +395,10 @@
           <td>Detected in public JWST Cycle 4 VENUS (<code>GO-6882</code>) via our HTTP byte-range <code>i2d</code>/<code>cal</code> pipeline, proving point-like morphology (<code>F444W PSF = 1.003</code>, <code>202&sigma;</code>), rock-solid <code>4/4</code> clean Stage-2 dither repeatability (<code>std = 0.008 mag</code>), and rigorous <code>F090W</code> aperture vetting (<code>4.4&sigma;</code> capping <code>z &lt; 6.5</code>).</td>
           <td><strong>Yes.</strong> Truly novel unclaimed JWST Cycle 4 ultra-bright LRD/obscured AGN discovery with <code>0.008 mag</code> 4-dither repeatability and honest <code>4.4&sigma; F090W</code> redshift capping (<code>z &lt; 6.5</code>) instead of overclaiming <code>z &gt; 7</code>.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Truly novel unclaimed JWST VENUS discovery. Live on SkyDex (<code>PR #827</code>) &amp; Zenodo Preprint #18 v2 (<code>25131462</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Extragalactic</span>
+            <div class="val-note">Non-exoplanet JWST high-z galaxy / AGN candidate.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 202&sigma; (4/4 Dithers) &mdash; Needs NIRSpec</span>
             <div class="confirm-note"><code>202&sigma;</code> point source (<code>F444W PSF = 1.003</code>, <code>4/4</code> dithers <code>std = 0.008 mag</code>); <strong>JWST <code>NIRSpec</code> spectroscopy</strong> directly measures broad AGN lines and confirms its <code>z &lt; 6.5</code> redshift.</div>
@@ -375,8 +418,7 @@
             <div class="status-line">Merged (#827) &middot; Concept 25128907</div>
           </td>
         </tr>
-
-        <tr data-cat="jwst" data-idx="3" data-uploaded="2026-12-12T18:18:05Z">
+        <tr data-cat="jwst" data-idx="4" data-uploaded="2026-12-12T18:18:05Z">
           <td>
             <div class="obj-name">JWST-VENUS-EELG1</div>
             <div class="obj-sub">RXCJ0911+1746 &middot; z<sub>phot</sub> = 2.70&ndash;3.43 &middot; +1.61 mag F200W</div>
@@ -386,6 +428,10 @@
           <td>Found in public JWST Cycle 4 VENUS (<code>GO-6882</code>) via our HTTP byte-range <code>i2d</code>/<code>cal</code> pipeline (<code>4/4</code> clean Stage-2 dithers), showing an overwhelming <code>+1.61 mag</code> <code>F200W</code> jump (<strong><code>&Delta;&chi;&sup2; = 583.7</code></strong> at 4% flux floor / <strong><code>392.5&ndash;393.5</code></strong> at 5% floor) plus a resolved <code>0.22&Prime;</code> SW companion knot.</td>
           <td><strong>Yes.</strong> Truly novel unclaimed JWST Cycle 4 extreme emission-line galaxy/AGN + interacting <code>0.22&Prime;</code> SW knot verified across <code>4/4</code> Stage-2 dithers and stress-tested at both 4% and 5% photometric error floors.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Truly novel unclaimed JWST VENUS discovery. Live on SkyDex (<code>PR #828</code>) &amp; Zenodo Preprint #18 v2 (<code>25131462</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Extragalactic</span>
+            <div class="val-note">Non-exoplanet JWST high-z galaxy / AGN candidate.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 4/4 Dithers &mdash; Needs NIRSpec</span>
             <div class="confirm-note"><code>4/4</code> clean Stage-2 dithers (<code>&Delta;&chi;&sup2; = 583.7</code> at 4% floor / <code>392.5&ndash;393.5</code> at 5% floor); <strong>JWST <code>NIRSpec</code></strong> measures exact <code>[O III]+H&beta;</code> equivalent width and confirms whether the <code>0.22&Prime;</code> SW knot is a physical merger companion.</div>
@@ -405,8 +451,7 @@
             <div class="status-line">Merged (#828) &middot; Concept 25128907</div>
           </td>
         </tr>
-
-        <tr data-cat="mlorbit" data-idx="4" data-uploaded="2026-12-12T15:42:13Z">
+        <tr data-cat="mlorbit" data-idx="5" data-uploaded="2026-12-12T15:42:13Z">
           <td>
             <div class="obj-name">TYC 2439-790-1</div>
             <div class="obj-sub">Gaia DR4 938460494596462336 &middot; e = 0.9394 &middot; P = 270.63 d</div>
@@ -416,6 +461,10 @@
           <td>Trained our novel physics-informed neural network (<strong><code>SIP-CRN</code></strong>, <code>97.0%</code> Recall@1%FPR, <code>100%</code> real impostor rejection) on Gaia DR4 <code>non_single_star = 0</code> epoch astrometry; surfaced <code>TYC 2439-790-1</code> and solved its joint 3D astrometric + RVS orbit, collapsing along-scan RMS by <strong><code>4.2&times;</code></strong> (<strong><code>&Delta;BIC<sub>tot</sub> = +221.0</code></strong>).</td>
           <td><strong>Yes (Novel Physics-Informed ML + Discovery!).</strong> Invented <strong><code>SIP-CRN</code></strong> (<code>97.0%</code> Recall@1%FPR, <code>100%</code> real impostor rejection) to rescue extreme-eccentricity <code>nss = 0</code> binaries that Gaia DPAC's standard solver drops.</td>
           <td><span class="tag v-yes">YES &mdash; Discovery + Novel ML</span><div class="verdict-note">Unclaimed <code>nss = 0</code> extreme-eccentricity binary + novel <code>SIP-CRN</code> method. Live on SkyDex (<code>PR #794</code>) &amp; Zenodo Preprint #19 (<code>25128058</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Astrometric Binary</span>
+            <div class="val-note">Non-exoplanet Gaia DR4 <code>nss=0</code> binary orbit.</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Verified 3D Orbit &mdash; Needs Periastron RV</span>
             <div class="confirm-note">Joint DR4 astrometry + RVS collapses AL RMS <code>4.2&times;</code> (<code>&Delta;BIC<sub>tot</sub> = +221.0</code>); targeted spectroscopy across periastron distinguishes an M/K dwarf from a white dwarf companion.</div>
@@ -435,8 +484,7 @@
             <div class="status-line">Merged (#794) &middot; Concept 25128057</div>
           </td>
         </tr>
-
-        <tr data-cat="mlorbit" data-idx="5" data-uploaded="2026-12-12T15:43:27Z">
+        <tr data-cat="mlorbit" data-idx="6" data-uploaded="2026-12-12T15:43:27Z">
           <td>
             <div class="obj-name">HD 162635</div>
             <div class="obj-sub">Gaia DR4 4036779189683557376 &middot; P = 2407.9 d &middot; e = 0.449</div>
@@ -446,6 +494,10 @@
           <td>Flagged out of Gaia DR4 <code>non_single_star = 0</code> stars by <strong><code>SIP-CRN</code></strong>; Keplerian modeling of raw DR4 epoch astrometry collapsed AL RMS by <strong><code>9.9&times;</code></strong> (<strong><code>&Delta;BIC<sub>ast</sub> = +258.3</code></strong>), locking the 6.6-yr orbit and removing the <code>-0.153 mas</code> parallax bias in DR4's single-star fit.</td>
           <td><strong>Yes (Novel Physics-Informed ML + Discovery!).</strong> Unclaimed massive-star binary discovered in <code>nss = 0</code> by <strong><code>SIP-CRN</code></strong>, demonstrating how unmodeled multi-year orbits inject systematic parallax biases (<code>-0.153 mas</code>) into Gaia DR4.</td>
           <td><span class="tag v-yes">YES &mdash; Discovery + Novel ML</span><div class="verdict-note">Unclaimed <code>nss = 0</code> B3/B4V binary + novel <code>SIP-CRN</code> method. Live on SkyDex (<code>PR #796</code>) &amp; Zenodo Preprint #19 (<code>25128058</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Astrometric Binary</span>
+            <div class="val-note">Non-exoplanet Gaia DR4 <code>nss=0</code> binary orbit.</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Verified Astrometric Orbit &mdash; Needs RV/AO</span>
             <div class="confirm-note"><code>9.9&times;</code> AL RMS collapse (<code>&Delta;BIC<sub>ast</sub> = +258.3</code>, fixes <code>-0.153 mas</code> DR4 parallax bias); spectroscopy or speckle/interferometric imaging resolves companion mass and luminosity.</div>
@@ -465,8 +517,7 @@
             <div class="status-line">Merged (#796) &middot; Concept 25128057</div>
           </td>
         </tr>
-
-        <tr data-cat="mlorbit" data-idx="6" data-uploaded="2026-12-12T15:44:58Z">
+        <tr data-cat="mlorbit" data-idx="7" data-uploaded="2026-12-12T15:44:58Z">
           <td>
             <div class="obj-name">TYC 734-755-1</div>
             <div class="obj-sub">Gaia DR4 3329486655345254656 &middot; P &gt; 4500 d &middot; M<sub>2</sub> &ge; 1.28 M<sub>&odot;</sub></div>
@@ -476,6 +527,10 @@
           <td>Identified among Gaia DR4 <code>non_single_star = 0</code> stars by <strong><code>SIP-CRN</code></strong>; nonlinear orbital fitting collapsed AL astrometric RMS by <strong><code>9.4&times;</code></strong> (<strong><code>&Delta;BIC<sub>ast</sub> = +300.4</code></strong>), bounding a massive companion (<code>M<sub>2</sub> &ge; 1.28 M<sub>&odot;</sub></code>) on an honestly unpinned <code>P &gt; 4500 d</code> orbit.</td>
           <td><strong>Yes (Novel Physics-Informed ML + Discovery!).</strong> Unclaimed accelerating massive binary rescued from <code>nss = 0</code> by <strong><code>SIP-CRN</code></strong>, honestly reporting <code>P &gt; 4500 d</code> (unpinned) and <code>M<sub>2</sub> &ge; 1.28 M<sub>&odot;</sub></code> without overfitting period.</td>
           <td><span class="tag v-yes">YES &mdash; Discovery + Novel ML</span><div class="verdict-note">Unclaimed <code>nss = 0</code> accelerating binary + novel <code>SIP-CRN</code> method. Live on SkyDex (<code>PR #797</code>) &amp; Zenodo Preprint #19 (<code>25128058</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Astrometric Binary</span>
+            <div class="val-note">Non-exoplanet Gaia DR4 <code>nss=0</code> binary orbit.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Acceleration &mdash; Needs AO / RVs</span>
             <div class="confirm-note"><code>9.4&times;</code> AL RMS collapse (<code>&Delta;BIC<sub>ast</sub> = +300.4</code>); high-contrast AO imaging or multi-epoch RVs check whether the <code>M<sub>2</sub> &ge; 1.28 M<sub>&odot;</sub></code> companion is a normal star or a massive compact remnant.</div>
@@ -495,8 +550,7 @@
             <div class="status-line">Merged (#797) &middot; Concept 25128057</div>
           </td>
         </tr>
-
-        <tr data-cat="roman" data-idx="7" data-uploaded="2026-12-12T15:01:04Z">
+        <tr data-cat="roman" data-idx="8" data-uploaded="2026-12-12T15:01:04Z">
           <td>
             <div class="obj-name">Roman J033213.70-521622.3</div>
             <div class="obj-sub">Abell 3128 &middot; 66.56 mas/yr (28.9&sigma;) &middot; d &approx; 297 pc</div>
@@ -506,6 +560,10 @@
           <td>Combined NASA Roman WFI first-light <code>Abell 3128</code> astrometry (raw <strong><code>F106 SNR = 1,177.2</code></strong>) with archival DECam epochs and directly vetted raw AWS S3 pixels via HTTP byte-range chunked-LZ4 ASDF streaming, cleanly explaining its <code>F146</code> dropout as a nearby diffraction spike (<code>&lt; 0.2 mas</code> astrometric impact).</td>
           <td><strong>Yes.</strong> Truly novel unclaimed candidate from NASA Roman first-light WFI data, verified with an HTTP byte-range chunked-LZ4 AWS S3 raw ASDF pixel-vetting pipeline and diffraction-spike forensics.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Truly novel unclaimed Roman first-light thick-disk WD candidate. Live on SkyDex (<code>PR #781</code>) &amp; Zenodo Preprint #17 (<code>25127269</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet Roman First-Light cool white dwarf candidate.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 28.9&sigma; PM &mdash; Needs Spectrum</span>
             <div class="confirm-note">Raw Roman WFI <code>F106 SNR = 1,177.2</code>, <code>28.9&sigma;</code> PM (<code>66.56 mas/yr</code>), <code>H<sub>r</sub> = 21.56</code>, <code>&lt; 0.2 mas</code> spike impact; a low-resolution optical/NIR spectrum confirms cool DA/DC white dwarf atmosphere.</div>
@@ -525,8 +583,7 @@
             <div class="status-line">Merged (#781) &middot; Concept 25127268</div>
           </td>
         </tr>
-
-        <tr data-cat="roman" data-idx="8" data-uploaded="2026-12-12T15:02:44Z">
+        <tr data-cat="roman" data-idx="9" data-uploaded="2026-12-12T15:02:44Z">
           <td>
             <div class="obj-name">Roman J033008.07-524751.2</div>
             <div class="obj-sub">WISEA J033008.13-524751.5 &middot; 56.27 mas/yr (17.6&sigma;) &middot; M8&ndash;L0</div>
@@ -536,6 +593,10 @@
           <td>Detected in NASA Roman WFI first-light <code>Abell 3128</code> data (raw <strong><code>F106 SNR = 6,072.7</code></strong>, <code>F062 - F106 = +4.39</code>), locked to multi-epoch astrometry (<code>56.27 mas/yr</code>, <code>17.6&sigma;</code>), and verified directly in raw AWS S3 chunked-LZ4 ASDF pixel cutouts.</td>
           <td><strong>Yes.</strong> Unclassified NED IR source newly discovered as a moving <code>M8&ndash;L0</code> ultra-cool dwarf in NASA Roman first-light data with raw chunked-LZ4 ASDF pixel verification.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Truly novel unclaimed moving M8&ndash;L0 UCD discovery. Live on SkyDex (<code>PR #782</code>) &amp; Zenodo Preprint #17 (<code>25127269</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Non-Exoplanet</span>
+            <div class="val-note">Roman First-Light <code>M8&ndash;L0</code> ultra-cool dwarf candidate.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 17.6&sigma; PM &mdash; Needs NIR Spectrum</span>
             <div class="confirm-note">Raw Roman WFI <code>F106 SNR = 6,072.7</code>, <code>17.6&sigma;</code> PM, <code>F062 - F106 = +4.39</code>; a <strong>near-IR spectrum</strong> pins the exact <code>M8&ndash;L0</code> subtype and tests whether it lies below the H-burning limit.</div>
@@ -555,8 +616,7 @@
             <div class="status-line">Merged (#782) &middot; Concept 25127268</div>
           </td>
         </tr>
-
-        <tr data-cat="roman" data-idx="9" data-uploaded="2026-12-12T15:04:00Z">
+        <tr data-cat="roman" data-idx="10" data-uploaded="2026-12-12T15:04:00Z">
           <td>
             <div class="obj-name">Roman J033112.22-523809.1</div>
             <div class="obj-sub">Abell 3128 &middot; 39.15 mas/yr (11.9&sigma;) &middot; d &approx; 398 pc</div>
@@ -566,6 +626,10 @@
           <td>Recovered in NASA Roman WFI first-light <code>Abell 3128</code> observations (raw <strong><code>F106 SNR = 1,174.5</code></strong>), verified via multi-epoch astrometry (<code>39.15 mas/yr</code>, <code>11.9&sigma;</code>), 9-band blackbody fitting (<code>RMS = 0.053 mag</code>), and raw AWS S3 chunked-LZ4 ASDF pixel cutouts.</td>
           <td><strong>Yes.</strong> Truly novel unclaimed cool thick-disk white dwarf candidate discovered in NASA Roman first-light WFI imagery with 9-band blackbody confirmation (<code>0.053 mag</code> RMS) and raw ASDF pixel vetting.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Truly novel unclaimed Roman first-light thick-disk WD candidate. Live on SkyDex (<code>PR #783</code>) &amp; Zenodo Preprint #17 (<code>25127269</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet Roman First-Light cool white dwarf candidate.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 11.9&sigma; PM &mdash; Needs Spectrum</span>
             <div class="confirm-note">Raw Roman WFI <code>F106 SNR = 1,174.5</code>, <code>11.9&sigma;</code> PM (<code>39.15 mas/yr</code>), 9-band BB <code>RMS = 0.053 mag</code>; a low-resolution optical/NIR spectrum confirms DA/DC white dwarf classification.</div>
@@ -585,8 +649,7 @@
             <div class="status-line">Merged (#783) &middot; Concept 25127268</div>
           </td>
         </tr>
-
-        <tr data-cat="wd" data-idx="10" data-uploaded="2026-12-12T02:51:58Z">
+        <tr data-cat="wd" data-idx="11" data-uploaded="2026-12-12T02:51:58Z">
           <td>
             <div class="obj-name">Gaia DR4 3340527779312131584</div>
             <div class="obj-sub">LAMOST J054217.00+124950.5 &middot; 2.10 kpc &middot; P = 67.17 min</div>
@@ -596,6 +659,10 @@
           <td>Screened <code>91,515</code> Gaia DR4 blue compact stars in <code>vari_short_timescale</code> and locked <code>64</code> Gaia DR4 <code>G</code> transits with <code>155</code> clean ZTF frames (<code>67 g, 88 r</code>) across <strong>10.45 yr</strong> (<code>81,795</code> cycles): <code>0.258 mag</code> primary eclipse, <strong><code>19.0&sigma;</code></strong> secondary eclipse (<code>0.0764 mag</code>), <code>&gt;10&sigma;</code> reflection hump (<code>0.0489 mag</code>), zero odd&ndash;even asymmetry, and <strong><code>10/10</code> LOYO</strong> pass (<code>0</code> neighbors <code>&lt; 10&Prime;</code>).</td>
           <td><strong>Yes.</strong> Newly periodized and resolved as a double-eclipsing HW Vir at the extreme short-period edge (<code>67.17145 min</code>), bounding a brown-dwarf / hydrogen-burning-limit companion from Roche density (<code>&ge; 90.1 g/cm&sup3;</code>). Transparently cites prior static LAMOST DR5 <code>sdB</code> classification (<code>Lei+2019</code>) &amp; static DR3 AI flag (<code>Flag=4</code>, <code>Viscasillas V&aacute;zquez+2024</code>).</td>
           <td><span class="tag v-yes">YES &mdash; Newly Periodized</span><div class="verdict-note">Zero prior period or eclipse claims across 31 catalogs. Live on SkyDex (<code>PR #594</code>) &amp; Zenodo Preprint #13 (<code>25110421</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Photometrically Confirmed Orbit &mdash; Needs RVs</span>
             <div class="confirm-note">Photometrically confirmed double-eclipsing orbit (<code>10.45-yr</code> Gaia+ZTF phase lock, <code>10/10</code> LOYO, <code>19.0&sigma;</code> secondary eclipse); <strong>~2 hr of phase-resolved spectroscopy</strong> (<code>K<sub>1</sub> &sim; 54&ndash;90 km/s</code>) dynamically weighs the brown-dwarf companion.</div>
@@ -615,8 +682,7 @@
             <div class="status-line">Merged (#594) &middot; Concept 25110420</div>
           </td>
         </tr>
-
-        <tr data-cat="wd" data-idx="11" data-uploaded="2026-12-12T02:53:26Z">
+        <tr data-cat="wd" data-idx="12" data-uploaded="2026-12-12T02:53:26Z">
           <td>
             <div class="obj-name">Gaia DR4 3112602038233556736</div>
             <div class="obj-sub">TIC 33296787 &middot; 2.85 kpc &middot; P<sub>orb</sub> = 101.0 min</div>
@@ -626,6 +692,10 @@
           <td>Combined <code>72</code> Gaia DR4 <code>G</code> transits with <code>1,114</code> clean ZTF frames (<code>336 g, 753 r, 25 i</code>) over <code>11.09 yr</code> (<code>4,049.3 d</code>), breaking Gaia DR4's <code>87.44-min</code> scan-law alias (<code>3 f<sub>spin</sub></code>), proving 6-band achromaticity (<code>A<sub>zg</sub>/A<sub>zr</sub> = 1.033 &plusmn; 0.037</code>, <code>-8.0&sigma;</code> vs SX Phe; <code>R<sub>21</sub> = 0.015 &plusmn; 0.016</code>), measuring sign-matched tentative beaming (<code>-1.41 &plusmn; 0.52 mmag</code>), and cleaning 5 BP/RP prism outliers from a <code>4.46&Prime;</code> faint neighbor.</td>
           <td><strong>Yes.</strong> Rescued a <code>101-min</code> Type Ia progenitor analog from Gaia's <code>87.44-min</code> <code>3 f<sub>spin</sub></code> alias with an 11.1-yr dual-survey clock, 6-band achromaticity, and sign-matched tentative Doppler beaming in both Gaia &amp; ZTF.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">Zero prior period or variability claims across 31 catalogs. Live on SkyDex (<code>PR #595</code>) &amp; Zenodo Preprint #13 (<code>25110421</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Strong Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><code>11.1-yr</code> clock + <code>-8.0&sigma;</code> achromaticity; needs <strong>2&ndash;3 optical spectra spaced 50 min apart</strong> to catch the predicted <code>K<sub>1</sub> &sim; 300&ndash;400 km/s</code> velocity swing and rule out a rare sinusoidal pulsator.</div>
@@ -645,8 +715,7 @@
             <div class="status-line">Merged (#595) &middot; Concept 25110420</div>
           </td>
         </tr>
-
-        <tr data-cat="wd" data-idx="12" data-uploaded="2026-12-12T02:54:53Z">
+        <tr data-cat="wd" data-idx="13" data-uploaded="2026-12-12T02:54:53Z">
           <td>
             <div class="obj-name">Gaia DR4 495742648772328576</div>
             <div class="obj-sub">WDJ043355.50+680719.06 &middot; 198.7 pc &middot; P = 614.9 s</div>
@@ -656,6 +725,10 @@
           <td>Cross-matched <code>185</code> Gaia DR4 <code>G</code> transits (<code>2014&ndash;2019</code>, single-trial <code>FAP = 3.1&times;10<sup>-14</sup></code>) with <code>2,025</code> ZTF frames (<code>966 g, 1,059 r</code>; <code>2018&ndash;2025</code>, global <code>FAP = 1.1&times;10<sup>-13</sup></code>) over <code>11.13 yr</code>, overturning Gaia's <code>40.68-min</code> alias and revealing seasonal frequency/amplitude wandering (<code>51.8&ndash;100.3 mmag</code>).</td>
           <td><strong>Yes.</strong> First pulsation discovery and true <code>10.25-min</code> period rescue (fixing Gaia DR4's <code>40.68-min</code> alias) while rigorously proving incoherent cool-edge ZZ Ceti pulsations instead of claiming a fake ultra-compact binary.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">Zero prior pulsation or period claims across 31 catalogs. Live on SkyDex (<code>PR #596</code>) &amp; Zenodo Preprint #13 (<code>25110421</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Strongly Detected Pulsator</span>
             <div class="confirm-note"><code>11.1-yr</code> dual-survey detection (<code>8/8</code> ZTF seasons + <code>185</code> Gaia transits); a single <strong>2&ndash;3 hr continuous high-speed light curve</strong> resolves its full asteroseismic multiplet spectrum.</div>
@@ -675,8 +748,7 @@
             <div class="status-line">Merged (#596) &middot; Concept 25110420</div>
           </td>
         </tr>
-
-        <tr data-cat="microlens" data-idx="13" data-uploaded="2026-12-12T03:26:44Z">
+        <tr data-cat="microlens" data-idx="14" data-uploaded="2026-12-12T03:26:44Z">
           <td>
             <div class="obj-name">OGLE-2016-BLG-0357</div>
             <div class="obj-sub">Gaia DR4 4041238259061973504 &middot; &theta;<sub>E</sub> = 1.23 mas &middot; M<sub>L</sub> = 1.66&ndash;1.68 M<sub>&odot;</sub></div>
@@ -686,6 +758,10 @@
           <td>Joint OGLE-IV <code>I</code>-band + Gaia DR4 <code>EPOCH_ASTROMETRY</code>/<code>EPOCH_PHOTOMETRY</code> parallax-locked PSPL fit across <code>16,688</code> ground events + <code>1,359</code> DR4 events (blind-calibrated on <code>Izanamisia</code> to <code>0.4%</code>). Verified <code>0</code> neighbors <code>&lt; 2.9&Prime;</code>, beats static blend/VIM, acceleration, jerk, and Keplerian models, and confirmed by independent from-scratch audit (<code>5.27&sigma;</code>, <code>1.66 M<sub>&odot;</sub></code>).</td>
           <td><strong>Yes.</strong> First astrometric microlensing mass measurement (<code>1.66&ndash;1.68 M<sub>&odot;</sub></code>, <code>M<sub>3&sigma;</sub> = 0.76 M<sub>&odot;</sub></code>) of an unclaimed bulge lens with honest dust-extinction blend caveats rather than overclaiming an isolated dark remnant.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Unclaimed across Kaczmarek+2026 (28), Wyrzykowski+2026 (80), SIMBAD/arXiv/Zenodo/SkyDex. Live on SkyDex (<code>PR #602</code>) &amp; Zenodo Preprint #14 (<code>25110908</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Microlensing Lens</span>
+            <div class="val-note">Non-exoplanet astrometric microlensing lens.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 5.0&ndash;5.3&sigma; Mass &mdash; Needs AO/HST</span>
             <div class="confirm-note">Real <code>5.0&ndash;5.3&sigma;</code> astrometric lens mass (<code>0</code> neighbors <code>&lt; 2.9&Prime;</code>, beats blend/accel/Keplerian); <strong>high-resolution AO/HST imaging in <code>2026+</code></strong> (lens now <strong><code>&ge; 68 mas</code></strong> away from source!) will directly photograph it if it's a normal star, or confirm a dark NS/WD if nothing is there!</div>
@@ -705,8 +781,7 @@
             <div class="status-line">Merged (#602) &middot; Concept 25110907</div>
           </td>
         </tr>
-
-        <tr data-cat="microlens" data-idx="14" data-uploaded="2026-12-12T03:28:03Z">
+        <tr data-cat="microlens" data-idx="15" data-uploaded="2026-12-12T03:28:03Z">
           <td>
             <div class="obj-name">OGLE-2017-BLG-0127 / KMT-2017-BLG-0996</div>
             <div class="obj-sub">Gaia DR4 4043845025200783104 &middot; 2.27 kpc &middot; M<sub>L</sub> = 0.71&ndash;0.74 M<sub>&odot;</sub></div>
@@ -716,6 +791,10 @@
           <td>Systematically audited negative-<code>paczynski3</code> rows in <code>gaiadr4.vari_microlensing</code> with coupled OGLE-IV + Gaia DR4 photometry and raw <code>EPOCH_ASTROMETRY</code>, correcting the <code>&pi;<sub>E,N</sub></code> sign flip (<code>-0.842 &rarr; +1.372 &plusmn; 0.198 mas</code>, <code>6.9&sigma;</code>; <code>7.22&sigma;</code> with crowding jitter <code>red_chi2 = 3.22</code>) and confirming via independent audit (<code>0.71 M<sub>&odot;</sub></code>).</td>
           <td><strong>Yes (DPAC Pipeline Bug Rescue!).</strong> Proved Gaia DR4's negative-<code>&theta;<sub>E</sub></code> tail hides genuine high-significance lenses dropped by naive positive cuts, while transparently framing it as an ordinary K-dwarf/WD lens in a crowded field.</td>
           <td><span class="tag v-rescue">Novel Sign-Flip Rescue (Live)</span><div class="verdict-note">Zero prior astrometric mass claims. Live on SkyDex (<code>PR #604</code>) &amp; Zenodo Preprint #14 (<code>25110908</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Microlensing Lens</span>
+            <div class="val-note">Non-exoplanet astrometric microlensing lens.</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Verified 6.9&ndash;7.2&sigma; Lens Mass (Star/WD)</span>
             <div class="confirm-note">Real <code>6.9&ndash;7.2&sigma;</code> astrometric lens mass measurement (<code>0.71&ndash;0.74 M<sub>&odot;</sub></code> ordinary K-dwarf or C/O WD, not dark; explicitly models crowding jitter <code>red_chi2 = 3.22</code>).</div>
@@ -735,8 +814,7 @@
             <div class="status-line">Merged (#604) &middot; Concept 25110907</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="15" data-uploaded="2026-12-12T04:25:52Z">
+        <tr data-cat="planet" data-idx="16" data-uploaded="2026-12-12T04:25:52Z">
           <td>
             <div class="obj-name">HD 119638 b (HIP 67069 b)</div>
             <div class="obj-sub">Gaia DR4 3606091998132474752 &middot; 33.75 pc &middot; F8.5V</div>
@@ -746,6 +824,10 @@
           <td>Mined all <code>845</code> nearby (<code>d &le; 35.1 pc</code>) Gaia DR4 <code>nss_acceleration_astro</code> (<code>JerkColour</code>) stars missed by Gaia's <code>P &lt; 5.5 yr</code> closed-orbit tables; jointly fit <code>58</code> DR4 transits (<code>2&Delta;ln L = +23.4/+26.4</code>), <code>4.1&sigma;</code> Hipparcos&ndash;Gaia <code>pm_HG</code> (<code>&chi;&sup2;<sub>HG</sub> = 0.56&ndash;1.27</code>), and <code>45&ndash;48</code> HARPS/CORALIE RVs (<code>21 yr</code>; <code>&Delta;BIC = +43.4/+50.7</code>, node-breaking <code>+103.1/+111.6</code>, flat scan-angle <code>p = 0.87</code>, all activity <code>p &ge; 0.14</code>).</td>
           <td><strong>Yes.</strong> First bounded 3D mass &amp; orbit discovery of a true Solar-System Jupiter analog from Gaia DR4's non-orbital <code>nss_acceleration_astro</code> table + archival RVs, surviving <code>HARPS03</code>-only (<code>1.04 [0.89, 1.59] M<sub>J</sub></code>), LOTO/LOYO jackknives, and strict <code>ccd_proc_flags</code>/<code>colour_factor_al</code>.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Zero prior claims across NEA, Gaia DR4, WDS/SB9/ORB6, SIMBAD, arXiv, Zenodo, SkyDex. Live on SkyDex (<code>PR #628</code>) &amp; Zenodo Preprint #15 (<code>25111781</code>).</div></td>
+          <td>
+            <span class="status-pill st-candidate">Candidate &mdash; Bounded 3D Analog</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting). Bounded <code>1.07&ndash;2.08 M<sub>J</sub></code> (<code>P = 16&ndash;32 yr</code>), awaiting orbital closure for formal planet confirmation.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 3D Planet &mdash; Needs 2&ndash;4 RVs</span>
             <div class="confirm-note">Red-team approved (<code>APPROVE_WITH_CAVEATS</code>); <strong>2&ndash;4 ESPRESSO/HARPS RVs (<code>2026&ndash;2028</code>)</strong> immediately resolve the <code>e = 0.45</code> (<code>16 yr</code>, <code>1.07 M<sub>J</sub></code>) vs <code>e = 0.68</code> (<code>32 yr</code>, <code>2.08 M<sub>J</sub></code>) degeneracy.</div>
@@ -765,8 +847,7 @@
             <div class="status-line">Merged (#628) &middot; Concept 25111780</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="16" data-uploaded="2026-12-12T04:27:20Z">
+        <tr data-cat="planet" data-idx="17" data-uploaded="2026-12-12T04:27:20Z">
           <td>
             <div class="obj-name">HD 17230 b (HIP 12929 b / GJ 112.1 b)</div>
             <div class="obj-sub">Gaia DR4 25488745411919360 &middot; 16.16 pc &middot; K6V</div>
@@ -776,6 +857,10 @@
           <td>Joint REML fit of <code>64</code> Gaia DR4 transits (<code>2&Delta;ln L<sub>DR4</sub> = +14.1</code>), <code>5.6&sigma;</code> Hipparcos&ndash;Gaia <code>pm_HG</code> (<code>&chi;&sup2;<sub>HG</sub> = 0.03</code>), and <code>59</code> clean HIRES RVs (<code>18 yr</code>; <code>&Delta;BIC = +231.6</code>, node-breaking <code>+348.3</code>). Caught 7 sentinel <code>S-value &le; 0</code> rows in Trifonov+2025; OLS <code>S</code>-detrended RVs cleanly retain <code>79.7%</code> of the slope at <strong><code>11.1&sigma;</code></strong> (<code>&Delta;BIC = +184.6</code>).</td>
           <td><strong>Yes.</strong> First 3D dynamical mass &amp; inclination solution for Rosenthal+2021's uncharacterized RV drift, surviving <code>S</code>-value detrending at <code>11.1&sigma;</code> and staying strictly planetary (<code>&lt; 11 M<sub>J</sub></code>) even when tested to <code>P = 300 yr</code>.</td>
           <td><span class="tag v-rescue">Novel 3D Characterization (Live)</span><div class="verdict-note">Upgrades prior uncharacterized CLS Table 5 linear RV slope into a 3D planetary mass. Live on SkyDex (<code>PR #629</code>) &amp; Zenodo Preprint #15 (<code>25111781</code>).</div></td>
+          <td>
+            <span class="status-pill st-candidate">Candidate &mdash; Wide 3D Giant</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting). <code>4.1&ndash;11.0 M<sub>J</sub></code> (<code>P &ge; 45 yr</code> open arc), awaiting extended RV/direct imaging.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified 3D Planet &mdash; Needs AO/JWST</span>
             <div class="confirm-note">Red-team approved (<code>APPROVE_WITH_CAVEATS</code>); <strong>high-contrast AO/JWST direct imaging (<code>0.9&Prime;&ndash;1.3&Prime;</code>)</strong> (SPHERE/NIRC2/NIRCam) can directly photograph it or cap thermal emission <code>&lt; 5 M<sub>J</sub></code>.</div>
@@ -795,8 +880,7 @@
             <div class="status-line">Merged (#629) &middot; Concept 25111780</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="17" data-uploaded="2026-12-12T04:28:39Z">
+        <tr data-cat="planet" data-idx="18" data-uploaded="2026-12-12T04:28:39Z">
           <td>
             <div class="obj-name">BD-12 3458 B (HIP 56489 B)</div>
             <div class="obj-sub">Gaia DR4 3585205366015070080 &middot; 30.25 pc &middot; K7V</div>
@@ -806,6 +890,10 @@
           <td>Joint REML fit of <code>87</code> Gaia DR4 transits (<code>2&Delta;ln L<sub>DR4</sub> = +39.6</code>), <code>4.5&sigma;</code> Hipparcos&ndash;Gaia <code>pm_HG</code>, and <code>11</code> HARPS03 RVs (<code>8.0 yr</code>; <code>&Delta;BIC = +84.7</code>, node-breaking <code>+322.9</code>). Survives dropping the 2014 epoch, <code>H<sub>&alpha;</sub></code> detrending, and worst-transit jackknife across <code>P = 44&ndash;200 yr</code>.</td>
           <td><strong>Yes.</strong> Unclaimed nearby substellar companion discovery with honest <code>P = 200 yr</code> open-tail profiling rather than truncating at <code>P &le; 60&ndash;100 yr</code> to manufacture a fake <code>&lt; 13 M<sub>J</sub></code> cap.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Zero prior companion claims anywhere (<code>6.36&ndash;22.06 M<sub>J</sub></code>). Live on SkyDex (<code>PR #630</code>) &amp; Zenodo Preprint #15 (<code>25111781</code>).</div></td>
+          <td>
+            <span class="status-pill st-lowconf">No &mdash; Substellar / Planet&ndash;BD Boundary</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting). Dynamical masses extend into brown-dwarf regime (<code>16.8&ndash;54.1 M<sub>J</sub></code>).</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Companion &mdash; Needs 1&ndash;2 RVs</span>
             <div class="confirm-note"><strong>1&ndash;2 modern HARPS/ESPRESSO RVs</strong> (bridging the 12+ yr gap since 2014) immediately close orbital curvature and break the open-period planet vs brown-dwarf tail.</div>
@@ -825,8 +913,7 @@
             <div class="status-line">Merged (#630) &middot; Concept 25111780</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="18" data-uploaded="">
+        <tr data-cat="planet" data-idx="19" data-uploaded="">
           <td>
             <div class="obj-name">GJ 3634 B/c (CD-30 8858)</div>
             <div class="obj-sub">Gaia DR4 5452743423618768000 &middot; 20.38 pc &middot; M2.5V</div>
@@ -836,6 +923,10 @@
           <td>Simultaneously modeled known inner super-Earth <code>GJ 3634 b</code> + outer accelerator across <code>77</code> HARPS03 RVs (<code>4 yr</code>) + <code>99</code> Gaia DR4 transits with <code>colour_factor_al</code> (<code>2&Delta;ln L<sub>DR4</sub> = +44.8</code>, node-breaking <code>+118.0</code>, <code>&Delta;BIC = +204.7</code>). Survives PFOV/FFOV split, caustic-burst drop, and all <code>&plusmn;20&deg;</code> scan-angle wedges (residual <code>&rho;<sub>adj,CCD</sub> = 0.249</code> noted transparently).</td>
           <td><strong>Yes.</strong> First 3D outer companion discovery in the <code>GJ 3634</code> system + direct demonstration of Gaia DR4's <code>0.143 mas</code> M-dwarf <code>colour_factor_al</code> PFOV&ndash;FFOV jump (<code>&Delta;&chi;&sup2; = 616.5</code>).</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Preprint #15)</span><div class="verdict-note">Outer companion 100% unclaimed beyond known 2.65-d <code>GJ 3634 b</code>. Published live in Zenodo Preprint #15 (<code>25111781</code>); intentionally kept in Preprint #15 only (not SkyDex) due to residual <code>&rho;<sub>adj,CCD</sub> = 0.249</code> &amp; no <code>pm_HG</code>.</div></td>
+          <td>
+            <span class="status-pill st-lowconf">No &mdash; Substellar / Planet&ndash;BD Boundary</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting). Dynamical masses extend into brown-dwarf regime (<code>16.8&ndash;54.1 M<sub>J</sub></code>).</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Companion &mdash; Needs 1&ndash;2 RVs</span>
             <div class="confirm-note"><strong>1&ndash;2 modern HARPS/NIRPS/ESPRESSO RVs</strong> (12+ yr after HARPS03) immediately break the open <code>P = 120&ndash;200 yr</code> tail and separate a cold giant planet from a low-mass BD.</div>
@@ -853,8 +944,7 @@
             <div class="status-line">Zenodo Live &middot; Concept 25111780</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="19" data-uploaded="2026-12-12T04:30:09Z">
+        <tr data-cat="planet" data-idx="20" data-uploaded="2026-12-12T04:30:09Z">
           <td>
             <div class="obj-name">G 62-34 B (LTT 13881 B)</div>
             <div class="obj-sub">Gaia DR4 3715722687629983104 &middot; 23.04 pc &middot; M2.0V</div>
@@ -864,6 +954,10 @@
           <td>Joint REML fit of <code>54</code> Gaia DR4 transits with <code>colour_factor_al</code> (<code>2&Delta;ln L<sub>DR4</sub> = +172.6</code>, node-breaking <code>+245.2</code>, <code>&Delta;BIC = +174.0</code>) + <code>20</code> HARPS03 RVs (<code>4.94 yr</code>, zero activity correlation). Chromatic correction + extended <code>P = 200 yr</code> grid places the 95% CI at <code>13.73&ndash;54.06 M<sub>J</sub></code> (<code>6.1&ndash;65.6 M<sub>J</sub></code> raw).</td>
           <td><strong>Yes.</strong> Unclaimed nearby (<code>23.0 pc</code>) M-dwarf + brown-dwarf benchmark system from Gaia DR4 <code>nss_acceleration_astro</code>, proving why chromatic + <code>200 yr</code> grids prevent false planetary claims.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live)</span><div class="verdict-note">Zero prior companion claims anywhere (<code>13.7&ndash;54.1 M<sub>J</sub></code> brown dwarf). Live on SkyDex (<code>PR #631</code>) &amp; Zenodo Preprint #15 (<code>25111781</code>).</div></td>
+          <td>
+            <span class="status-pill st-lowconf">No &mdash; Substellar / Planet&ndash;BD Boundary</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting). Dynamical masses extend into brown-dwarf regime (<code>16.8&ndash;54.1 M<sub>J</sub></code>).</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Companion &mdash; Needs 1&ndash;2 RVs</span>
             <div class="confirm-note"><strong>1&ndash;2 modern HARPS/NIRPS/ESPRESSO RVs</strong> immediately close orbital curvature across the 12+ yr gap and pin down the exact brown-dwarf mass.</div>
@@ -883,8 +977,7 @@
             <div class="status-line">Merged (#631) &middot; Concept 25111780</div>
           </td>
         </tr>
-
-        <tr data-cat="dwarf" data-idx="20" data-uploaded="2026-12-12T04:54:29Z">
+        <tr data-cat="dwarf" data-idx="21" data-uploaded="2026-12-12T04:54:29Z">
           <td>
             <div class="obj-name">2015 KF172 (8-Opp Dwarf Planet)</div>
             <div class="obj-sub">K15KH2F &middot; a = 68.91 AU &middot; q = 38.07 AU &middot; r = 60.3 AU</div>
@@ -895,6 +988,10 @@
           <td>Recovered <strong>10 Gaia-DR3-aligned DECam precoveries</strong> spanning 6 previously missing oppositions (<code>2016&ndash;2023</code>), validated with <code>10/10</code> DR10 <code>TRANSIENT_EMPTY</code> cutouts, cold-start leave-one-opposition-out holdouts of <code>0.07&Prime;&ndash;0.44&Prime;</code> across all 6 new oppositions, equalized null false-positive rate <code>0.76%</code>, and <code>0</code> unrelated SkyBoT bodies <code>&lt; 90&Prime;</code>.</td>
           <td><strong>Yes.</strong> Quadrupled oppositions (<code>2 &rarr; 8</code>) and slashed <code>&sigma;<sub>a</sub></code> by <strong><code>187.4&times;</code></strong> with full Gaia-DR3 astrometry, <code>10/10</code> empty-sky DR10 verification, and cold-start LOOO validation across every single added opposition.</td>
           <td><span class="tag v-rescue">Novel Archival Rescue</span><div class="verdict-note">100% novel 6-opposition DECam recovery (<code>10</code> ADES 2022 observations). Independently audited (<strong>VERDICT: APPROVE</strong>); live on MPC (<code>0000COn5</code>), Zenodo #16 (<code>25112447</code>), and SkyDex (<code>#634</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Accepted for Processing (10/10 obsIDs)</span>
             <div class="confirm-note">Independently audited (<code>VERDICT: APPROVE</code>); <strong>MPC Accepted for Processing</strong> (Submission ID <code>2026-12-12T04:20:52.077_0000COn5</code>, <strong>10/10 unique obsIDs</strong> <code>Lxg44S1F0000COn5010000001..A</code>). MPC Daily Orbit Update will officially publish the 8-opposition orbit.</div>
@@ -913,8 +1010,7 @@
             <div class="status-line">Concept 25112445 &middot; MPC 0000COn5</div>
           </td>
         </tr>
-
-        <tr data-cat="tno" data-idx="21" data-uploaded="2026-12-12T00:19:10Z">
+        <tr data-cat="tno" data-idx="22" data-uploaded="2026-12-12T00:19:10Z">
           <td>
             <div class="obj-name">2015 DR370 (Detached ETNO)</div>
             <div class="obj-sub">K15Db0R &middot; a = 394.4 AU &middot; q = 40.18 AU</div>
@@ -925,6 +1021,10 @@
           <td>Before us, MPC only had 2 oppositions (2015 &amp; 2026, <code>U=8</code>). We hunted DECam archives across the gap and pulled out <strong>2 crisp Gaia-DR3-aligned detections in 2017 and 2021</strong> (<code>7.8&sigma;</code>, <code>8.9&sigma;</code>), locking a 4-opposition, 11.23-year orbit to <code>0.0453"</code> (<code>103</code> obs)!</td>
           <td><strong>Yes.</strong> Doubled oppositions (<code>2 &rarr; 4</code>) and tightened the semi-major-axis error <code>sigma_a</code> by <strong>12.6&times;</strong> (<code>&plusmn;0.733 &rarr; &plusmn;0.058 AU</code>), with <code>0/102</code> equalized DR10 null false positives and <code>0.087"&ndash;0.100"</code> blind holdouts.</td>
           <td><span class="tag v-rescue">Novel Archival Rescue</span><div class="verdict-note">True detached ETNO (<code>a &gt; 150, q &gt; 40 AU</code>; not a Sednoid since <code>q &lt; 50 AU</code>). All 2017/2021 precoveries 100% novel (0 in MPC/SkyDex/arXiv/Zenodo).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Accepted for Processing (2/2 obsIDs)</span>
             <div class="confirm-note"><strong>MPC Accepted for Processing</strong> (Submission ID <code>2026-12-12T01:31:52.650_0000COmL</code>, <strong>2/2 unique obsIDs</strong> <code>Lxg1QuAU0000COmL010000001..2</code>); awaiting MPC Daily Orbit Update &amp; MPEC/MPS publication.</div>
@@ -943,8 +1043,7 @@
             <div class="status-line">Merged (#562) &middot; MPC submit_psv</div>
           </td>
         </tr>
-
-        <tr data-cat="dwarf" data-idx="22" data-uploaded="2026-12-12T00:20:43Z">
+        <tr data-cat="dwarf" data-idx="23" data-uploaded="2026-12-12T00:20:43Z">
           <td>
             <div class="obj-name">2026 FZ35 + RL00k8R</div>
             <div class="obj-sub">K26F35Z &middot; q = 50.67 AU &middot; a = 55.40 AU</div>
@@ -955,6 +1054,10 @@
           <td>Rubin only saw it for 84 days in 2026 (<code>1 opp, U=7</code>). We linked it to an unlinked 2015 MPC orphan tracklet (<code>RL00k8R</code>, re-measured directly on DECam with Gaia DR3 so there is zero double-counting) PLUS <strong>2 blazing DECam sightings in 2018 (<code>11.5&sigma;</code>) &amp; 2019 (<code>12.8&sigma;</code>)</strong> &rarr; 4-opp, 11.15-yr orbit (<code>0.0716"</code> RMS)!</td>
           <td><strong>Yes.</strong> Rescued a 1-opposition Rubin discovery into one of only ~45 known <code>q &gt; 50 AU, a &lt; 150 AU</code> high-perihelion detached worlds, with <code>0.032"&ndash;0.195"</code> cold-start holdouts and full forensic explanation of a same-night DR10 coadd ghost.</td>
           <td><span class="tag v-rescue">Novel Link &amp; Rescue</span><div class="verdict-note">100% novel 2015/2018/2019 precoveries + <code>RL00k8R</code> linkage (live WAMO unlinked). Taxonomy corrected to <code>2004 XR190</code>-class before SkyDex push &amp; in Zenodo v2!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Accepted for Processing (2/2 obsIDs)</span>
             <div class="confirm-note"><strong>MPC Accepted for Processing</strong> (Submission ID <code>2026-12-12T01:37:04.343_0000COmO</code>, <strong>2/2 unique obsIDs</strong> <code>Lxg1Vw5X0000COmO010000001..2</code>; <code>RL00k8R</code> linkage staged for post-DOU submission).</div>
@@ -973,8 +1076,7 @@
             <div class="status-line">Merged (#563) &middot; MPC submit_psv</div>
           </td>
         </tr>
-
-        <tr data-cat="tno" data-idx="23" data-uploaded="2026-12-12T00:21:06Z">
+        <tr data-cat="tno" data-idx="24" data-uploaded="2026-12-12T00:21:06Z">
           <td>
             <div class="obj-name">2026 FV37 + RL021SE</div>
             <div class="obj-sub">K26F37V &middot; a = 149.17 AU &middot; 12.26 yr</div>
@@ -985,6 +1087,10 @@
           <td>Linked it to an unlinked 2014 MPC orphan tracklet (<code>RL021SE</code>) PLUS <strong>4 Gaia-DR3 DECam precoveries in 2019 and 2021</strong> (<code>4 opp, 12.26 yr, 26 obs, 0.0609"</code> RMS). Our red-team auditor also caught and excised a fake sub-PSF spike in 2025 (<code>0.60&times;</code> star width) before publishing!</td>
           <td><strong>Yes.</strong> Combined cross-decade ITF linkage + DECam precovery + direct same-band cross-night DECam <code>g</code> null (<code>-0.50&sigma;</code> 48 h earlier) + quantitative PSF spike excision (<code>FWHM/star &lt; 0.70</code> kill gate now baked into <code>SKILL.md</code>).</td>
           <td><span class="tag v-rescue">Novel Link &amp; Rescue</span><div class="verdict-note">100% novel 12.26-yr rescue and <code>RL021SE</code> linkage (live WAMO unlinked). Cleanly framed as <code>149.2 AU</code> scattered-disk / boundary-ETNO.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Accepted for Processing (4/4 obsIDs)</span>
             <div class="confirm-note"><strong>MPC Accepted for Processing</strong> (Submission ID <code>2026-12-12T01:37:59.637_0000COmP</code>, <strong>4/4 unique obsIDs</strong> <code>Lxg1WpAH0000COmP010000001..4</code>; <code>RL021SE</code> linkage staged for post-DOU submission).</div>
@@ -1003,8 +1109,7 @@
             <div class="status-line">Merged (#565) &middot; MPC submit_psv</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="24" data-uploaded="2026-12-12T01:43:34Z">
+        <tr data-cat="bh" data-idx="25" data-uploaded="2026-12-12T01:43:34Z">
           <td>
             <div class="obj-name">Gaia DR4 6420781429541419136</div>
             <div class="obj-sub">TIC 382469543 &middot; 741 pc &middot; P = 12.1 yr (10&ndash;13 yr)</div>
@@ -1015,6 +1120,10 @@
           <td>Gaia only published an astrometry-only orbit — we unlocked <strong>62 raw Gaia DR4 radial velocities</strong> + 128 astrometric transits, ran profiled REML fits (both full 62-RV and 2-glitch-clipped 60-RV), validated the DR4 parallax bias to <code>+0.003 mas</code> on 60 local field stars, verified flat Gaia + TESS light curves, and passed the independent <code>black-hole-auditor</code> battery.</td>
           <td><strong>Yes.</strong> Because the star is only <code>4.4 L<sub>&odot;</sub></code>, both a single normal star AND a mass-matched twin <code>G2V+G2V</code> (<code>2.0 M<sub>&odot;</sub></code>) inner binary are ruled out at <code>&gt;5&sigma;</code>. Honestly discloses <code>K+K</code> twin viability up to <code>~1.64 M<sub>&odot;</sub></code> and that 1&ndash;2 2026 spectra will pin down the exact period &amp; mass!</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live v2)</span><div class="verdict-note">0 hits in SkyDex, Shahaf+2026 GAMS, DPAC BHs, SIMBAD/WDS, arXiv, Zenodo. Live on SkyDex (<code>PR #588</code>) &amp; Zenodo Preprint #12 v2 (<code>25110127</code>)!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>1&ndash;2 present-day 2026 RVs</strong> (~5 min on a 2&ndash;4 m telescope) to break the 10&ndash;15 yr period fork and distinguish a <code>~1.6&ndash;2.0 M<sub>&odot;</sub></code> <code>K+K</code>/NS from a <code>2.5&ndash;3.7 M<sub>&odot;</sub></code> nearby BH!</div>
@@ -1034,8 +1143,7 @@
             <div class="status-line">Merged (#588) &middot; Concept 25109336</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="25" data-uploaded="2026-12-12T02:03:14Z">
+        <tr data-cat="bh" data-idx="26" data-uploaded="2026-12-12T02:03:14Z">
           <td>
             <div class="obj-name">Gaia DR4 3131768140812632192</div>
             <div class="obj-sub">TIC 234886772 &middot; 1.49 kpc &middot; P &asymp; 7.3 yr</div>
@@ -1043,8 +1151,12 @@
           </td>
           <td>A red giant star (<code>1.49 kpc</code>) that Gaia's main astrometric binary table missed completely because its <strong>~7.3-year orbit</strong> was too long — showing up in astrometry only as a curved "acceleration" + speed drift! Adding a 14-year-old Chinese LAMOST 2012 spectrum unlocked a <strong>~2.4&ndash;3.3 Sun</strong> companion!</td>
           <td>Mined Gaia DR4 <code>nss_acceleration_astro</code> (<code>JerkColour</code>) &times; <code>TrendSB1</code> &times; archival <strong>LAMOST DR7 (2012)</strong> RV (<code>+5.0 &plusmn; 1.5 km/s</code> zero-point), validated local parallax to <code>+0.002 mas</code> on 60 stars, refuted ZTF's <code>0.95 d</code> alias with TESS S87, and reconciled DPAC's published <code>gaiadr4.rvs_two_body_orbit</code> (<code>2144 d</code>) in Preprint #12 v2!</td>
-          <td><strong>Yes (Acceleration-Unlocked Orbit Proof-of-Concept!).</strong> First orbit unlocked from Gaia's non-orbital acceleration table + pre-Gaia LAMOST RV. Honestly kept Tier-2 because the <code>~80 L<sub>&odot;</sub></code> reddened K-giant could still hide an <code>F+F</code> twin pair until 1 high-res spectrum is taken.</td>
+          <td><strong>Yes (Track B1 Proof-of-Concept!).</strong> First orbit unlocked from Gaia's non-orbital acceleration table + pre-Gaia LAMOST RV. Honestly kept Tier-2 because the <code>~80 L<sub>&odot;</sub></code> reddened K-giant could still hide an <code>F+F</code> twin pair until 1 high-res spectrum is taken.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Live v2)</span><div class="verdict-note">Absent from <code>nss_two_body_orbit</code>, GAMS, SkyDex, SIMBAD/WDS, arXiv, Zenodo. Live on SkyDex (<code>PR #590</code>) &amp; Zenodo Preprint #12 v2 (<code>25110127</code>)!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>1 high-res optical spectrum (<code>R &gt; 20,000</code>)</strong> to search for hidden <code>F+F</code> twin lines around the <code>80 L<sub>&odot;</sub></code> reddened K-giant + <strong>1&ndash;2 2026 RVs</strong>.</div>
@@ -1064,8 +1176,7 @@
             <div class="status-line">Merged (#590) &middot; Concept 25109336</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="26" data-uploaded="2026-12-11T19:04:22Z">
+        <tr data-cat="bh" data-idx="27" data-uploaded="2026-12-11T19:04:22Z">
           <td>
             <div class="obj-name">Gaia DR4 428578779134815744</div>
             <div class="obj-sub">2M00322380+6016533 &middot; d &asymp; 4.5&ndash;4.9 kpc</div>
@@ -1075,6 +1186,10 @@
           <td>Refit 109 Gaia transits + 55 Gaia RVs + 3 high-res <strong>APOGEE DR17</strong> spectra, calibrated Gaia DR4 <code>tentative_parallax_bias = -0.060 mas</code> against orbit-debiased DR3 (<code>0.2044 mas</code>) + 77 local field giants, and measured <strong>34 real local red stars in the same IGAPS UVEX field</strong> (<code>U_RGO - g = +2.81</code> vs locus <code>+2.714 &plusmn; 0.118</code>) + EB-free TESS/ZTF!</td>
           <td><strong>Yes (Peer-Reviewed &amp; Strengthened!).</strong> Responded transparently to <code>@tjayasinghe</code> (PR #505) &amp; <code>@rpinho</code> (PR #524: R1 PASS, R3 UNDECIDED on long-period bootstrap): accepted the closer <code>4.5&ndash;4.9 kpc</code> distance, AND answered his unchecked question by excluding <code>1.4&ndash;1.5 M<sub>&odot;</sub></code> <code>F+F</code> pairs at <code>3.5&ndash;6.0&sigma;</code> (ZAMS) / <code>6&ndash;10&sigma;</code> (coeval).</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (Updated v2)</span><div class="verdict-note">Zero prior claims. Updated live on SkyDex (#549), Zenodo v2 (<code>25109133</code>) &amp; visual card (#578) after external peer review!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>2&ndash;3 present-day 2026&ndash;2028 RVs</strong> to close the remaining 30% of the ~7.4 yr orbit &amp; pin <code>P</code> + <strong>1 blue spectrum (<code>R &gt; 20,000</code>)</strong> to test faint <code>1.2&ndash;1.3 M<sub>&odot;</sub></code> <code>F+F</code> lines vs. compact binary.</div>
@@ -1095,8 +1210,7 @@
             <div class="status-line">Merged (#431 &rarr; #549) &middot; Concept 25101913</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="27" data-uploaded="2026-12-11T19:04:38Z">
+        <tr data-cat="bh" data-idx="28" data-uploaded="2026-12-11T19:04:38Z">
           <td>
             <div class="obj-name">Gaia DR4 201704622143041152</div>
             <div class="obj-sub">LAMOST J050043.92+413106.2 &middot; d &asymp; 3.1&ndash;3.5 kpc</div>
@@ -1106,6 +1220,10 @@
           <td>Cross-checked Gaia DR4 <code>tentative_parallax_bias = -0.0636 mas</code> against orbit-debiased DR3 (<code>0.324&ndash;0.330 mas</code>), 79 local field giants (<code>-0.001 mas</code> offset, refuting bias overshoot), 250-star 3D extinction, decoded DR4 <code>flags = 2^56</code> as benign (<code>N=17,208</code>, present on Gaia BH3), and modeled a <code>1.4 M<sub>&odot;</sub> NS + 1.6 M<sub>&odot;</sub> G8IV/RC</code> cool subgiant triple (<code>&beta;_G = 14.9%</code>, zero UV excess)!</td>
           <td><strong>Yes (Scientific Self-Correction!).</strong> Honestly downgraded the headline on SkyDex (PR #552) &amp; Zenodo v2 (<code>25109133</code>), solved <code>@tjayasinghe</code>'s "no cool luminous star fits" paradox, decoded <code>flags = 2^56</code>, and clarified RV-only vs full astro+RV <code>LOYO-2015</code>.</td>
           <td><span class="tag v-method">Novel Orbit &middot; Darkness Unproven</span><div class="verdict-note">Real 5.2-yr massive companion; darkness fails at calibrated <code>3.1&ndash;3.5 kpc</code> (<code>M2_dark = 1.8&ndash;2.7 M<sub>&odot;</sub></code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-unproven">Orbit Confirmed &mdash; Darkness Unproven</span>
             <div class="confirm-note"><strong>1 high-res optical spectrum (<code>R &gt; 20,000</code>)</strong> to check for cool subgiant / lower-RGB secondary spectral lines explaining <code>~15&ndash;19%</code> G light at <code>3.1&ndash;3.5 kpc</code>.</div>
@@ -1126,8 +1244,7 @@
             <div class="status-line">Updated (#552) &middot; Concept 25101913</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="28" data-uploaded="2026-12-11T17:10:54Z">
+        <tr data-cat="bh" data-idx="29" data-uploaded="2026-12-11T17:10:54Z">
           <td>
             <div class="obj-name">Gaia DR4 5369309453349923456</div>
             <div class="obj-sub">2MASS 11503660-5036577 &middot; TIC 94634801</div>
@@ -1138,6 +1255,10 @@
           <td>Mined raw Gaia DR4 <code>EPOCH_ASTROMETRY</code> + <code>RvsEpochParametersSingle</code>, threw out all 159,717 claimed compact objects, refit the full 3D orbit, verified GALEX UV non-detection (<code>NUV &gt; 21.3</code>, killing <code>F4V+F4V</code> by <code>&gt;2.75 mag</code>), and re-verified intact under DR4 <code>tentative_parallax_bias = -0.062 mas</code> (<code>K/K_dark = 1.08 &plusmn; 0.05</code>, <code>M2_ast = 2.29 M<sub>&odot;</sub></code>).</td>
           <td><strong>Yes — Externally Validated!</strong> <strong>SURVIVES</strong> both frozen R1 &amp; amended R3 batteries in <code>@rpinho</code>'s 84-claim DR4 Scorecard (PR #524, GAMS Class III <code>P_TR = 2.48&times;10<sup>-24</sup></code>, visit bootstrap <strong><code>1.00</code></strong>!).</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (SURVIVES)</span><div class="verdict-note">Zero prior claims anywhere. Passed independent 84-claim scorecard (<code>1.00</code> bootstrap); dark WD+WD / NS+WD still requires follow-up spectra.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>High-res optical/UV spectroscopy (<code>R &gt; 20,000</code>)</strong> to rule out <code>NS+K-dwarf</code> / <code>WD+WD</code> / <code>NS+WD</code> compact binary &amp; measure <code>v sin i</code> / light dilution.</div>
@@ -1156,8 +1277,7 @@
             <div class="status-line">Merged (#393) &middot; R1+R3 SURVIVES</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="29" data-uploaded="2026-12-11T17:11:02Z">
+        <tr data-cat="bh" data-idx="30" data-uploaded="2026-12-11T17:11:02Z">
           <td>
             <div class="obj-name">Gaia DR4 6648697438221047680</div>
             <div class="obj-sub">2MASS 18152453-5701123 &middot; TIC 118729965</div>
@@ -1168,6 +1288,10 @@
           <td>Full Gaia DR4 raw 14-parameter 3D wobble + RV refit, SkyMapper, GALEX UV, DSS2 sky pictures, stellar-age physics, and re-verified intact under DR4 <code>tentative_parallax_bias = -0.057 mas</code> (<code>K/K_dark = 1.10 &plusmn; 0.05</code>, <code>M2_dyn = 2.07&ndash;2.66</code>, <code>M2_ast = 1.96 M<sub>&odot;</sub></code>).</td>
           <td><strong>Yes — Externally Validated!</strong> <strong>SURVIVES</strong> both R1 &amp; R3 in <code>@rpinho</code>'s 84-claim DR4 Scorecard (PR #524, GAMS Class III <code>P_TR = 4.43&times;10<sup>-24</sup></code>, visit bootstrap <strong><code>0.99</code></strong>!), with our <code>NS+K0V</code> / <code>6%</code> glow caveat transparently foregrounded.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (SURVIVES)</span><div class="verdict-note">Zero prior claims anywhere. Passed independent 84-claim scorecard (<code>0.99</code> bootstrap).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>High-res optical/UV spectroscopy (<code>R &gt; 20,000</code>)</strong> to rule out <code>NS+K-dwarf</code> / <code>WD+WD</code> / <code>NS+WD</code> compact binary &amp; measure <code>v sin i</code> / light dilution.</div>
@@ -1186,8 +1310,7 @@
             <div class="status-line">Merged (#394) &middot; R1+R3 SURVIVES</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="30" data-uploaded="2026-12-11T06:41:26Z">
+        <tr data-cat="bh" data-idx="31" data-uploaded="2026-12-11T06:41:26Z">
           <td>
             <div class="obj-name">Gaia DR4 16762089125252736</div>
             <div class="obj-sub">303 pc M3&ndash;4V Dark Remnant</div>
@@ -1198,6 +1321,10 @@
           <td>Mined Gaia DR4 astrometric binaries around low-mass red dwarfs (where any normal star of that mass would be 100&times; brighter), refit raw Gaia epoch astrometry (<code>&Delta;BIC = 1265</code>), and confirmed <code>tentative_parallax_bias</code> shifts mass by only <code>-0.06 M<sub>&odot;</sub></code>.</td>
           <td><strong>Yes — Externally Validated!</strong> <strong>SURVIVES</strong> both R1 &amp; R3 in <code>@rpinho</code>'s 84-claim DR4 Scorecard (PR #524, GAMS Class III <code>P_TR = 5.79&times;10<sup>-36</sup></code>, zero red excess <code>CE = -0.103</code>, visit bootstrap <strong><code>1.00</code></strong>!).</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (SURVIVES)</span><div class="verdict-note">100% unclaimed prior to us. Passed independent 84-claim scorecard with <code>1.00</code> bootstrap stability!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>2&ndash;4 optical/NIR RVs</strong> to confirm <code>K/K_dark &asymp; 1</code> &amp; measure UV/blue spectrum for faint hot WD vs. NS.</div>
@@ -1216,8 +1343,7 @@
             <div class="status-line">Merged (#300) &middot; R1+R3 SURVIVES</div>
           </td>
         </tr>
-
-        <tr data-cat="bh" data-idx="31" data-uploaded="2026-12-11T06:41:29Z">
+        <tr data-cat="bh" data-idx="32" data-uploaded="2026-12-11T06:41:29Z">
           <td>
             <div class="obj-name">Gaia DR4 45715567475322496</div>
             <div class="obj-sub">164 pc M4V Dark Remnant</div>
@@ -1228,6 +1354,10 @@
           <td>Nearby red-dwarf astrometric sweep in Gaia DR4 (<code>&Delta;BIC = 4809</code>), verified against Pan-STARRS, 2MASS, WISE, GALEX, and ZTF to confirm zero extra starlight; DR4 parallax bias shifts mass by only <code>-0.04 M<sub>&odot;</sub></code>.</td>
           <td><strong>Yes — Externally Validated!</strong> <strong>SURVIVES</strong> both R1 &amp; R3 in <code>@rpinho</code>'s 84-claim DR4 Scorecard (PR #524, GAMS Class III <code>P_TR = 3.71&times;10<sup>-20</sup></code>, zero red excess <code>CE = -0.068</code>, visit bootstrap <strong><code>1.00</code></strong>!).</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel (SURVIVES)</span><div class="verdict-note">100% unclaimed prior to us. Passed independent 84-claim scorecard with <code>1.00</code> bootstrap stability!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>2&ndash;4 optical/NIR RVs</strong> to confirm <code>K/K_dark &asymp; 1</code> &amp; measure UV/blue spectrum for faint hot WD vs. NS.</div>
@@ -1246,8 +1376,7 @@
             <div class="status-line">Merged (#301) &middot; R1+R3 SURVIVES</div>
           </td>
         </tr>
-
-        <tr data-cat="dwarf" data-idx="32" data-uploaded="2026-12-12T00:44:50Z">
+        <tr data-cat="dwarf" data-idx="33" data-uploaded="2026-12-12T00:44:50Z">
           <td>
             <div class="obj-name">2025 NE552 (5-Opp Dwarf Planet)</div>
             <div class="obj-sub">K25Nt2E &middot; H = 4.33 &middot; D &asymp; 430&ndash;640 km</div>
@@ -1258,6 +1387,10 @@
           <td>Predicted its path 7&ndash;10 years backwards, downloaded raw archived DECam images from Chile, aligned every frame to Gaia DR3 star positions, and spotted it cleanly in <strong>5 old images from 2016, 2017, and 2018</strong>!</td>
           <td><strong>Yes.</strong> Stretched a barely-tracked dwarf planet into a rock-solid <strong>10.1-year, 5-opposition orbit</strong> (<code>0.086"</code> precision) with cold-start blind holdouts (<code>0/38</code> false alarms) — now in IAU Minor Planet Center Stage-1 processing!</td>
           <td><span class="tag v-rescue">Novel Archival Rescue</span><div class="verdict-note">5 DECam precoveries (2016&ndash;2018) &amp; 10-yr orbit 100% novel. Live on SkyDex (#398) &amp; in MPC processing (<code>0000COkx</code>, 5 unique obsIDs).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Processing / Pending Numbering</span>
             <div class="confirm-note"><strong>5/5 obs assigned unique obsIDs</strong> (<code>0000COkx</code>) — awaiting MPC orbit-fit &amp; MPS/MPEC publication.</div>
@@ -1276,8 +1409,7 @@
             <div class="status-line">Merged (#398) &middot; MPC 0000COkx</div>
           </td>
         </tr>
-
-        <tr data-cat="dwarf" data-idx="33" data-uploaded="2026-12-11T17:48:39Z">
+        <tr data-cat="dwarf" data-idx="34" data-uploaded="2026-12-11T17:48:39Z">
           <td>
             <div class="obj-name">2026 FY35 + RL00k86 (Detached DP)</div>
             <div class="obj-sub">K26F35Y + ITF RL00k86 &middot; q = 42.0 AU</div>
@@ -1288,6 +1420,10 @@
           <td>Found <strong>6 hidden DECam images (2017&ndash;2021)</strong> AND connected it to a 13-year-old "orphan" mystery sighting (<code>RL00k86</code>, March 2013) sitting unlinked inside the MPC Isolated Tracklet File (ITF)!</td>
           <td><strong>Yes.</strong> Turned a 38-day lost-risk sighting into a <strong>13.1-year, 6-opposition orbit</strong> (<code>0.065"</code> precision). All 6 DECam precoveries have unique MPC obsIDs (<code>0000COl6</code>); <code>RL00k86</code> JSON linkage is staged to fire right after MPC's Daily Orbit Update!</td>
           <td><span class="tag v-rescue">Novel Link &amp; Rescue</span><div class="verdict-note">Cross-decade ITF linkage (<code>RL00k86</code>) + 6 DECam precoveries 100% novel. Live on SkyDex (#399) &amp; in MPC processing (<code>0000COl6</code>, 6 obsIDs).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Processing / Pending Numbering</span>
             <div class="confirm-note"><strong>6/6 obs assigned unique obsIDs</strong> (<code>0000COl6</code>) — awaiting MPC orbit-fit &amp; MPS/MPEC publication, plus firing staged <code>2026_FY35_RL00k86_id.json</code> ITF-to-DES linkage once <code>2026 FY35</code> flips multi-opp in WAMO!</div>
@@ -1306,8 +1442,7 @@
             <div class="status-line">Merged (#399) &middot; MPC 0000COl6</div>
           </td>
         </tr>
-
-        <tr data-cat="dwarf" data-idx="34" data-uploaded="2026-12-11T17:48:58Z">
+        <tr data-cat="dwarf" data-idx="35" data-uploaded="2026-12-11T17:48:58Z">
           <td>
             <div class="obj-name">2015 HB195 (Q = 99 AU Scattered DP)</div>
             <div class="obj-sub">K15HJ5B &middot; H = 5.12 &middot; 7 Oppositions</div>
@@ -1318,6 +1453,10 @@
           <td>Tracked its rough 2-opposition path back through 13 years of DECam archives and pulled out <strong>7 brand-new detections across 2013, 2016, 2019, 2021, and 2022</strong>, locking down a 7-opposition, 13.2-year orbit (<code>0.059"</code> RMS).</td>
           <td><strong>Yes.</strong> Turned a sparse 2-opp object into a 7-opposition precision orbit (<code>0.03"&ndash;0.17"</code> blind holdouts) with DECam brightness matching MPC to <code>0.013 mag</code> — all 7 observations assigned unique obsIDs in IAU MPC processing!</td>
           <td><span class="tag v-rescue">Novel Archival Rescue</span><div class="verdict-note">All 7 new DECam precoveries (2013&ndash;2022) &amp; 7-opp orbit 100% novel. Live on SkyDex (#400) &amp; in MPC processing (<code>0000COl7</code>, 7 obsIDs).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Processing / Pending Numbering</span>
             <div class="confirm-note"><strong>7/7 obs assigned unique obsIDs</strong> (<code>0000COl7</code>) — awaiting MPC orbit-fit &amp; MPS/MPEC publication.</div>
@@ -1336,8 +1475,7 @@
             <div class="status-line">Merged (#400) &middot; MPC 0000COl7</div>
           </td>
         </tr>
-
-        <tr data-cat="dwarf" data-idx="35" data-uploaded="2026-12-12T00:49:35Z">
+        <tr data-cat="dwarf" data-idx="36" data-uploaded="2026-12-12T00:49:35Z">
           <td>
             <div class="obj-name">2025 MD398 (31.5-mas Rescue)</div>
             <div class="obj-sub">K25Md8D &middot; H = 5.21 &middot; 9.22-yr Arc</div>
@@ -1348,6 +1486,10 @@
           <td>Rescued it across <strong>6 crisp DECam images (2016, 2017, 2019)</strong> in 4 colors (<code>g, VR, i, z</code>), locking its 9.2-year orbit to an absurdly tight <strong>31.5 milliarcseconds</strong> (<code>0.0315"</code> — like measuring a dime from 70 miles away!).</td>
           <td><strong>Yes.</strong> Proved a tricky 2017 coadd-ghost detection was genuinely moving by finding another DECam frame taken 26 hours earlier showing empty sky (<code>-0.24&sigma;</code>) — all 6 observations now in IAU MPC Stage-1 processing!</td>
           <td><span class="tag v-rescue">Novel Archival Rescue</span><div class="verdict-note">Unsecured 25-day Rubin sighting rescued to 4-opp 31.5-mas permanent orbit. Live on SkyDex (#401) &amp; in MPC processing (<code>0000COl8</code>, 6 obsIDs).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">MPC Processing / Pending Numbering</span>
             <div class="confirm-note"><strong>6/6 obs assigned unique obsIDs</strong> (<code>0000COl8</code>) — awaiting MPC orbit-fit &amp; MPS/MPEC publication.</div>
@@ -1366,8 +1508,7 @@
             <div class="status-line">Merged (#401) &middot; MPC 0000COl8</div>
           </td>
         </tr>
-
-        <tr data-cat="centaur" data-idx="36" data-uploaded="2026-12-11T07:15:02Z">
+        <tr data-cat="centaur" data-idx="37" data-uploaded="2026-12-11T07:15:02Z">
           <td>
             <div class="obj-name">Centaur P10lNM6 (WHOLE-ITF-CEN01)</div>
             <div class="obj-sub">4-Opp Saturn-Crossing Centaur</div>
@@ -1378,6 +1519,10 @@
           <td>Searched millions of unlinked "orphan" tracklets in the MPC Isolated Tracklet File (ITF), linked 4 different years together with an 8-planet N-body integrator, and found 3 held-out 2018 DECam pictures landing <code>0.16"</code> from our prediction!</td>
           <td><strong>Yes.</strong> Brand-new Solar System body discovered purely by linking unassociated ITF orphan tracklets + verifying with held-out DECam FITS images (19.9&times; better than a 2-body fit).</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">Brand-new undesignated Solar System object! Never linked in MPC, OrbitSift, or SkyDex. ITF-to-ITF linkage submitted to MPC ID API.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">Submitted to MPC (ID API)</span>
             <div class="confirm-note"><strong>ITF-to-ITF linkage submitted via MPC ID API</strong> (with archival <code>W84</code> ADES PSVs ready); awaiting official MPC provisional designation.</div>
@@ -1396,8 +1541,7 @@
             <div class="status-line">Merged (#306) &middot; MPC ID API</div>
           </td>
         </tr>
-
-        <tr data-cat="tno" data-idx="37" data-uploaded="2026-12-11T12:24:26Z">
+        <tr data-cat="tno" data-idx="38" data-uploaded="2026-12-11T12:24:26Z">
           <td>
             <div class="obj-name">TNO D47208 + H229555</div>
             <div class="obj-sub">5-Opp Outer/Detached TNO &middot; H = 6.25</div>
@@ -1408,6 +1552,10 @@
           <td>Linked completely unassociated orphan tracklets (<code>D47208</code> + <code>H229555</code> + 3 more years) from the live MPC ITF, then confirmed it directly in archived 2014, 2015, and 2024 DECam FITS images (<code>RMS = 0.107"</code>).</td>
           <td><strong>Yes.</strong> Completely undesignated 5-opposition outer TNO built from scratch out of unlinked orphan tracklets + direct DECam FITS confirmation.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">Brand-new undesignated outer Solar System world (0 hits in MPC, OrbitSift 407 GCTs, SkyDex). ITF-to-ITF linkage submitted to MPC ID API.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">Submitted to MPC (ID API)</span>
             <div class="confirm-note"><strong>ITF-to-ITF linkage submitted via MPC ID API</strong> (with archival <code>W84</code> ADES PSVs ready); awaiting official MPC provisional designation.</div>
@@ -1426,8 +1574,7 @@
             <div class="status-line">Merged (#351) &middot; MPC ID API</div>
           </td>
         </tr>
-
-        <tr data-cat="tno" data-idx="38" data-uploaded="2026-12-11T12:24:42Z">
+        <tr data-cat="tno" data-idx="39" data-uploaded="2026-12-11T12:24:42Z">
           <td>
             <div class="obj-name">TNO D54946 + H441856</div>
             <div class="obj-sub">5-Opp Hot Classical TNO &middot; H = 6.04</div>
@@ -1438,6 +1585,10 @@
           <td>Linked unassociated ITF orphan tracklets across 12 years, visually confirmed in 2017, 2024, and 2025 DECam FITS images, and even caught a 9th contaminated ITF observation that was actually a stationary background galaxy!</td>
           <td><strong>Yes.</strong> Brand-new 12-year undesignated Kuiper Belt object + forensic identification of a background-galaxy outlier inside an official MPC ITF tracklet.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">Brand-new undesignated outer Solar System world (0 hits in MPC, OrbitSift, SkyDex). ITF-to-ITF linkage submitted to MPC ID API.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Solar System</span>
+            <div class="val-note">Non-exoplanet outer Solar System body.</div>
+          </td>
           <td>
             <span class="status-pill st-mpc">Submitted to MPC (ID API)</span>
             <div class="confirm-note"><strong>ITF-to-ITF linkage submitted via MPC ID API</strong> (excluding contaminated galaxy outlier); awaiting official MPC provisional designation.</div>
@@ -1456,8 +1607,7 @@
             <div class="status-line">Merged (#352) &middot; MPC ID API</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="39" data-uploaded="2026-12-11T18:37:13Z">
+        <tr data-cat="planet" data-idx="40" data-uploaded="2026-12-11T18:37:13Z">
           <td>
             <div class="obj-name">LP 768-113 b (Gaia-ASOI-03073)</div>
             <div class="obj-sub">0.287 M_Jup (91 M_&oplus;) &middot; 14.70 pc &middot; 3D Planet</div>
@@ -1467,6 +1617,10 @@
           <td>Swept all 6,531 unconfirmed (<code>gaia_confirmed_id = NULL</code>) Gaia DR4 planet candidates across every public RV archive and matched Gaia's 60 astrometric transits with 4.2 years of CARMENES DR1 spectra (<code>&Delta;BIC = +47.1</code>, <code>4.77&sigma;</code> 180&deg; node breaking, confirmed by 2026 POKEMON-DLC speckle imaging).</td>
           <td><strong>Yes.</strong> First 3D dynamical confirmation of an unclaimed Saturn-mass planet in our solar neighborhood — and subtracting the planet even <em>unmasks</em> the host star's hidden starspot <code>BIS&ndash;RV</code> signal (<code>p = 0.0057</code>), dropping RV scatter to <code>4.2 m/s</code>!</td>
           <td><span class="tag v-rescue">Novel 3D Confirmation</span><div class="verdict-note">100% unclaimed (<code>gaia_confirmed_id = NULL</code>, 0 in NEA/SIMBAD/Rolland 2026/SkyDex). First independent 3D confirmation!</div></td>
+          <td>
+            <span class="status-pill st-confirmed">Yes &mdash; Dynamically Confirmed Planet</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting 3D Ast+RV). Direct 3D dynamical mass <code>0.287 M<sub>J</sub></code> (<code>&Delta;BIC = +47.1</code>, <code>4.77&sigma;</code> node-breaking + 2026 POKEMON-DLC speckle).</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Confirmed</span>
             <div class="confirm-note"><strong>3D Gaia DR4 astrometry + multi-year CARMENES RVs</strong> break the <code>sin i</code> degeneracy &amp; lock true planetary mass (<code>0.287 M_Jup</code>).</div>
@@ -1485,8 +1639,7 @@
             <div class="status-line">Merged (#418) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="40" data-uploaded="2026-12-11T06:31:23Z">
+        <tr data-cat="planet" data-idx="41" data-uploaded="2026-12-11T06:31:23Z">
           <td>
             <div class="obj-name">HIP 64443 b (Gaia-ASOI-00130)</div>
             <div class="obj-sub">3.16 M_Jup &middot; P = 839.8 d &middot; 3D Planet</div>
@@ -1496,6 +1649,10 @@
           <td>Cross-matched Gaia DR4's unconfirmed planet candidates (<code>Gaia-ASOI</code>) against 16 years of public ESO CORALIE spectrograph data from Chile, finding a massive independent radial-velocity match (<code>&Delta;&chi;&sup2; = +417</code>) that agreed with Gaia DR4 + Hipparcos!</td>
           <td><strong>Yes.</strong> First independent 3D dynamical confirmation turning an unconfirmed Gaia DR4 candidate into a confirmed giant planet using public archival ESO spectra.</td>
           <td><span class="tag v-rescue">Novel 3D Confirmation</span><div class="verdict-note">Gaia DR4 flagged it as an unconfirmed candidate (<code>gaia_confirmed_id = NULL</code>); we were the first to confirm it as a real 3D planet!</div></td>
+          <td>
+            <span class="status-pill st-confirmed">Yes &mdash; Dynamically Confirmed Planet</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting 3D Ast+RV). Direct 3D dynamical mass <code>3.16 M<sub>J</sub></code> (<code>&Delta;&chi;&sup2; = +417</code>, 16 yr CORALIE + Gaia DR4 + Hipparcos).</div>
+          </td>
           <td>
             <span class="status-pill st-confirmed">Confirmed</span>
             <div class="confirm-note"><strong>3D Gaia DR4 + Hipparcos astrometry + 16-yr CORALIE RVs</strong> break the <code>sin i</code> degeneracy &amp; lock true planetary mass (<code>3.16 M_Jup</code>).</div>
@@ -1514,8 +1671,7 @@
             <div class="status-line">Merged (#298) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="41" data-uploaded="2026-12-11T04:50:28Z">
+        <tr data-cat="planet" data-idx="42" data-uploaded="2026-12-11T04:50:28Z">
           <td>
             <div class="obj-name">TIC 424431647.01 (Gaia-TROI-01084)</div>
             <div class="obj-sub">Warm Jupiter &middot; P = 7.535 d</div>
@@ -1525,6 +1681,10 @@
           <td>Checked TESS space telescope light curves + Gaia DR4 raw epoch radial velocities (<code>RvsEpochParametersSingle</code>), solved the true transit period, proved the companion weighs less than 11&ndash;16 Jupiters (<code>FPP_RV = 2.4&ndash;4.1%</code>), and fixed an orbit-fit optimizer bug via adversarial audit.</td>
           <td><strong>Yes (Key Method!).</strong> Applied <em>Gaia DR4 scanning-law alias rescue + epoch-RVS mass forensics</em>, rescuing real planets that Gaia's own pipeline mis-timed.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">True 7.535 d orbit and planetary validation are 100% novel (not a TOI/CTOI or known planet).</div></td>
+          <td>
+            <span class="status-pill st-lowconf">No &mdash; Strong Candidate (CTOI-grade)</span>
+            <div class="val-note">30&times;1M: <code>NFPP = 0.000</code>; <code>FPP<sub>raw</sub> = 0.0265 &plusmn; 0.0164</code>; <strong><code>FPP<sub>RV-cond</sub> = 0.0240 &plusmn; 0.0160</code></strong> (<code>0.022&ndash;0.041</code> across branches &gt; <code>0.015</code>, SEB/STP residual). Needs speckle/AO or precision RV.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>High-precision radial velocities</strong> to measure planetary mass (Gaia epoch RVs already cap <code>&lt; 11&ndash;16 M_J</code>).</div>
@@ -1544,8 +1704,7 @@
             <div class="status-line">Merged (#278/#284) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="42" data-uploaded="2026-12-11T04:50:41Z">
+        <tr data-cat="planet" data-idx="43" data-uploaded="2026-12-11T04:50:41Z">
           <td>
             <div class="obj-name">TIC 357504233.01 (Gaia-TROI-00888)</div>
             <div class="obj-sub">Hot Jupiter &middot; P = 3.937 d</div>
@@ -1555,6 +1714,10 @@
           <td>Identified in Gaia DR4 transit candidates, verified with TESS light curves, Gaia <code>BP/RP</code> color ratio (<code>0.96 &plusmn; 0.26</code>), and Gaia DR4 epoch radial velocities capping its mass below brown-dwarf/stellar thresholds (<code>&lt; 12&ndash;25 M_J</code>).</td>
           <td><strong>Yes.</strong> Combined Gaia DR4 multi-band transit chromaticity + epoch-level RVS upper limits without needing new telescope time.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">100% unclaimed CTOI-grade hot Jupiter candidate (0 prior TOI/CTOI/paper).</div></td>
+          <td>
+            <span class="status-pill st-unproven">No &mdash; Candidate Only</span>
+            <div class="val-note">10&times;1M: <code>NFPP = 0.000</code>; <code>FPP<sub>raw</sub> = 0.583 &plusmn; 0.017</code>; <strong><code>FPP<sub>RV-cond</sub> = 0.511</code></strong> (<code>0.529&ndash;0.734</code> Gaia RV+CMD &gt;&gt; <code>0.015</code>, SEB/STP degeneracy).</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>High-precision radial velocities</strong> to measure planetary mass (Gaia epoch RVs already cap <code>&lt; 12&ndash;25 M_J</code>).</div>
@@ -1573,8 +1736,7 @@
             <div class="status-line">Merged (#279) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="43" data-uploaded="2026-12-11T15:56:58Z">
+        <tr data-cat="planet" data-idx="44" data-uploaded="2026-12-11T15:56:58Z">
           <td>
             <div class="obj-name">TIC 428565118.01 (Gaia-TROI-01051)</div>
             <div class="obj-sub">Multi-Survey Hot Jupiter Candidate</div>
@@ -1584,6 +1746,10 @@
           <td>Applied our Gaia DR4 alias-rescue pipeline across the full <code>Gaia-TROI</code> catalog, catching the true short period across Gaia + TESS + ZTF while forensically killing impostors (<code>01292</code> and <code>01002</code>).</td>
           <td><strong>Yes.</strong> Multi-survey phase-locked alias rescue demonstrating that Gaia scanning-law aliases systematically hide real hot Jupiters.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">100% novel true period and multi-survey planetary candidate; merged live on SkyDex.</div></td>
+          <td>
+            <span class="status-pill st-lowconf">No &mdash; Strong Candidate (CTOI-grade)</span>
+            <div class="val-note">10&times;1M: <code>NFPP = 0.000</code>; <code>FPP<sub>raw</sub> = 0.386 &plusmn; 0.014</code>; <code>FPP<sub>RV-cond</sub> (all-EB) = 0.0036</code>; <strong><code>FPP<sub>RV-cond</sub> (keep-DEB) = 0.0517</code></strong> (&gt; <code>0.015</code>). Needs speckle/AO or RV.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>High-precision radial velocities</strong> to measure planetary mass and dynamically confirm the rescued short period.</div>
@@ -1602,8 +1768,7 @@
             <div class="status-line">Merged (#354) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="44" data-uploaded="2026-12-11T20:34:38Z">
+        <tr data-cat="planet" data-idx="45" data-uploaded="2026-12-11T20:34:38Z">
           <td>
             <div class="obj-name">Gaia-TROI-01309 (TIC 242036513.01)</div>
             <div class="obj-sub">Grazing Hot Jupiter Candidate &middot; P = 3.203 d</div>
@@ -1613,6 +1778,10 @@
           <td>Same multi-survey Gaia DR4 + TESS S92 (8/8 transits) + ZTF alias-rescue search + Gaia DR4 epoch-RV &amp; <code>10&times;1M</code> TRICERATOPS vetting.</td>
           <td><strong>Yes.</strong> Independent confirmation of the scanning-law alias pattern alongside <code>Gaia-TROI-01051</code>, honestly foregrounding grazing FPP limits and exact speckle/AO follow-up needs.</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">100% novel candidate published in Zenodo 25095873 and merged live on SkyDex (#459).</div></td>
+          <td>
+            <span class="status-pill st-unproven">No &mdash; Grazing Candidate</span>
+            <div class="val-note">10&times;1M: <code>NFPP = 0.000</code>; <code>FPP<sub>raw</sub> = 0.525 &plusmn; 0.040</code>; <strong><code>FPP<sub>RV-cond</sub> = 0.289</code></strong> (<code>b = 0.936</code> grazing degeneracy &gt;&gt; <code>0.015</code>).</div>
+          </td>
           <td>
             <span class="status-pill st-lowconf">Lower-Confidence Grazing Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>1 high-resolution speckle/AO image</strong> to resolve/exclude a bound companion + <strong>RVs</strong> to measure mass (<code>b = 0.936</code>, <code>FPP = 0.289&ndash;0.380</code>).</div>
@@ -1631,8 +1800,7 @@
             <div class="status-line">Merged (#459) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="planet" data-idx="45" data-uploaded="2026-12-10T20:22:50Z">
+        <tr data-cat="planet" data-idx="46" data-uploaded="2026-12-10T20:22:50Z">
           <td>
             <div class="obj-name">TIC 264003924.01</div>
             <div class="obj-sub">1.10 R_&oplus; Ultra-Short-Period Candidate</div>
@@ -1642,6 +1810,10 @@
           <td>Audited every line of TESS/TRICERATOPS/MOLUSC validation code, caught real bugs (including an upstream TRICERATOPS bug!), and built an archival companion-limit framework using Gaia DR4 calibration + photometry without needing expensive high-res AO telescope images.</td>
           <td><strong>Yes (Novel Method!).</strong> Invented an imaging-free archival validation framework (tested on 4 additional TOIs) + documented an upstream TRICERATOPS bug.</td>
           <td><span class="tag v-method">Novel Method (Prior Signal)</span><div class="verdict-note">The transit signal itself was first reported by Goyal et al. (2026); our novel contribution is the imaging-free Gaia DR4 archival validation method + honest FPP audit.</div></td>
+          <td>
+            <span class="status-pill st-lowconf">No &mdash; Strong Candidate (Borderline)</span>
+            <div class="val-note"><code>NFPP = 0.000</code>; <code>FPP<sub>raw</sub> = 0.078</code>; archival Gaia DR4+phot <code>FPP = 0.010&ndash;0.013</code> (<code>&pi;=0.324</code>) / <strong><code>0.012&ndash;0.017</code></strong> (<code>&pi;=0.386</code> mass-matched, no suppression; cautious <code>0.016&ndash;0.017 &gt; 0.015</code>); <code>0.004&ndash;0.008</code> w/ suppression. Needs 1 speckle/AO image to seal formal validation.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note"><strong>High-precision radial velocities</strong> to measure planetary mass + <strong>speckle/AO imaging</strong> to tighten close companion bounds.</div>
@@ -1660,8 +1832,7 @@
             <div class="status-line">Merged (#174) &middot; Zenodo Live</div>
           </td>
         </tr>
-
-        <tr data-cat="wd" data-idx="46" data-uploaded="">
+        <tr data-cat="wd" data-idx="47" data-uploaded="">
           <td>
             <div class="obj-name">3 Isolated Periodic Massive White Dwarfs</div>
             <div class="obj-sub">GALEX J0627-1934 &middot; PB 9441 &middot; GALEX J0750+1740</div>
@@ -1671,6 +1842,10 @@
           <td>Found as a clean bonus while screening all 4,767 nearby Gaia DR4 white dwarfs (<code>&lt; 100 pc</code>) for transiting planets — independently locked in Gaia DR4 <code>EpochPhotometry</code> and ZTF (<code>FAP = 10<sup>-28</sup></code> to <code>10<sup>-49</sup></code>).</td>
           <td><strong>Yes.</strong> Also proved that <strong>73% (<code>22/30</code>)</strong> of naive Gaia DR4 blue white-dwarf "dips" are actually water-ice artifacts on Gaia's mirrors right before decontamination — saving other astronomers from dozens of false alarms!</td>
           <td><span class="tag v-yes">YES &mdash; 100% Novel</span><div class="verdict-note">Zero prior variability or period claims in DR3, DR4 short-timescale, SIMBAD, arXiv, Zenodo, or SkyDex. (Not yet packaged for SkyDex/Zenodo.)</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Compact Object</span>
+            <div class="val-note">Non-exoplanet compact object / dark remnant system.</div>
+          </td>
           <td>
             <span class="status-pill st-candidate">Verified Candidate &mdash; Needs Follow-Up</span>
             <div class="confirm-note">Rotation periods locked across Gaia DR4 + ZTF; <strong>time-resolved optical spectroscopy / spectropolarimetry</strong> confirms magnetic fields &amp; rules out faint companions.</div>
@@ -1688,17 +1863,20 @@
             <div class="status-line">Optional future SkyDex/note</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="47" data-uploaded="">
+        <tr data-cat="kill" data-idx="48" data-uploaded="">
           <td>
-            <div class="obj-name">DECam Deep Shift-and-Stack Benchmark &amp; 613-Frame Subaru/HSC TNO Inventory</div>
+            <div class="obj-name">Team F Track F2 DECam Shift-and-Stack Benchmark &amp; 613-Frame Subaru/HSC Inventory</div>
             <div class="obj-sub">7&times; 300s VR DECam CCD (0.0375 deg&sup2;) &middot; 613 HSC Frames / 31 TNOs</div>
-            <span class="tag t-kill">Benchmarked Null</span>
+            <span class="tag t-kill">Team F Benchmarked Null</span>
           </td>
           <td>Built and benchmarked a differential multi-night <strong><code>7&times; 300s VR</code> DECam shift-and-stack</strong> pipeline for ultra-faint distant TNOs (<code>VR &le; 25.2</code>) &mdash; proving <strong><code>0/50</code> prograde null false positives</strong> at <code>SNR &ge; 9.5</code>, <strong><code>87.5%</code> synthetic recovery</strong> down to <code>VR = 25.2</code>, and <code>0</code> blind detections in the single <code>0.0375 deg&sup2;</code> pilot CCD &mdash; plus cataloged <strong><code>613</code> archival Subaru/HSC frames</strong> across <code>31</code> unsecured high-impact TNOs (<code>2015 FJ345</code>, <code>2021 RW209</code>, <code>2026 EJ144</code>)!</td>
           <td>Differenced multi-night <code>7&times; 300s VR</code> DECam images to strip stationary background sources before shift-and-stack velocity grids, calibrated empirical false-positive rates on <code>50</code> prograde null trials (<code>0/50</code> at <code>SNR &ge; 9.5</code>) and synthetic injections (<code>87.5%</code> down to <code>VR = 25.2</code>), and indexed <code>613</code> public Subaru/HSC archival exposures intersecting <code>31</code> unsecured high-impact TNOs.</td>
           <td><strong>Yes (Methodology &amp; Archive Roadmap!).</strong> Quantifies a clean, zero-FP differential DECam shift-and-stack benchmark (<code>87.5%</code> at <code>VR = 25.2</code>) and maps <code>613</code> archival Subaru/HSC frames ready for deep Sednoid/ETNO precovery campaigns.</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Zero false blind claims in pilot <code>0.0375 deg&sup2;</code> CCD; published in <strong>Zenodo Preprint #16</strong> (<code>10.5281/zenodo.25112447</code>) alongside <code>2015 KF172</code>.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required for the pilot benchmark &mdash; <code>613</code> cataloged Subaru/HSC frames across <code>31</code> unsecured TNOs (<code>2015 FJ345</code>, <code>2021 RW209</code>, <code>2026 EJ144</code>) are staged for archival deep precovery.</div>
@@ -1713,20 +1891,23 @@
           </td>
           <td class="links">
             <a class="btn-link btn-zenodo" href="https://zenodo.org/record/25112447" target="_blank">Zenodo #16 (25112447)</a>
-            <div class="status-line">Concept 25112445 &middot; Shift-and-Stack Benchmark</div>
+            <div class="status-line">Concept 25112445 &middot; Team F Benchmark</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="48" data-uploaded="">
+        <tr data-cat="kill" data-idx="49" data-uploaded="">
           <td>
             <div class="obj-name">HD 151995 B &amp; HD 201924 B (+ 5 DR4 Accel Traps)</div>
             <div class="obj-sub">Gaia DR4 4559848344443069952 &middot; 2164004914017788032</div>
-            <span class="tag t-kill">Forensic Refutations</span>
+            <span class="tag t-kill">Team G Forensic Refutations</span>
           </td>
           <td>Two deceptive nearby Gaia DR4 substellar candidates eliminated BEFORE publication: <strong><code>HD 151995 B</code></strong> turned out to be a <strong>resolved <code>1.777&Prime;</code> (<code>48.7 AU</code>), <code>G = 13.73</code> comoving M-dwarf visual binary</strong> (<code>Gaia DR4 4559848344444340992</code>) absent from WDS, while <strong><code>HD 201924 B</code></strong> jumped from brown dwarf to a <strong><code>0.08&ndash;0.21 M<sub>&odot;</sub></code> M-dwarf binary</strong> once the period grid was extended to <code>160&ndash;200 yr</code>!</td>
           <td>A <code>60&Prime;</code> Gaia DR4 comoving-neighbor sweep caught <code>HD 151995 B</code> (<code>&varpi; = 36.30</code> vs <code>36.48 mas</code>, explaining CLS's <code>-2.4 m/s/yr</code> trend &amp; <code>27.8&sigma;</code> HG PMa); extending <code>HD 201924</code> past <code>95 yr</code> to <code>160&ndash;200 yr</code> collapsed HIRES jitter from <code>7.46</code> to <code>1.87 m/s</code> (<code>+35.2</code> in <code>2&Delta;ln L</code>, <code>M<sub>2</sub> = 177&ndash;222 M<sub>J</sub></code>, <code>&chi;&sup2;<sub>HG</sub> = 0.00</code>).</td>
           <td><strong>Yes (5 DR4 <code>nss_acceleration_astro</code> Methodological Traps!).</strong> Codified: (1) <code>gaia_source.parallax = NULL</code> on <code>JerkColour</code> rows; (2) <code>0.143 mas</code> <code>colour_factor_al</code> M-dwarf jump (<code>&Delta;&chi;&sup2; = 616.5</code>); (3) <code>P &le; 60&ndash;100 yr</code> period-truncation trap; (4) WDS-missing resolved Gaia companions; (5) Trifonov+2025 <code>S-value &le; 0</code> sentinels &amp; singleton eras.</td>
           <td><span class="tag v-rescue">Novel Refutations &amp; 5 Traps</span><div class="verdict-note">Eliminated pre-submission; published live in Zenodo <strong>Preprint #15</strong> (<code>25111781</code>) alongside positive controls <code>GJ 832 b</code> &amp; <code>HD 72659 b</code>.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required &mdash; resolves <code>HD 151995</code>'s 25-yr CLS drift + <code>HD 201924</code>'s M-dwarf mass and establishes 5 general DR4 <code>nss_acceleration_astro</code> vetting traps.</div>
@@ -1744,17 +1925,20 @@
             <div class="status-line">Zenodo Live &middot; Concept 25111780</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="49" data-uploaded="">
+        <tr data-cat="kill" data-idx="50" data-uploaded="">
           <td>
             <div class="obj-name">Gaia DR4 Astrometric Microlensing Isolated-BH Census</div>
             <div class="obj-sub">16,688 Ground Events + 1,359 DR4 &middot; 4 Falsification Mechanisms</div>
-            <span class="tag t-kill">Benchmarked Null</span>
+            <span class="tag t-kill">Team H Benchmarked Null</span>
           </td>
           <td>Screened <strong>16,688 OGLE-IV &amp; KMTNet</strong> ground microlensing events + <code>1,359</code> Gaia DR4 <code>vari_microlensing</code> + <code>750</code> classifier extras searching for new unclaimed isolated stellar-mass black holes &mdash; proving <strong>0 new confirmed isolated BHs or &gt;3&sigma; NSs</strong> survive across 29 gated long-timescale targets, while uncovering 4 general astrometric falsification traps (led by the <code>&Delta;BIC = +78</code> binary red giant <code>OGLE-2018-BLG-0375</code>, <code>P = 1335.4 d</code>)!</td>
           <td>Blindly calibrated our coupled photometry+astrometry pipeline on isolated BH <code>Izanamisia</code> (<code>5.42</code> vs <code>5.44 M<sub>&odot;</sub></code>, <code>0.4%</code>) and prior-claimed <code>OGLE-2017-BLG-0074</code> (<code>1.23</code> vs <code>1.27 M<sub>&odot;</sub></code>), placed 95% <code>&theta;<sub>E</sub></code> upper limits on <strong><code>18</code> non-detections</strong> (<strong><code>median = 4.62 mas</code></strong>, IQR <code>3.12&ndash;6.68 mas</code>; tightest <code>1.38&ndash;3.05 mas</code>), and caught PN central star <code>OGLE-2016-BLG-1425</code> (<code>&Delta;BIC = +300</code>!).</td>
           <td><strong>Yes.</strong> Quantitative all-sky microlensing BH completeness + 4 explicit falsification mechanisms (astrometric binaries, VIMs, wide accelerations, emission-line flares) for DR4/DR5/Roman searches.</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Zero false isolated-BH claims; published live in Zenodo <strong>Preprint #14</strong> (<code>25110908</code>) alongside PRs #602 &amp; #604.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required &mdash; establishes 95% <code>&theta;<sub>E</sub></code> upper limits (<code>18</code> non-detections, median <code>4.62 mas</code>, IQR <code>3.12&ndash;6.68 mas</code>) &amp; falsification benchmarks across 29 gated long-timescale DR4 events.</div>
@@ -1772,17 +1956,20 @@
             <div class="status-line">Zenodo Live &middot; Concept 25110907</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="50" data-uploaded="">
+        <tr data-cat="kill" data-idx="51" data-uploaded="">
           <td>
             <div class="obj-name">All-Sky LISA Double White Dwarf Census (91,515 Blue Stars)</div>
             <div class="obj-sub">Gaia DR4 vari_short_timescale &times; ZTF DR23 &middot; G &lt; 19.0</div>
-            <span class="tag t-kill">Benchmarked Null</span>
+            <span class="tag t-kill">Team E Benchmarked Null</span>
           </td>
           <td>Searched <strong>91,515</strong> Galactic blue compact stars (<code>65,984</code> WDs, <code>13,503</code> hot subdwarfs, <code>12,028</code> intermediate stars) for new bright (<code>G &lt; 19</code>) ultra-compact double white dwarfs loud enough for the future <strong>LISA gravitational-wave space observatory</strong> (<code>4-yr SNR &gt; 5</code>) &mdash; finding <strong>0</strong> unclaimed LISA-bright DWDs in Gaia's <code>vari_short_timescale</code> table!</td>
           <td>Proved Gaia DR4 <code>vari_eclipsing_binary</code> (<code>P &ge; 4.8 hr</code>) and <code>vari_compact_companion</code> (<code>P &ge; 6.0 hr</code>) structurally exclude sub-hour binaries, blindly recovered <code>ZTF J2130+4420</code> (<code>|&Delta;&phi;| = 0.004</code>) &amp; <code>ZTF J2055+4651</code>, and exposed scan-law aliasing on <code>ZTF J0538+1953</code> (<code>75.24 min</code> alias).</td>
-          <td><strong>Yes.</strong> Clean all-sky completeness boundary for bright LISA DWDs in Gaia DR4 <code>vari_short_timescale</code> while yielding our 3 live ultra-compact discoveries (PRs #594&ndash;#596).</td>
+          <td><strong>Yes.</strong> Clean all-sky completeness boundary for bright LISA DWDs in Gaia DR4 <code>vari_short_timescale</code> while yielding our 3 live Team E ultra-compact discoveries (PRs #594&ndash;#596).</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Zero false LISA claims; published in Zenodo Preprint #13 (<code>25110421</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required &mdash; characterizes Gaia DR4's structural sub-hour period ceilings &amp; scan-law aliasing across 91,515 blue compact stars.</div>
@@ -1800,17 +1987,20 @@
             <div class="status-line">Zenodo Live &middot; Concept 25110420</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="51" data-uploaded="">
+        <tr data-cat="kill" data-idx="52" data-uploaded="">
           <td>
             <div class="obj-name">Gaia DR4 4053415380338584704 &amp; 5604795986141962624</div>
             <div class="obj-sub">Bulge Parallax-Bias Kill &middot; Composite Triple Kill</div>
-            <span class="tag t-kill">Forensic Kills</span>
+            <span class="tag t-kill">Team B Forensic Kills</span>
           </td>
           <td>Two deceptive long-period BH candidates that our upgraded red-team pipeline caught BEFORE publication: <code>405341</code> looked like a <code>3.36 yr, 2.45 M<sub>&odot;</sub></code> bulge BH, while <code>560479</code> (<code>TYC 7107-202-1</code>) looked like a <code>12.5 yr, 5 M<sub>&odot;</sub></code> BH!</td>
           <td>On <code>405341</code>, our new <strong>60-star local-field DR3+L21 check</strong> proved Gaia DR4 <code>tentative_parallax_bias</code> over-corrects that heavily reddened bulge patch by <strong><code>+0.0281 mas</code> (<code>5.4&sigma;</code>)</strong>, flipping <code>K/K_dark</code> back to unphysical <code>0.876 &lt; 0.95</code> (+48 neighbors, <code>flags != 0</code>). On <code>560479</code>, a <code>1,075 K</code> <code>GSP-Phot</code> vs <code>GSP-Spec</code> clash + SkyMapper UV excess proved a luminous <code>F+F</code> composite triple.</td>
           <td><strong>Yes (Methodology Win!).</strong> First demonstration that local-field single-star parallax calibration catches <code>5.4&sigma;</code> bulge <code>tentative_parallax_bias</code> over-corrections that would otherwise manufacture fake BHs.</td>
           <td><span class="tag v-rescue">Novel Forensic Kills</span><div class="verdict-note">Both rejected before SkyDex submission and published cleanly in Zenodo Preprint #12 v2 (<code>25110127</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required — scientific value is eliminating false-positive BHs &amp; quantifying bulge bias pitfalls.</div>
@@ -1828,8 +2018,7 @@
             <div class="status-line">Killed before SkyDex &middot; Concept 25109336</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="52" data-uploaded="">
+        <tr data-cat="kill" data-idx="53" data-uploaded="">
           <td>
             <div class="obj-name">All-Sky Halo Gaia BH3 Analog Census</div>
             <div class="obj-sub">5,901,111 DR4 NSS Orbits Screened</div>
@@ -1839,6 +2028,10 @@
           <td>Validated our blind 14p pipeline on <code>Gaia BH3</code> itself (recovering <code>32.45 M<sub>&odot;</sub></code>, within <code>0.7%</code>), excluded <code>126</code> DPAC BHs + <code>159,561</code> claims, and exposed every Galactic-plane <code>[M/H] &lt; -1</code> <code>GSP-Phot</code> hit as an OB supergiant or carbon star.</td>
           <td><strong>Yes.</strong> Clean completeness boundary across the entire DR4 NSS catalog + identified <code>3409965993053229952</code> (<code>+16.5 km/s/yr</code> RV surge) as our #1 watch-list target for a single 2026 spectrum.</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Zero false claims; published in Zenodo Preprint #12 v2 (<code>25110127</code>) alongside <code>Gaia BH3</code> positive control.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required — establishes quantitative all-sky closed-orbit completeness across 5.9M DR4 NSS orbits.</div>
@@ -1856,8 +2049,7 @@
             <div class="status-line">Zenodo Live &middot; Concept 25109336</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="53" data-uploaded="">
+        <tr data-cat="kill" data-idx="54" data-uploaded="">
           <td>
             <div class="obj-name">TESS HZ M-Dwarf (823) &amp; White-Dwarf (460) Census</div>
             <div class="obj-sub">WD 1856+534 b Analog UL &lt; 0.725% transiting</div>
@@ -1867,6 +2059,10 @@
           <td>Built an 18,260-TIC upfront exclusion gate (all 3,265 TICs across 47 CSVs of <code>eumemic/exoplanets</code>), blindly recovered <code>WD 1856+534 b</code> at rank #1 (fixing <code>CROWDSAP</code> scaling on <code>PDCSAP_FLUX</code> vs <code>SAP_FLUX</code>), recovered 7 known periodic/EB WDs, and ran 282 blind injection-recovery trials (<code>90.0%</code> completeness).</td>
           <td><strong>Yes.</strong> Derived a quantitative 95% upper limit (<code>&lt; 0.725%</code> transiting / <code>&lt; 28.8%</code> intrinsic for <code>WD 1856+534 b</code> analogs) while staying under <code>1.87 GB</code> total downloads (<code>0</code> HTTP 403s).</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Zero false claims; 659 remaining bright nearby WDs cached &amp; ready for Night 2 to hit 100% all-sky coverage.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required — scientific value is setting a benchmarked 95% occurrence upper limit (<code>&lt; 0.725%</code> transiting).</div>
@@ -1880,12 +2076,11 @@
             <div class="uploaded-sub">Not uploaded (Kill / Null)</div>
           </td>
           <td class="links">
-            <span style="color:var(--muted);font-size:0.8rem;">Documented Null Census</span>
+            <span style="color:var(--muted);font-size:0.8rem;">Saved in repo (Team C)</span>
             <div class="status-line">AMBITIOUS_TEAM_C_REPORT.md</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="54" data-uploaded="">
+        <tr data-cat="kill" data-idx="55" data-uploaded="">
           <td>
             <div class="obj-name">All-Sky Cold T/Y Companion Census (25,889 Hosts)</div>
             <div class="obj-sub">Gaia DR4 &times; CatWISE2020 &times; NEOWISE-R 2021&ndash;2024</div>
@@ -1895,6 +2090,10 @@
           <td>Caught a wicked lookalike around <code>G 161-60</code> (<code>29.8 pc</code>) that matched CatWISE PM to <code>0.10&sigma;</code> AND marched monotonically across 4 <code>unWISE</code> epochs (2010&ndash;2019) — and <strong>killed it by stacking 69 raw 2021&ndash;2024 NEOWISE-R frames</strong>, watching the flaring obscured AGN fade and snap <code>+3.5"</code> back onto a stationary <code>VHS</code> galaxy!</td>
           <td><strong>Yes (Forensic Save!).</strong> Proved CatWISE2020 (<code>W2 &le; 16.7</code>) around <code>d &le; 40 pc</code> high-PM stars is saturated and showed blind out-of-sample 2021&ndash;2024 NEOWISE-R stacking defeats flaring-AGN + galaxy blends.</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Zero false claims; 14/14 positive-control completeness (incl. 2 Backyard Worlds / SPHEREx-WISE discoveries caught by live web search).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required — eliminates the <code>G 161-60</code> AGN false positive &amp; benchmarks CatWISE2020 completeness.</div>
@@ -1908,12 +2107,11 @@
             <div class="uploaded-sub">Not uploaded (Kill / Null)</div>
           </td>
           <td class="links">
-            <span style="color:var(--muted);font-size:0.8rem;">Documented Null Census</span>
+            <span style="color:var(--muted);font-size:0.8rem;">Saved in repo (Team D)</span>
             <div class="status-line">TEAM_D_REPORT.md</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="55" data-uploaded="">
+        <tr data-cat="kill" data-idx="56" data-uploaded="">
           <td>
             <div class="obj-name">4 Refuted Gaia DR4 Planet Impostors</div>
             <div class="obj-sub">HD 78663 (TOK 886) &middot; HD 192771 &middot; HD 7320 &middot; HD 208573</div>
@@ -1923,6 +2121,10 @@
           <td><code>HD 78663</code> has a <code>+9.76 m/s/yr</code> 22.9-yr CORALIE drift + Gaia 7p accel pointing within <code>2.3&deg;</code> of resolved SOAR M-dwarf <code>TOK 886</code>; <code>HD 192771</code> shows a <code>-1.39 km/s</code> drift; <code>HD 7320</code> is a known SB1 binary; <code>HD 208573</code> is flat instead of oscillating by <code>263 m/s</code>.</td>
           <td><strong>Yes.</strong> Demonstrated how 22&ndash;25 yr ESO Phase 3 archives + HGCA + speckle imaging cleanly weed out false-positive Gaia DR4 astrometric planet candidates.</td>
           <td><span class="tag v-rescue">Novel Refutations</span><div class="verdict-note"><code>HD 78663</code>, <code>HD 192771</code>, and <code>HD 208573</code> Gaia DR4 refutations are 100% novel; <code>HD 7320</code> applies prior SB1 literature (Latham+2002, SB9, Barbato+2023) to refute Gaia's DR4 planet label.</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required — 22&ndash;25 yr ESO RVs + speckle imaging conclusively eliminate all 4 false-positive Gaia planet labels.</div>
@@ -1940,8 +2142,7 @@
             <div class="status-line">Published in Zenodo Paper #9</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="56" data-uploaded="">
+        <tr data-cat="kill" data-idx="57" data-uploaded="">
           <td>
             <div class="obj-name">Gaia DR4 530853495319257600</div>
             <div class="obj-sub">K3III + 1.8136 d Eclipsing Triple</div>
@@ -1951,6 +2152,10 @@
           <td>Our independent red-team auditor ran a period search on raw Gaia DR4 brightness data (<code>EpochPhotometry</code>) and caught blue-tinted 1.5&ndash;2% dips (<code>FAP = 1.15 &times; 10<sup>-13</sup></code>), proving a <code>1.4 + 1.4 Sun</code> twin-star inner binary masquerading as a black hole!</td>
           <td><strong>Yes!</strong> Turned a dangerous false alarm into a textbook anti-impostor diagnostic published in our Zenodo paper (<code>EpochPhotometry</code> periodogram + parallax zero-point test).</td>
           <td><span class="tag v-rescue">Novel Forensic Kill</span><div class="verdict-note">NOT a black hole — killed BEFORE SkyDex submission and published honestly in Zenodo 25098777 as a warning/method for other BH hunters!</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required — <code>1.8136 d</code> Gaia DR4 eclipses conclusively eliminate the false-positive BH hypothesis.</div>
@@ -1968,8 +2173,7 @@
             <div class="status-line">Killed before SkyDex &middot; Published as refutation</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="57" data-uploaded="">
+        <tr data-cat="kill" data-idx="58" data-uploaded="">
           <td>
             <div class="obj-name">HD 200297 b (Gaia-8 b)</div>
             <div class="obj-sub">Gaia-ASOI-06437 &middot; 1.57 M_Jup</div>
@@ -1979,6 +2183,10 @@
           <td>Our original search filtered <code>known_system IS NULL</code> but forgot to also check <code>gaia_confirmed_id IS NULL</code>. Our preprint author caught <code>gaia_confirmed_id = "Gaia-8"</code> in the raw Gaia CSV <strong>before</strong> we wrote the paper or opened a SkyDex PR!</td>
           <td><strong>Pipeline Benchmark Only.</strong> Zero false claim was published — we halted immediately, patched our novelty gate, and now use <code>Gaia-8 b</code> purely as an internal accuracy check while searching the rest of Gaia DR4.</td>
           <td><span class="tag v-no">NO &mdash; Already Gaia-8 b</span><div class="verdict-note">Caught in time! Never submitted to SkyDex or Zenodo. Confirmed all our other entries have <code>gaia_confirmed_id = NULL</code>.</div></td>
+          <td>
+            <span class="status-pill val-na">Confirmed by ESA Gaia (Gaia-8 b; Halted)</span>
+            <div class="val-note"><code>TRICERATOPS: N/A</code> (non-transiting 3D Ast+RV). Prior-claimed by ESA Gaia team.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">Already confirmed by Gaia DPAC as <code>Gaia-8 b</code>; no further action needed — retained solely as an internal 3D pipeline benchmark.</div>
@@ -1996,8 +2204,7 @@
             <div class="status-line">Zero false submission</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="58" data-uploaded="">
+        <tr data-cat="kill" data-idx="59" data-uploaded="">
           <td>
             <div class="obj-name">TIC 1441057 b</div>
             <div class="obj-sub">2.0935 d &middot; 2.74 R_&oplus; &middot; Octans (~35 Myr)</div>
@@ -2007,6 +2214,10 @@
           <td>Missed by ExoFOP/NEA/arXiv/Zenodo/SkyDex because it was posted in an independent open-science GitHub catalog (<code>github.com/eumemic/exoplanets</code>, 2026-10-08). Our auditor ran a live web/GitHub sweep and caught the exact <code>2.093531 d, 2.74 R_Earth</code> match immediately!</td>
           <td><strong>Caught in Time!</strong> We halted submission immediately, verified 0 of our other discoveries appear in <code>eumemic/exoplanets</code>, and added GitHub/web search as a permanent Stage-1 novelty check.</td>
           <td><span class="tag v-no">NO &mdash; Prior Public Claim</span><div class="verdict-note">Published 2026-10-08 on <code>eumemic/exoplanets</code>. Never submitted to SkyDex or Zenodo.</div></td>
+          <td>
+            <span class="status-pill val-halted">No &mdash; Halted (Prior Claim)</span>
+            <div class="val-note">10&times;1M: <code>FPP<sub>raw</sub> = 0.0924 &plusmn; 0.0031</code>, <code>NFPP<sub>raw</sub> = 0.0801 &plusmn; 0.0022</code> (<code>&gt;&gt; 0.001</code>); <code>FPP<sub>RV+centroid</sub> = 0.0134</code>.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">Prior public claim caught by Stage-1 gate; halted cleanly with zero duplicate submission.</div>
@@ -2024,8 +2235,7 @@
             <div class="status-line">Zero false submission</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="59" data-uploaded="">
+        <tr data-cat="kill" data-idx="60" data-uploaded="">
           <td>
             <div class="obj-name">Gaia DR4 3105826332188487808</div>
             <div class="obj-sub">CoRoT 102991663 &middot; 2.65 kpc</div>
@@ -2035,6 +2245,10 @@
           <td>Gaia's photometric pipeline (<code>GSP-Phot</code>) misread the star's temperature by <code>+810 K</code>, artificially inflating the official <code>nss_masses</code> giant mass to <code>2.22 M<sub>&odot;</sub></code>. At the true spectroscopic <code>1.0&ndash;1.5 M<sub>&odot;</sub></code>, the companion drops to <code>2.26&ndash;2.66 M<sub>&odot;</sub></code> (below the <code>2.8 M<sub>&odot;</sub></code> DWD ceiling).</td>
           <td><strong>Yes (Cautionary Discovery!).</strong> Demoted it honestly BEFORE SkyDex submission and published it in Zenodo Paper #10 (preserved in v2 <code>25109133</code>) as a warning showing how <code>GSP-Phot</code> temperature biases can manufacture fake <code>&gt;3 M<sub>&odot;</sub></code> black holes!</td>
           <td><span class="tag v-rescue">Honest Downgrade</span><div class="verdict-note">Not submitted to SkyDex as an unambiguous BH; published honestly as a cautionary case study in Zenodo 25109133 (v2).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation required as a BH claim — DR3 spectroscopic <code>log g = 1.44</code> conclusively exposes the <code>+810 K</code> <code>GSP-Phot</code> mass bias.</div>
@@ -2052,8 +2266,7 @@
             <div class="status-line">Downgraded before SkyDex &middot; Published cleanly</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="60" data-uploaded="">
+        <tr data-cat="kill" data-idx="61" data-uploaded="">
           <td>
             <div class="obj-name">WINGS J032952.10-522024.4 (+ Roman Forensic Falsifications)</div>
             <div class="obj-sub">Abell 3128 &middot; 15.6&sigma; Lens Kill &middot; AT 2026amtf #1/179,508</div>
@@ -2063,6 +2276,10 @@
           <td>Vetted raw AWS S3 chunked-LZ4 ASDF Roman WFI cutouts of <code>WINGS J032952.10-522024.4</code> (disproving lensing at <code>15.6&sigma;</code>, <code>&Delta;&chi;&sup2; = +228.3</code>), inspected raw Roman/DECam frames to eliminate 2 bogus optical transients, and benchmarked end-to-end transient recovery on <code>AT 2026amtf</code> (<code>#1 / 179,508</code>).</td>
           <td><strong>Yes (Forensic Falsifications &amp; Control!).</strong> Blocked 3 tempting false alarms in NASA Roman first-light imagery while validating blind transient discovery at rank <code>#1 / 179,508</code>.</td>
           <td><span class="tag v-rescue">Novel Forensic Kills</span><div class="verdict-note">Not submitted to SkyDex (forensic falsification / positive control); published honestly in Zenodo Preprint #17 (<code>25127269</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation needed &mdash; raw Roman WFI &amp; DECam pixels conclusively falsify the strong-lens impostor (<code>15.6&sigma;</code>) and 2 false optical transients.</div>
@@ -2080,8 +2297,7 @@
             <div class="status-line">Zenodo Live &middot; Concept 25127268</div>
           </td>
         </tr>
-
-        <tr data-cat="kill" data-idx="61" data-uploaded="">
+        <tr data-cat="kill" data-idx="62" data-uploaded="">
           <td>
             <div class="obj-name">unWISE 14-Yr Shift-and-Stack Y-Dwarf Census (414 Stars d &le; 20 pc) &amp; 15 Moving 45&deg; WISE Spider Impostors</div>
             <div class="obj-sub">W2 = 16.7 &rarr; 18.07 &middot; 102 Deep Fields &middot; 95% CL Limits</div>
@@ -2091,6 +2307,10 @@
           <td>Engineered a novel <strong>static-profiled velocity-matched shift-and-stack</strong> across 14 years of <code>unWISE</code> <code>W2</code> data, collapsing background-source confusion from <strong><code>12.1&ndash;19.4&times;</code> down to <code>1.131</code></strong>, calibrating <code>102</code> deep fields to <code>W2 = 18.07</code>, and proving all <code>15/15</code> moving detections trace <code>45&deg;</code> WISE secondary-mirror diffraction spikes.</td>
           <td><strong>Yes (Novel Method + Instrumental Impostor Paper!).</strong> Static-profiled velocity-matched shift-and-stack (<code>12.1&ndash;19.4&times; &rarr; 1.131</code> confusion collapse), systematic exposure of <code>15/15</code> moving <code>45&deg;</code> WISE spider impostors, and calibrated <code>95% CL</code> wide-Y-dwarf limits.</td>
           <td><span class="tag v-method">Clean Benchmarked Null</span><div class="verdict-note">Honest null census + instrumental impostor paper (not submitted to SkyDex); published in Zenodo Preprint #20 (<code>25134107</code>).</div></td>
+          <td>
+            <span class="status-pill val-na">N/A &mdash; Null / Refutation</span>
+            <div class="val-note">Non-claim forensic refutation, downgrade, or null census.</div>
+          </td>
           <td>
             <span class="status-pill st-refute">Confirmed Refutation / Benchmarked Null</span>
             <div class="confirm-note">No further observation needed &mdash; establishes calibrated <code>95% CL</code> wide-Y-dwarf occurrence upper limits (<code>Y0+ &lt; 1.39%</code>, <code>Y1+ &lt; 4.74%</code>, <code>Y2&ndash;Y3+ &lt; 15.22%</code>, WDs <code>&lt; 12.18%</code>) and eliminates moving <code>45&deg;</code> spider false positives.</div>
@@ -2114,9 +2334,11 @@
   </div>
 
   <div class="footnote">
-    <strong>Live Status (2026-12-12):</strong> <strong>44 live merged SkyDex findings</strong> (+ <strong>2 live visual follow-up cards</strong> <a href="https://github.com/macrogrants/skydex/pull/578" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#578</a> &amp; <a href="https://github.com/macrogrants/skydex/pull/579" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#579</a> = <strong>46 merged SkyDex PRs</strong>, including NASA Roman First-Light <a href="https://github.com/macrogrants/skydex/pull/781" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#781</a>, <a href="https://github.com/macrogrants/skydex/pull/782" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#782</a>, <a href="https://github.com/macrogrants/skydex/pull/783" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#783</a>, SIP-CRN ML <a href="https://github.com/macrogrants/skydex/pull/794" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#794</a>, <a href="https://github.com/macrogrants/skydex/pull/796" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#796</a>, <a href="https://github.com/macrogrants/skydex/pull/797" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#797</a>, and JWST VENUS <a href="https://github.com/macrogrants/skydex/pull/826" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#826</a>, <a href="https://github.com/macrogrants/skydex/pull/827" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#827</a>, <a href="https://github.com/macrogrants/skydex/pull/828" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#828</a>, plus deep TNO, Jupiter-analog, microlensing, ultra-compact, dark-remnant, and peer-review updates <code>#549</code> &amp; <code>#552</code>), <strong>20 independently refereed Zenodo preprints</strong> (<code>#1&ndash;#20</code>, incl. <strong>Preprint #17</strong> Roman First-Light <a href="https://doi.org/10.5281/zenodo.25127269" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">10.5281/zenodo.25127269</a>, <strong>Preprint #18 v2</strong> JWST VENUS <a href="https://doi.org/10.5281/zenodo.25131462" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">10.5281/zenodo.25131462</a>, <strong>Preprint #19</strong> SIP-CRN ML <a href="https://doi.org/10.5281/zenodo.25128058" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">10.5281/zenodo.25128058</a>, and <strong>Preprint #20</strong> <code>unWISE</code> 14-Yr Y-Dwarf Census <a href="https://doi.org/10.5281/zenodo.25134107" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">10.5281/zenodo.25134107</a>), and <strong>11 Outer Solar System discoveries submitted to the IAU Minor Planet Center</strong> (<strong>8/8 MPC ADES precoveries accepted with <code>42</code> unique MPC obsIDs</strong> + 3 ITF-to-ITF linkages via the MPC ID API).
+    <strong>Live Status (2026-12-14):</strong> <strong>62 cataloged rows</strong> &mdash; <strong>45 live merged SkyDex cards / 70 total SkyDex objects</strong> (incl. Wave 4 blind catalog <a href="https://github.com/macrogrants/skydex/pull/1413" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">PR #1413</a> with <code>batch_count: 25</code> + <strong>2 live visual follow-up cards</strong> <a href="https://github.com/macrogrants/skydex/pull/578" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#578</a> &amp; <a href="https://github.com/macrogrants/skydex/pull/579" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">#579</a>), <strong>21 independently refereed Zenodo preprints</strong> (<code>#1&ndash;#21</code>, incl. <strong>Preprint #21</strong> Wave 4 SIP-CRN 25-Orbit Catalog <a href="https://doi.org/10.5281/zenodo.25173801" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">10.5281/zenodo.25173801</a>, <strong>Preprint #17</strong> Roman First-Light <a href="https://doi.org/10.5281/zenodo.25127269" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">25127269</a>, <strong>Preprint #18 v2</strong> JWST VENUS <a href="https://doi.org/10.5281/zenodo.25131462" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">25131462</a>, <strong>Preprint #19</strong> SIP-CRN ML <a href="https://doi.org/10.5281/zenodo.25128058" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">25128058</a>, and <strong>Preprint #20</strong> <code>unWISE</code> 14-Yr Y-Dwarf Census <a href="https://doi.org/10.5281/zenodo.25134107" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">25134107</a>), and <strong>11 Outer Solar System discoveries submitted to the IAU Minor Planet Center</strong> (<strong>8/8 MPC ADES precoveries accepted with <code>42</code> unique MPC obsIDs</strong> + 3 ITF-to-ITF linkages via the MPC ID API).
     <br/>
-    <strong>Data &amp; Attribution:</strong> Compiled by <strong>Nikhil Vinay Sharma</strong> (Independent Researcher, USA &middot; <a href="https://orcid.org/0009-0007-9457-0096" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">ORCID 0009-0007-9457-0096</a>). All findings derive from public astronomical archives (Gaia DR4, NASA Roman, JWST, TESS, DECam/NOIRLab, unWISE, ESO, LAMOST, and OGLE).
+    <strong>Validation Note:</strong> Formal statistical transit validation via <code>TRICERATOPS</code> follows the Giacalone et al. (2021) threshold (<code>FPP &lt; 0.015</code> <strong>AND</strong> <code>NFPP &lt; 0.001</code>). Non-transiting 3D astrometric + RV planets are dynamically confirmed via direct orbital mass measurement (<code>TRICERATOPS: N/A</code>).
+    <br/>
+    <strong>Data &amp; Attribution:</strong> Compiled by <strong>Nikhil Vinay Sharma</strong> (Independent Researcher &middot; <a href="https://orcid.org/0009-0007-9457-0096" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">ORCID 0009-0007-9457-0096</a>). All findings derive from public astronomical archives (Gaia DR4, NASA Roman, JWST, TESS, DECam/NOIRLab, unWISE, ESO, LAMOST, and OGLE).
   </div>
 </div>
 

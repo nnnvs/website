@@ -303,9 +303,9 @@
     <button class="pill" data-filter="planet">Exoplanets</button>
     <button class="pill" data-filter="kill">Kills, Downgrades &amp; Null Censuses</button>
     <select id="sort-select" class="sort-select" title="Sort rows by SkyDex upload time">
-      <option value="default">Sort: Default order</option>
-      <option value="newest">Sort: SkyDex Upload (Newest first)</option>
+      <option value="newest" selected>Sort: SkyDex Upload (Newest first)</option>
       <option value="oldest">Sort: SkyDex Upload (Oldest first)</option>
+      <option value="default">Sort: Category / Wave order</option>
     </select>
   </div>
 
@@ -3273,7 +3273,7 @@
   const tbody = document.querySelector('#ledger tbody');
   const rows = Array.from(tbody.querySelectorAll('tr'));
   let activeCat = 'all';
-  let sortMode = 'default';
+  let sortMode = 'newest';
 
   // Auto-populate exact row counts on every category pill so counts never drift
   const counts = { all: rows.length };
@@ -3338,6 +3338,10 @@
   });
 
   searchInput.addEventListener('input', render);
+
+  // Default initial sort: newest SkyDex uploads first
+  applySort();
+  render();
 </script>
 </body>
 </html>

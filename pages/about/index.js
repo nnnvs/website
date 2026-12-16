@@ -31,7 +31,10 @@ const About = () => {
                         Previously, I did my Master's in Computer Science at {''}
                         <a href="https://cims.nyu.edu/">
                            NYU Courant
-                        </a>{''}. These days, as a side project I'm working on finding new exo-planets from the vast space data!
+                        </a>{''}. These days, as a side project I'm working on{' '}
+                        <a href="https://skydex.org/u/nnnvs">
+                           finding objects of interest
+                        </a>{''} from the vast space data!
                      </div>
                      <div>
                         Previously, I've worked at Capital One, {''}

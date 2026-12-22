@@ -6,7 +6,7 @@
    header,
    summary {
       font-size: 15px;
-      color: #606976;
+      color: var(--secondary);
    }
    header {
       display: flex;
@@ -47,7 +47,7 @@
       font: 14px/1.65 monospace;
    }
    details {
-      border-top: 1px solid #e2e4e8;
+      border-top: 1px solid var(--rule);
       padding-top: 20px;
       margin-top: 50px;
    }

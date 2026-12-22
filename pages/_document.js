@@ -5,7 +5,9 @@ export default class SiteDocument extends Document {
    render() {
       return (
          <Html lang="en">
-            <Head />
+            <Head>
+               <script src="/theme.js" />
+            </Head>
             <body>
                <Main />
                <NextScript />

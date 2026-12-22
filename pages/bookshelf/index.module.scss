@@ -1,8 +1,8 @@
 @import '../../styles/global.scss';
 
-$ink: #262520;
-$muted: #706e68;
-$line: #e7e5df;
+$ink: var(--warm-text, #262520);
+$muted: var(--warm-muted, #706e68);
+$line: var(--rule);
 $serif: Georgia, 'Times New Roman', serif;
 
 .page {
@@ -21,7 +21,7 @@ $serif: Georgia, 'Times New Roman', serif;
 
    button:focus-visible,
    summary:focus-visible {
-      outline: 2px solid #936037;
+      outline: 2px solid var(--warm-focus, #936037);
       outline-offset: 4px;
    }
 
@@ -107,13 +107,13 @@ $serif: Georgia, 'Times New Roman', serif;
 }
 
 .search {
-   border: 1px solid #dcdad4;
+   border: 1px solid var(--search-border, #dcdad4);
    padding: 0 12px;
    gap: 8px;
    min-width: 0;
 
    &:focus-within {
-      border-color: #936037;
+      border-color: var(--warm-focus, #936037);
    }
 
    input {
@@ -125,12 +125,13 @@ $serif: Georgia, 'Times New Roman', serif;
       border: none;
       padding: 0;
       outline: none;
+      &::placeholder { color: $muted; opacity: 1; }
       background: transparent;
    }
 }
 
 .views {
-   background: #f2f1ee;
+   background: var(--panel, #f2f1ee);
    padding: 3px;
 
    button {
@@ -145,8 +146,8 @@ $serif: Georgia, 'Times New Roman', serif;
       }
 
       &[aria-pressed='true'] {
-         color: white;
-         background: #393731;
+         color: var(--page-bg);
+         background: var(--warm-text, #393731);
          box-shadow: 0 1px 4px #352a1b25;
       }
    }
@@ -205,7 +206,7 @@ $serif: Georgia, 'Times New Roman', serif;
 }
 
 .recommended {
-   color: #925c13;
+   color: var(--warm-focus, #925c13);
    font-size: 13px;
    margin-top: 6px;
 }
@@ -214,7 +215,7 @@ $serif: Georgia, 'Times New Roman', serif;
    grid-template-columns: repeat(4, minmax(0, 1fr));
    gap: 24px;
    padding: 28px 32px;
-   background: #f7f5ef;
+   background: var(--warm-panel, #f7f5ef);
    border-radius: 12px;
 
    .cover {
@@ -287,6 +288,7 @@ $serif: Georgia, 'Times New Roman', serif;
       width: 36px;
       height: 36px;
       background: white;
+      color: #262520;
       font-size: 24px;
       box-shadow: 0 1px 6px #0002;
    }

@@ -3,6 +3,8 @@
    font-size: 18px;
    line-height: 1.7;
    img {
+      filter: var(--portrait-filter, none);
+      clip-path: var(--portrait-clip, none);
       float: right;
       margin-left: 24px;
    }
@@ -11,7 +13,7 @@
    }
    small {
       display: block;
-      color: #64676f;
+      color: var(--secondary);
       font-size: 14px;
       margin-top: 5px;
    }

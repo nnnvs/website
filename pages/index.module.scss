@@ -5,6 +5,8 @@
    padding: 18px 5% 10px 0;
    gap: 32px;
    img {
+      filter: var(--portrait-filter, none);
+      clip-path: var(--portrait-clip, none);
       order: 1;
    }
    h1 {
@@ -43,7 +45,7 @@
       margin-bottom: 12px;
    }
    .books {
-      background: #f5efe5;
+      background: var(--warm-panel, #f5efe5);
       position: relative;
       img {
          position: absolute;

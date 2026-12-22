@@ -6,6 +6,18 @@
   --red-fg: #a13732;
   --surface: #f5f7fa;
 }
+:root[data-theme="dark"] {
+  --ink: var(--text);
+  --muted: var(--secondary);
+  --line: var(--rule);
+  --accent: var(--link);
+  --red-fg: #ffa7ad;
+  --surface: #1b222e;
+  --highlight: #202c40;
+  --control: #19212d;
+  --selected: #394b66;
+  --code: #293446;
+}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -18,7 +30,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 button, select, input { font: inherit; color: inherit; }
 button, select, summary { cursor: pointer; }
 button { background: none; border: 0; padding: 0; }
-:focus-visible { outline: 2px solid #528ae1; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .wrap { max-width: 1100px; padding: 0 40px; margin: auto; }
 h1, h2, h3, dl, dd { margin: 0; }
 h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; line-height: 1.12; }
@@ -62,7 +74,7 @@ h1 { font-size: clamp(54px, 6vw, 76px); letter-spacing: -.045em; margin: 9px 0 1
 .section-head { gap: 14px; margin: 36px 0 20px; }
 h2 { font-size: 36px; letter-spacing: -.04em; }
 #count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-#views { padding: 3px; background: #edf0f4; border-radius: 9px; margin-left: auto; }
+#views { padding: 3px; background: var(--panel, #edf0f4); border-radius: 9px; margin-left: auto; }
 #views button {
   gap: 7px;
   font-size: 14px;
@@ -71,7 +83,7 @@ h2 { font-size: 36px; letter-spacing: -.04em; }
   padding: 6px 13px;
   color: var(--muted);
 }
-#views [aria-pressed="true"] { color: var(--ink); background: white; box-shadow: 0 1px 4px #10264920; }
+#views [aria-pressed="true"] { color: var(--ink); background: var(--selected, white); box-shadow: 0 1px 4px #10264920; }
 #views svg, .search svg {
   width: 17px; height: 17px;
   flex: none;
@@ -84,20 +96,21 @@ h2 { font-size: 36px; letter-spacing: -.04em; }
 .search, select {
   height: 43px;
   font-size: 14px;
-  border: 1px solid #d2d8e1;
-  background: white;
+  border: 1px solid var(--search-border, #d2d8e1);
+  background: var(--control, white);
   border-radius: 9px;
   padding: 0 14px;
 }
 .search { flex: 1; gap: 10px; min-width: 0; color: var(--muted); }
-.search input { width: 100%; min-width: 0; outline: 0; border: 0; padding: 0; color: var(--ink); }
-.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px #e1eaf7; }
+.search input { width: 100%; min-width: 0; outline: 0; border: 0; padding: 0; color: var(--ink); background: transparent; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--selected, #e1eaf7); }
 select {
   width: 22%;
   text-overflow: ellipsis;
   appearance: none;
   padding-right: 36px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23545f71' stroke-width='1.6'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") right 14px center no-repeat;
+  background: var(--control, white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23545f71' stroke-width='1.6'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") right 14px center no-repeat;
 }
 #sort-select { width: 19%; }
 #results, .table-shell { border: 1px solid var(--line); border-radius: 12px; }
@@ -134,11 +147,11 @@ select {
   font-size: 12px;
   font-weight: 550;
 }
-.categories .tno, .tag, .val-na, .fu-none { background: #e7effc; color: #315b93; }
+.categories .planet, .categories .tno, .tag, .val-na, .fu-none { background: #e7effc; color: #315b93; }
 .categories .dwarf, .categories .centaur, .st-candidate, .st-unproven, .st-lowconf { background: #fff1db; color: #93550e; }
-.categories .planet, .st-confirmed, .fu-survives, .v-yes { background: #def4ec; color: #116750; }
+.st-confirmed, .fu-survives, .v-yes { background: #def4ec; color: #116750; }
 .categories .kill, .v-no, .st-refute, .val-halted { background: #ffecea; color: var(--red-fg); }
-.entry[open] summary, .entry summary:hover, tr:hover { background: #f6f9fe; }
+.entry[open] summary, .entry summary:hover, tr:hover { background: var(--highlight, #f6f9fe); }
 #empty { margin: 36px auto; text-align: center; color: var(--muted); }
 #empty button { text-decoration: underline; color: var(--accent); }
 .fields {
@@ -153,7 +166,7 @@ select {
 .obj-name, .diam-main, .uploaded-main { font-weight: 600; }
 .obj-sub, .diam-sub, .uploaded-sub, .status-line { color: var(--muted); font-size: 13px; }
 .tag, .status-pill { margin: 5px 2px 5px 0; }
-code { font-size: .9em; background: #eff2f6; padding: 1px 3px; border-radius: 3px; }
+code { font-size: .9em; background: var(--code, #eff2f6); padding: 1px 3px; border-radius: 3px; }
 .table-shell { overflow: auto; max-height: 76vh; }
 table { border-spacing: 0; width: 100%; min-width: 2500px; table-layout: fixed; }
 th, td { padding: 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
@@ -242,7 +255,14 @@ footer a { color: var(--muted); font-size: 14px; text-decoration: none; }
 }
 
 .entry { scroll-margin-top: 14px; }
-.categories .planet { background: #e7effc; color: #315b93; }
+[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23b4c7df' stroke-width='1.6'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] :where(.categories span, .tag, .status-pill) { background: #332f50; color: #d7cfff; }
+:root[data-theme="dark"] :where(.categories .planet, .categories .tno, .tag, .val-na, .fu-none) { background: #213553; color: #b4d3ff; }
+:root[data-theme="dark"] :where(.categories .dwarf, .categories .centaur, .st-candidate, .st-unproven, .st-lowconf) { background: #49341e; color: #ffcf93; }
+:root[data-theme="dark"] :where(.st-confirmed, .fu-survives, .v-yes) { background: #173e36; color: #98ebd3; }
+:root[data-theme="dark"] :where(.categories .kill, .v-no, .st-refute, .val-halted) { background: #4b282e; color: var(--red-fg); }
 .permalink { display: inline-block; margin: 12px 20px; font-size: 14px; }
 @media (max-width: 740px) {
   #evidence { width: 100%; order: 1; }

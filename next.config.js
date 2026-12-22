@@ -1,5 +1,18 @@
 const config = {
    webpack(config, { dev, isServer }) {
+      // Next 9's loader prefers node-sass when a build cache or optional peer
+      // supplies it, even if its native binding cannot run on this Node version.
+      for (const group of config.module.rules) {
+         for (const rule of group.oneOf || []) {
+            if (!Array.isArray(rule.use)) continue;
+            for (const loader of rule.use) {
+               if (loader.loader && loader.loader.includes('sass-loader')) {
+                  loader.options.implementation = require('sass');
+               }
+            }
+         }
+      }
+
       function imageFile(extension) {
          return {
             loader: require.resolve('file-loader'),

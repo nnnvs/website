@@ -61,6 +61,7 @@ export const finished = [
    { title: 'Kitchen Confidential', author: 'Anthony Bourdain', cover: 'kitchen-confidential' },
    { title: 'The Sense of an Ending', author: 'Julian Barnes', cover: 'sense-of-an-ending' },
    { title: 'A Suitable Boy', author: 'Vikram Seth', cover: 'suitable-boy' },
+   { title: 'Shantaram', author: 'Gregory David Roberts', cover: 'shantaram' },
    {
       title: 'I Too Had a Love Story',
       author: 'Ravinder Singh',

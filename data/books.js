@@ -35,7 +35,6 @@ export const finished = [
    { title: 'Flowers for Algernon', author: 'Daniel Keyes', cover: 'flowers-for-algernon' },
    { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
    { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
-   { title: 'Acts of God', author: 'Kanan Gill', cover: 'acts-of-god' },
    { title: 'Normal People', author: 'Sally Rooney', cover: 'normal-people' },
    { title: 'The Catcher in the Rye', author: 'J. D. Salinger', cover: 'catcher-in-the-rye' },
    { title: 'Zero to One', author: 'Peter Thiel with Blake Masters', cover: 'zero-to-one' },
@@ -43,6 +42,12 @@ export const finished = [
    { title: 'The Three-Body Problem', author: 'Cixin Liu', cover: 'three-body-problem' },
    { title: 'The Dark Forest', author: 'Cixin Liu', cover: 'dark-forest' },
    { title: 'Death’s End', author: 'Cixin Liu', cover: 'deaths-end' },
+   {
+      title: 'A Game of Thrones',
+      author: 'George R. R. Martin',
+      cover: 'a-game-of-thrones',
+      alias: 'GOT A Song of Ice and Fire',
+   },
    { title: 'Looking for Alaska', author: 'John Green', cover: 'looking-for-alaska' },
    { title: 'The Fault in Our Stars', author: 'John Green', cover: 'fault-in-our-stars' },
    { title: 'Norwegian Wood', author: 'Haruki Murakami', cover: 'norwegian-wood' },
@@ -52,9 +57,27 @@ export const finished = [
       author: 'Lawrence Wright',
       cover: 'looming-tower',
    },
+   { title: 'The Kite Runner', author: 'Khaled Hosseini', cover: 'kite-runner' },
    { title: 'Kitchen Confidential', author: 'Anthony Bourdain', cover: 'kitchen-confidential' },
    { title: 'The Sense of an Ending', author: 'Julian Barnes', cover: 'sense-of-an-ending' },
    { title: 'A Suitable Boy', author: 'Vikram Seth', cover: 'suitable-boy' },
+   {
+      title: 'I Too Had a Love Story',
+      author: 'Ravinder Singh',
+      cover: 'i-too-had-a-love-story',
+   },
+   {
+      title: '2 States: The Story of My Marriage',
+      author: 'Chetan Bhagat',
+      cover: '2-states',
+      alias: 'Two States',
+   },
+   { title: 'Acts of God', author: 'Kanan Gill', cover: 'acts-of-god' },
+   {
+      title: 'The Perks of Being a Wallflower',
+      author: 'Stephen Chbosky',
+      cover: 'perks-of-being-a-wallflower',
+   },
    {
       title: 'The Subtle Art of Not Giving a F*ck',
       author: 'Mark Manson',
@@ -150,12 +173,14 @@ export const finished = [
       author: 'J. K. Rowling, John Tiffany and Jack Thorne',
       cover: 'cursed-child',
    },
+   { title: 'A Study in Scarlet', author: 'Arthur Conan Doyle', cover: 'a-study-in-scarlet' },
    {
       title: 'The Hound of the Baskervilles',
       author: 'Arthur Conan Doyle',
       cover: 'hound-of-the-baskervilles',
    },
    { title: 'Gulliver’s Travels', author: 'Jonathan Swift', cover: 'gullivers-travels' },
+   { title: 'Lord of the Flies', author: 'William Golding', cover: 'lord-of-the-flies' },
    {
       title: 'Charlie and the Chocolate Factory',
       author: 'Roald Dahl',
@@ -307,6 +332,12 @@ export const finished = [
       author: 'Franklin W. Dixon',
       cover: 'mystery-at-devils-paw',
       alias: 'The Hardy Boys 38 (1959, 1973)',
+   },
+   {
+      title: 'The Clue of the Broken Blade',
+      author: 'Franklin W. Dixon',
+      cover: 'clue-of-the-broken-blade',
+      alias: 'The Hardy Boys 21 (1942, 1969)',
    },
 ];
 

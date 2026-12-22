@@ -89,7 +89,7 @@ body { background: var(--page-bg); }
    background: center / contain no-repeat;
 }
 .site-nav .about-link { color: #703f31; background: #f9eae5; }
-.site-actions .about-link::before { background-image: url('/portrait.svg'); }
+.site-actions .about-link::before { background-image: url('/profile-card.svg'); }
 .site-nav .about-link:hover { background: #f4dad1; }
 .site-nav .notes-link { color: #504279; background: #efecfa; }
 .site-actions .notes-link::before { background-image: url('/notebook.svg'); }

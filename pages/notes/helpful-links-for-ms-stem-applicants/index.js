@@ -1,52 +1,53 @@
 import React from 'react';
 import Post from '../../../components/Post/Post';
-export const config = {
-   title: 'Helpful Guides for Grad School Applicants in STEM',
-   description:
-      'The Grad School Admission Application cycle is a long and tiresome process. These are some links I generally send out to applicants that reach out to me.',
-   date: '12/23/2021',
-   external: false,
-   url: 'http://nikhilvs.com/notes/helpful-links-for-ms-stem-applicants/',
-   categories: ['Grad School'],
-   link_text: 'blog',
-   slug: 'helpful-links-for-ms-stem-applicants',
-   featured: false,
-};
+import { grad } from '../../../data/writing';
 
-const HelpfulLinks = () => {
+export default function HelpfulLinks() {
    return (
-      <Post config={config}>
-         <p> The Grad School Admission Application cycle is a long and tiresome process. These are some links I generally send out to applicants that reach out to me. </p>
+      <Post config={grad}>
+         <p>
+            I started this list for STEM applicants in 2021. Application requirements change, so
+            check each program’s current instructions before you apply.
+         </p>
          <ul>
             <li>
-               Useful links:  <a href="https://www.cs.utexas.edu/~vijay/links.htm">https://www.cs.utexas.edu/~vijay/links.htm</a>{''}
+               <a href="https://www.cs.utexas.edu/graduate/apply">
+                  See how UT Austin structures its computer science application
+               </a>
             </li>
             <li>
-            A few points on Statement of Purpose: <a href="https://threadreaderapp.com/thread/933388419589459969.html">https://threadreaderapp.com/thread/933388419589459969.html</a>{''}
+               <a href="https://threadreaderapp.com/thread/933388419589459969.html">
+                  Draft a statement of purpose
+               </a>
             </li>
             <li>
-            Guide on Letter of Recommendations: <a href="https://cs.brown.edu/~sk/Memos/Grad-School-Recos/">https://cs.brown.edu/~sk/Memos/Grad-School-Recos/</a>{''}
+               <a href="https://cs.brown.edu/people/sk/Memos/Grad-School-Recos/">
+                  Ask for a letter of recommendation
+               </a>
             </li>
             <li>
-            General Guide by Matt Might - <a href="http://matt.might.net/articles/how-to-apply-and-get-in-to-graduate-school-in-science-mathematics-engineering-or-computer-science/">
-               http://matt.might.net/articles/how-to-apply-and-get-in-to-graduate-school-in-science-mathematics-engineering-or-computer-science/</a>{''}
+               <a href="https://matt.might.net/articles/how-to-apply-and-get-in-to-graduate-school-in-science-mathematics-engineering-or-computer-science/">
+                  Plan your application with Matt Might’s guide
+               </a>
             </li>
             <li>
-            Unfortunately, CGPA is a massive factor for the university adcoms. If your GPA is on the lower end, 
-            please read <a href="https://www.reddit.com/r/GradSchool/comments/25gj24/a_somewhat_notgentle_guide_to_getting_into_grad/">this reddit post</a>. 
+               <a href="https://www.reddit.com/r/GradSchool/comments/25gj24/a_somewhat_notgentle_guide_to_getting_into_grad/">
+                  Read a student’s perspective on applying with a lower GPA
+               </a>
             </li>
-            <li>During the entire application cycle, you'll need to send cold emails to a lot of people. Oftentimes, you won't get a reply the first time.
-               <a href="https://guzey.com/follow-up/"> It's your responsiblity to follow up.</a> 
-            </li>    
+            <li>
+               <a href="https://guzey.com/follow-up/">Follow up on an unanswered email</a>
+            </li>
          </ul>
-
-         <p> PS - If you're a <a href="https://www.bits-pilani.ac.in/">BITSian</a>{''}, you should also have access to the MLA articles on the Facebook group BITS2MSPHD. 
-         These are extremely detailed and will guide you the entire way. You can also access results from past admissions data and reach out to seniors from your target university directly.</p>
-
-         <p>If you want to add anything to this list, you can either write me an email at nikhilvs[at]nyu.edu or message me on <a href="https://twitter.com/nnnnvs">twitter</a>{''}.</p>
-
+         <p>
+            If you studied at <a href="https://www.bits-pilani.ac.in/">BITS Pilani</a>, look for the
+            MLA articles in the BITS2MSPHD Facebook group. The group also shared past admissions
+            results and helped applicants connect with alumni at their target universities.
+         </p>
+         <p>
+            Have a resource to add? <a href="mailto:nikhilvs@nyu.edu">Email me</a> or{' '}
+            <a href="https://twitter.com/nnnnvs">message me on Twitter</a>.
+         </p>
       </Post>
    );
-};
-
-export default HelpfulLinks;
+}

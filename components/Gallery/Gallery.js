@@ -1,135 +1,324 @@
-import React from 'react';
-import { render } from 'react-dom';
-import Gallery from 'react-grid-gallery';
-
-// function importAll(r) {
-//     let images = {};
-//     r.keys().map((item, index) => { images[item.replace('./', '')] = r(item); });
-//     return images;
-// }
-      
-// const images2 = importAll(require.context('../../data/design/', false, /\.(png|jpe?g|svg)$/));
-
-// const Images = [{
-// 	        src: require('../HeaderBanner/nikhilvinaysharma.png'),
-// 	        thumbnail: require('../HeaderBanner/nikhilvinaysharma.png'),
-// 	        // thumbnailWidth: 320,
-// 	        // thumbnailHeight: 174,
-// 	        caption: "After Rain (Jeshu John - designerspics.com)"
-// 				},
-// 				{
-// 	        src: "https://c2.staticflickr.com/9/8356/28897120681_3b2c0f43e0_b.jpg",
-// 	        thumbnail: "https://c2.staticflickr.com/9/8356/28897120681_3b2c0f43e0_n.jpg",
-// 	        // thumbnailWidth: 320,
-// 	        // thumbnailHeight: 212,
-// 	        caption: "Boats (Jeshu John - designerspics.com)"
-// 				},
-
-// 				{
-// 	        src: "https://c4.staticflickr.com/9/8887/28897124891_98c4fdd82b_b.jpg",
-// 	        thumbnail: "https://c4.staticflickr.com/9/8887/28897124891_98c4fdd82b_n.jpg",
-// 	        // thumbnailWidth: 320,
-// 	        // thumbnailHeight: 212
-// 				}]
-
-const Images = [
-{src: require('../../data/design/star-trails.jpg'),
-thumbnail: require('../../data/design/thumbnails/star-trails-thumbnail.jpg')},    
-
-{src: require('../../data/design/Clocktower555.jpg'),
-thumbnail: require('../../data/design/thumbnails/Clocktower555.jpg')},
-
-{src: require('../../data/design/DSC_0352_edit.jpg'),
-thumbnail: require('../../data/design/thumbnails/DSC_0352_edit.jpg')},
-
-{src: require('../../data/design/IMG_3586_e.jpg'),
-thumbnail: require('../../data/design/thumbnails/IMG_3586_e.jpg')},
-
-{src: require('../../data/design/IMG_8548_edit.jpg'),
-thumbnail: require('../../data/design/thumbnails/IMG_8548_edit.jpg')},
-
-{src: require('../../data/design/Lights Camera Antique.jpg'),
-thumbnail: require('../../data/design/thumbnails/Lights Camera Antique.jpg')},
-
-{src: require('../../data/design/Tree.jpg'),
-thumbnail: require('../../data/design/thumbnails/Tree.jpg')},
-
-{src: require('../../data/design/auto.jpg'),
-thumbnail: require('../../data/design/thumbnails/auto.jpg')},
-
-{src: require('../../data/design/banana.jpg'),
-thumbnail: require('../../data/design/thumbnails/banana.jpg')},
-
-{src: require('../../data/design/gateway.jpg'),
-thumbnail: require('../../data/design/thumbnails/gateway.jpg')},
-
-{src: require('../../data/design/evil pigeon.jpg'),
-thumbnail: require('../../data/design/thumbnails/evil pigeon.jpg')},
-
-{src: require('../../data/design/jaipur.jpg'),
-thumbnail: require('../../data/design/thumbnails/jaipur.jpg')},
-
-{src: require('../../data/design/trails_small.jpg'),
-thumbnail: require('../../data/design/thumbnails/trails_small.jpg')},
-
-{src: require('../../data/design/yellow palace.jpg'),
-thumbnail: require('../../data/design/thumbnails/yellow palace.jpg')},
-
-{src: require('../../data/design/DSC_0348.jpg'),
-thumbnail: require('../../data/design/thumbnails/DSC_0348.jpg')},
-
-{src: require('../../data/design/IMG_2676_e.png'),
-thumbnail: require('../../data/design/thumbnails/IMG_2676_e.png')},
-
-{src: require('../../data/design/IMG_3635_e.jpg'),
-thumbnail: require('../../data/design/thumbnails/IMG_3635_e.jpg')
-// thumbnailWidth: 320,
-// 	        // thumbnailHeight: 212,
-},
-
-{src: require('../../data/design/13561827_1565115150459920_2124565783_n.jpg'),
-thumbnail: require('../../data/design/thumbnails/13561827_1565115150459920_2124565783_n.jpg')},
-
-{src: require('../../data/design/13712615_1632639103715986_667988900_n.jpg'),
-thumbnail: require('../../data/design/thumbnails/13712615_1632639103715986_667988900_n.jpg')},
-
-{src: require('../../data/design/13774770_1767181543495413_160755803_n.jpg'),
-thumbnail: require('../../data/design/thumbnails/13774770_1767181543495413_160755803_n.jpg')},
-
-{src: require('../../data/design/15803552_400320800309884_2478589527321477120_n.jpg'),
-thumbnail: require('../../data/design/thumbnails/15803552_400320800309884_2478589527321477120_n.jpg')},
-
-{src: require('../../data/design/17596165_1139442629498845_3460272395233787904_n.jpg'),
-thumbnail: require('../../data/design/thumbnails/17596165_1139442629498845_3460272395233787904_n.jpg')},
-
-{src: require('../../data/design/17662712_1831215703795337_1757145917649059840_n.jpg'),
-thumbnail: require('../../data/design/thumbnails/17662712_1831215703795337_1757145917649059840_n.jpg')},
-
-{src: require('../../data/design/Its always sunny.jpg'),
-thumbnail: require('../../data/design/thumbnails/Its always sunny.jpg')},
-
-{src: require('../../data/design/Monk3.jpg'), 
-thumbnail: require('../../data/design/thumbnails/Monk3.jpg')}, 
-
-{src: require('../../data/design/Water-hole.jpg'),
-thumbnail: require('../../data/design/thumbnails/Water-hole.jpg')},
-
-{src: require('../../data/design/baba_bakchod.jpg'),
-thumbnail: require('../../data/design/thumbnails/baba_bakchod.jpg')},
-
-{src: require('../../data/design/chivexp.jpg'),
-thumbnail: require('../../data/design/thumbnails/chivexp.jpg')},
-
-{src: require('../../data/design/jaipur over.jpg'),
-thumbnail: require('../../data/design/thumbnails/jaipur over.jpg')},
-
-{src: require('../../data/design/smoke and mirrors.jpg'),
-thumbnail: require('../../data/design/thumbnails/smoke and mirrors.jpg')},
-
-{src: require('../../data/design/w bits logo bw.jpg'),
-thumbnail: require('../../data/design/thumbnails/w bits logo bw.jpg')}
-]
-
-
-
-export default Images;
+export default [
+   {
+      src: require('../../data/design/red-rock-summit.webp'),
+      thumbnail: require('../../data/design/thumbnails/red-rock-summit.webp'),
+      width: 384,
+      height: 575,
+      alt: 'Sunlit red rock rising above green trees under a blue sky',
+   },
+   {
+      src: require('../../data/design/horseshoe-bend.webp'),
+      thumbnail: require('../../data/design/thumbnails/horseshoe-bend.webp'),
+      width: 600,
+      height: 401,
+      alt: 'The Colorado River curving around the sandstone cliffs at Horseshoe Bend',
+   },
+   {
+      src: require('../../data/design/slot-canyon.webp'),
+      thumbnail: require('../../data/design/thumbnails/slot-canyon.webp'),
+      width: 384,
+      height: 575,
+      alt: 'A narrow ribbon of light between dark canyon walls',
+   },
+   {
+      src: require('../../data/design/desert-in-motion.webp'),
+      thumbnail: require('../../data/design/thumbnails/desert-in-motion.webp'),
+      width: 384,
+      height: 575,
+      alt: 'Blurred desert landscape beneath a clear blue sky',
+   },
+   {
+      src: require('../../data/design/forest-canopy.webp'),
+      thumbnail: require('../../data/design/thumbnails/forest-canopy.webp'),
+      width: 600,
+      height: 450,
+      alt: 'Looking straight up through a canopy of sunlit green leaves',
+   },
+   {
+      src: require('../../data/design/beach-steps.webp'),
+      thumbnail: require('../../data/design/thumbnails/beach-steps.webp'),
+      width: 384,
+      height: 575,
+      alt: 'White steps leading up from the sand to houses on a bluff',
+   },
+   {
+      src: require('../../data/design/palms-at-dusk.webp'),
+      thumbnail: require('../../data/design/thumbnails/palms-at-dusk.webp'),
+      width: 384,
+      height: 575,
+      alt: 'Three tall palms silhouetted against the last light of day',
+   },
+   {
+      src: require('../../data/design/kelp-forest.webp'),
+      thumbnail: require('../../data/design/thumbnails/kelp-forest.webp'),
+      width: 600,
+      height: 401,
+      alt: 'Visitors silhouetted against a golden kelp forest in an aquarium',
+   },
+   {
+      src: require('../../data/design/surf-break.webp'),
+      thumbnail: require('../../data/design/thumbnails/surf-break.webp'),
+      width: 384,
+      height: 575,
+      alt: 'A surfer riding a breaking wave beneath a cloudy sky',
+   },
+   {
+      src: require('../../data/design/evening-swim.webp'),
+      thumbnail: require('../../data/design/thumbnails/evening-swim.webp'),
+      width: 384,
+      height: 575,
+      alt: 'Swimmers wading into blue-green waves at dusk',
+   },
+   {
+      src: require('../../data/design/evening-shore.webp'),
+      thumbnail: require('../../data/design/thumbnails/evening-shore.webp'),
+      width: 384,
+      height: 575,
+      alt: 'People walking along the shoreline under a peach-colored sky',
+   },
+   {
+      src: require('../../data/design/last-light.webp'),
+      thumbnail: require('../../data/design/thumbnails/last-light.webp'),
+      width: 384,
+      height: 575,
+      alt: 'Sunlight breaking through the clouds over the ocean',
+   },
+   {
+      src: require('../../data/design/east-river-dusk.webp'),
+      thumbnail: require('../../data/design/thumbnails/east-river-dusk.webp'),
+      width: 600,
+      height: 450,
+      alt: 'Manhattan across the East River beneath pink clouds',
+   },
+   {
+      src: require('../../data/design/empire-state.webp'),
+      thumbnail: require('../../data/design/thumbnails/empire-state.webp'),
+      width: 600,
+      height: 400,
+      alt: 'The Empire State Building above the rooftops of Manhattan',
+   },
+   {
+      src: require('../../data/design/times-square.webp'),
+      thumbnail: require('../../data/design/thumbnails/times-square.webp'),
+      width: 600,
+      height: 450,
+      alt: 'A crowd beneath the bright billboards of Times Square at night',
+   },
+   {
+      src: require('../../data/design/star-trails.jpg'),
+      thumbnail: require('../../data/design/thumbnails/star-trails.webp'),
+      width: 480,
+      height: 720,
+      alt: 'Star trails curving across a dark sky',
+   },
+   {
+      src: require('../../data/design/Clocktower555.jpg'),
+      thumbnail: require('../../data/design/thumbnails/Clocktower555.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'Clock tower silhouetted against a red sky',
+   },
+   {
+      src: require('../../data/design/DSC_0352_edit.jpg'),
+      thumbnail: require('../../data/design/thumbnails/DSC_0352_edit.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'A crowd looking out from a hilltop pavilion',
+   },
+   {
+      src: require('../../data/design/IMG_3586_e.jpg'),
+      thumbnail: require('../../data/design/thumbnails/IMG_3586_e.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'Sunlight on rolling hills through a window',
+   },
+   {
+      src: require('../../data/design/IMG_8548_edit.jpg'),
+      thumbnail: require('../../data/design/thumbnails/IMG_8548_edit.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'A photographer at work in a dim café',
+   },
+   {
+      src: require('../../data/design/Lights Camera Antique.jpg'),
+      thumbnail: require('../../data/design/thumbnails/Lights Camera Antique.jpg'),
+      width: 320,
+      height: 240,
+      alt: 'An old camera and its reflection in black and white',
+   },
+   {
+      src: require('../../data/design/Tree.jpg'),
+      thumbnail: require('../../data/design/thumbnails/Tree.jpg'),
+      width: 320,
+      height: 480,
+      alt: 'A bare tree beyond a rain-streaked window',
+   },
+   {
+      src: require('../../data/design/auto.jpg'),
+      thumbnail: require('../../data/design/thumbnails/auto.jpg'),
+      width: 320,
+      height: 240,
+      alt: 'The view from the back of an auto rickshaw',
+   },
+   {
+      src: require('../../data/design/banana.jpg'),
+      thumbnail: require('../../data/design/thumbnails/banana.jpg'),
+      width: 320,
+      height: 240,
+      alt: 'A monkey in profile beside a sunlit doorway',
+   },
+   {
+      src: require('../../data/design/gateway.jpg'),
+      thumbnail: require('../../data/design/thumbnails/gateway.jpg'),
+      width: 320,
+      height: 390,
+      alt: 'The Gateway of India reflected against blue sky',
+   },
+   {
+      src: require('../../data/design/evil pigeon.jpg'),
+      thumbnail: require('../../data/design/thumbnails/evil pigeon.jpg'),
+      width: 320,
+      height: 240,
+      alt: 'A pigeon facing an iron gate',
+   },
+   {
+      src: require('../../data/design/jaipur.jpg'),
+      thumbnail: require('../../data/design/thumbnails/jaipur.jpg'),
+      width: 320,
+      height: 400,
+      alt: 'A white trail across the turquoise sky above a street',
+   },
+   {
+      src: require('../../data/design/trails_small.jpg'),
+      thumbnail: require('../../data/design/thumbnails/trails_small.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'Light trails over a mountain ridge',
+   },
+   {
+      src: require('../../data/design/yellow palace.jpg'),
+      thumbnail: require('../../data/design/thumbnails/yellow palace.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'A sunlit archway in a golden courtyard',
+   },
+   {
+      src: require('../../data/design/DSC_0348.jpg'),
+      thumbnail: require('../../data/design/thumbnails/DSC_0348.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'A figure looking out over a misty valley',
+   },
+   {
+      src: require('../../data/design/IMG_2676_e.png'),
+      thumbnail: require('../../data/design/thumbnails/IMG_2676_e.png'),
+      width: 320,
+      height: 240,
+      alt: 'A camel silhouetted at sunset',
+   },
+   {
+      src: require('../../data/design/IMG_3635_e.jpg'),
+      thumbnail: require('../../data/design/thumbnails/IMG_3635_e.jpg'),
+      width: 320,
+      height: 266,
+      alt: 'The windows of Hawa Mahal beneath storm clouds',
+   },
+   {
+      src: require('../../data/design/13561827_1565115150459920_2124565783_n.jpg'),
+      thumbnail: require('../../data/design/thumbnails/13561827_1565115150459920_2124565783_n.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'A child in red running along a path',
+   },
+   {
+      src: require('../../data/design/13712615_1632639103715986_667988900_n.jpg'),
+      thumbnail: require('../../data/design/thumbnails/13712615_1632639103715986_667988900_n.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'A hillside shelter under a blue sky',
+   },
+   {
+      src: require('../../data/design/13774770_1767181543495413_160755803_n.jpg'),
+      thumbnail: require('../../data/design/thumbnails/13774770_1767181543495413_160755803_n.jpg'),
+      width: 320,
+      height: 320,
+      alt: 'A purple water lily with a bright yellow center',
+   },
+   {
+      src: require('../../data/design/15803552_400320800309884_2478589527321477120_n.jpg'),
+      thumbnail: require('../../data/design/thumbnails/15803552_400320800309884_2478589527321477120_n.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'Bare branches against blue sky',
+   },
+   {
+      src: require('../../data/design/17596165_1139442629498845_3460272395233787904_n.jpg'),
+      thumbnail: require('../../data/design/thumbnails/17596165_1139442629498845_3460272395233787904_n.jpg'),
+      width: 320,
+      height: 400,
+      alt: 'Lines of handwriting on an open page',
+   },
+   {
+      src: require('../../data/design/17662712_1831215703795337_1757145917649059840_n.jpg'),
+      thumbnail: require('../../data/design/thumbnails/17662712_1831215703795337_1757145917649059840_n.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'Sunbeams through blue mountain haze',
+   },
+   {
+      src: require('../../data/design/Its always sunny.jpg'),
+      thumbnail: require('../../data/design/thumbnails/Its always sunny.jpg'),
+      width: 320,
+      height: 250,
+      alt: 'Sunlight pouring through high arched windows',
+   },
+   {
+      src: require('../../data/design/Monk3.jpg'),
+      thumbnail: require('../../data/design/thumbnails/Monk3.jpg'),
+      width: 320,
+      height: 218,
+      alt: 'Portrait of a monk in red robes',
+   },
+   {
+      src: require('../../data/design/Water-hole.jpg'),
+      thumbnail: require('../../data/design/thumbnails/Water-hole.jpg'),
+      width: 320,
+      height: 186,
+      alt: 'Bare feet in rippling water',
+   },
+   {
+      src: require('../../data/design/baba_bakchod.jpg'),
+      thumbnail: require('../../data/design/thumbnails/baba_bakchod.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'A man in a red turban with his hand to his face',
+   },
+   {
+      src: require('../../data/design/chivexp.jpg'),
+      thumbnail: require('../../data/design/thumbnails/chivexp.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'Looking up through the forest canopy',
+   },
+   {
+      src: require('../../data/design/jaipur over.jpg'),
+      thumbnail: require('../../data/design/thumbnails/jaipur over.jpg'),
+      width: 320,
+      height: 180,
+      alt: 'A city seen between two boulders',
+   },
+   {
+      src: require('../../data/design/smoke and mirrors.jpg'),
+      thumbnail: require('../../data/design/thumbnails/smoke and mirrors.jpg'),
+      width: 320,
+      height: 270,
+      alt: 'Two outstretched hands drawn with branching lines',
+   },
+   {
+      src: require('../../data/design/w bits logo bw.jpg'),
+      thumbnail: require('../../data/design/thumbnails/w bits logo bw.jpg'),
+      width: 320,
+      height: 213,
+      alt: 'Black and white study of the BITS Pilani emblem',
+   },
+];

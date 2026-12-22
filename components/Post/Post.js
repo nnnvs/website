@@ -1,62 +1,32 @@
-import React from 'react';
-
-import { monthNames } from '../../shared';
-import LearnMore from '../../components/LearnMore/LearnMore';
-import Container from '../../components/Container/Container';
-import Button from '../../components/Button/Button';
-import HeaderBanner from '../../components/HeaderBanner/HeaderBanner';
+import React, { useState } from 'react';
 import { NextSeo } from 'next-seo';
+import Disqus from 'disqus-react';
+import { displayDate } from '../../data/writing';
+import Link from '../Link';
 import styles from './Post.module.scss';
-import Disqus from "disqus-react"
-const Post = ({ config, children }) => {
-   const post = config;
-   const date = new Date(post.date);
-   const displayDate =
-      date.getDate() +
-      ' ' +
-      monthNames[date.getMonth()] +
-      ' ' +
-      date.getFullYear();
 
-
-      const disqusShortname = "nikhilvs"
-      const disqusConfig = {
-         url: "http://localhost:3000",
-         identifier: post.slug,
-         title: post.title
-      }
+export default function Post({ config, children }) {
+   const { title, date, description, slug } = config;
+   const url = 'https://nikhilvs.com/notes/' + slug;
+   const [discussion, setDiscussion] = useState(false);
    return (
-      <>
-         <NextSeo title={post.title} description="A blog post" />
-         <HeaderBanner type="post" />
-         <Container className={[styles['post-container'], 'grid-1-3']}>
-            <div className={styles['left-col']}>
-               <LearnMore margin={false} text="back" />
-               {post.date && <div className={styles.date}>{displayDate}</div>}
-               {post.showPostButton && (
-                  <>
-                     <div className={styles['spacing-hack']}></div>
-                     <Button
-                        color="light"
-                        href={post.external_slug}
-                        text="View project"
-                     />
-                     <div className={styles['spacing-hack']}></div>
-                  </>
-               )}
-            </div>
-            <div>
-               <div className={styles.lead}>{post.title}</div>
-               {children}
+      <article className={'page ' + styles.post}>
+         <NextSeo title={title} description={description} canonical={url} />
+         <header>
+            <Link href="/notes">← All notes</Link>
+            <time dateTime={date}>{displayDate(date)}</time>
+         </header>
+         <h1>{title}</h1>
+         {children}
+         <details onToggle={(event) => setDiscussion(event.currentTarget.open)}>
+            <summary>Discussion</summary>
+            {discussion && (
                <Disqus.DiscussionEmbed
-                  shortname={disqusShortname}
-                  config={disqusConfig}
+                  shortname="nikhilvs"
+                  config={{ url, identifier: slug, title }}
                />
-            </div>
-         </Container>
-         
-      </>
+            )}
+         </details>
+      </article>
    );
-};
-
-export default Post;
+}

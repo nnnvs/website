@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import React from 'react';
-const ImprovedLink = ({ className, href, children }) => (
+const ImprovedLink = ({ href, children, ...props }) => (
    <Link href={href}>
-      <a className={className}>{children}</a>
+      <a {...props}>{children}</a>
    </Link>
 );
 export default ImprovedLink;

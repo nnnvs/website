@@ -1,92 +1,60 @@
-@import '../../styles/global.scss';
-
-.post-container {
-   padding: 40px;
-   font-size: 16px;
-   line-height: 28px;
-   color: $text_color;
-   box-sizing: border-box;
-   
-   .lead {
-      font-weight: 600;
-      font-size: 28px;
-      color: black;
-      margin-bottom: 40px;
-      line-height: 40px;
+.post {
+   max-width: 800px;
+   overflow-wrap: anywhere;
+   font-size: 18px;
+   line-height: 1.75;
+   header,
+   summary {
+      font-size: 15px;
+      color: #606976;
    }
-
-   .left-col {
-      color: $text_grey;
-      margin-top: 3px;
-      grid-row-start: 1;
-      grid-row-end: 2;
-
-      .spacing-hack {
-         height: 20px;
-      }
-
-      .date {
-         margin-top: 10px;
-
-         @media only screen and (max-width: #{$mobile-width}) {
-            margin: 0;
-         }
-      }
+   header {
+      display: flex;
+      justify-content: space-between;
    }
-
-   @media only screen and (max-width: #{$mobile-width}) {
-      padding: 20px;
-      box-sizing: border-box;
-   }
-
-   h1,
-   h2,
-   h3 {
-      color: black;
-      margin-top: 40px;
-      margin-bottom: 20px;
-   }
-
    h1 {
-      font-size: 26px;
-      font-weight: 600;
+      margin: 30px 0;
+      font-size: clamp(36px, 5vw, 50px);
+      text-wrap: balance;
    }
-
    h2 {
-      font-size: 22px;
-      font-weight: 600;
+      margin: 40px 0 18px;
+      font-size: 31px;
    }
-
-   p {
-      margin: 20px 0;
+   ol,
+   ul {
+      padding-left: 1.3em;
    }
-
-   a {
-      color: $blog_accent;
-      transition: 0.3s all;
-      font-weight: 500;
-
-      &:hover {
-         color: $accent;
-      }
+   li {
+      margin: 14px 0;
    }
-
-   table {
+   iframe,
+   img {
+      display: block;
       width: 100%;
-
-      tr {
-         text-align: left;
-      }
+      margin: 20px auto;
+      border: 0;
    }
-
-   .caption {
-      text-align: center;
-      color: $text_grey;
-      margin: 10px 0;
-      font-style: italic;
+   iframe {
+      aspect-ratio: 16 / 9;
    }
-
-   strong {
-      color: $black;
+   pre {
+      background: #192339;
+      padding: 20px;
+      color: #f2f5fc;
+      border-radius: 8px;
+      overflow-x: auto;
+      font: 14px/1.65 monospace;
+   }
+   details {
+      border-top: 1px solid #e2e4e8;
+      padding-top: 20px;
+      margin-top: 50px;
+   }
+   summary {
+      cursor: pointer;
+   }
+   @media (max-width: 600px) {
+      font-size: 17px;
    }
 }

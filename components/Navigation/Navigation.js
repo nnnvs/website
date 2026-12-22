@@ -1,36 +1,46 @@
 import React from 'react';
-import styles from './Navigation.module.scss';
 import Link from '../Link';
-import cx from 'classnames';
-
 import { useRouter } from 'next/router';
 
-const pages = ['about', 'notes', 'gallery'];
+const pages = ['gallery', 'notes', 'about'];
+
 const Navigation = () => {
    const router = useRouter();
 
    return (
-      <header className={styles.navigation}>
-         <div className={styles.inner}>
-            <Link href="/" className={styles.left}>
-               Nikhil Vinay Sharma
-            </Link>
-
-
-            {pages.map((x, i) => (
-
+      <nav className="site-nav" aria-label="Main">
+         <Link
+            href="/"
+            aria-current={router.pathname === '/' ? 'page' : undefined}
+            className="site-name"
+         >
+            Nikhil Vinay Sharma
+         </Link>
+         <div>
+            {pages.map((page) => (
                <Link
-                  key={i}
-                  className={cx(styles.right, {
-                     [styles.active]: router.pathname === `/${x}`,
-                  })}
-                  href={`/${x}`}
+                  key={page}
+                  aria-current={router.pathname.split('/')[1] === page ? 'page' : undefined}
+                  href={`/${page}`}
                >
-                  {x}
+                  {page}
                </Link>
             ))}
          </div>
-      </header>
+         <div className="site-actions">
+            <Link
+               aria-current={router.pathname === '/bookshelf' ? 'page' : undefined}
+               className="bookshelf-link"
+               href="/bookshelf"
+            >
+               Bookshelf
+            </Link>
+            <a className="astronomy-link" href="/astronomy">
+               Astronomy
+            </a>
+         </div>
+      </nav>
    );
 };
+
 export default Navigation;

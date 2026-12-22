@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="305" fill="#d8e7ff">
+  <defs>
+    <pattern id="dust" width="113" height="93" patternUnits="userSpaceOnUse">
+      <path d="M3 34h1m28-24h1m35 18h1m12 8h1m10-32h1m-80 70h1m67-10h1m-26 22h1m4-20h1m-27-23h1m68 8h1" stroke="#e0ecff" stroke-linecap="round" stroke-width=".65" opacity=".44"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#dust)"/>
+  <path d="M26 130h.1M205 192h.1M261 278h.1M402 103h.1M153 54h.1M198 86h.1M102 272h.1M341 48h.1M394 259h.1M114 150h.1M54 216h.1M312 154h.1" stroke="#cfe3ff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <circle cx="310" cy="224" r="1.25"/><circle cx="52" cy="67" r="1.2" fill="#ffcf95"/>
+</svg>

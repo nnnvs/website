@@ -1,136 +1,109 @@
 import React from 'react';
 import Post from '../../../components/Post/Post';
-// import { TwitterTweetEmbed } from 'react-twitter-embed';
-import banner from './lane_detection.jpeg';
-import { CodeBlock, dracula } from "react-code-blocks";
-export const config = {
-   title: 'Computer Vision Fundamentals: Road Lane Lines Detection',
-   description:
-      'Notes on the basics of Lane Lines Detection using Computer Vision techniques like Canny Edge Detection and Hough Transforms.',
-   date: '9/19/2020',
-   external: false,
-   url: 'http://nikhilvs.com/notes/computer-vision-fundamentals/',
-   categories: ['Code', 'Computer Vision','Image Processing'],
-   link_text: 'blog',
-   slug: 'computer-vision-fundamentals',
-   featured: true,
-   img: banner,
-};
+import { vision } from '../../../data/writing';
 
-const ComputerVisionFundamentals = () => {
+export default function ComputerVisionFundamentals() {
    return (
-      <Post config={config}>
-
-         <p>In this post, we will go through a simple way to detect to lane lines from images from a roof-mounted car camera.</p>
-
-
-         <p>What the end result looks like:</p>
-         <iframe 
-         width="560" 
-         height="315" 
-         src="https://www.youtube.com/embed/XLw5mLAbIZk" 
-         frameborder="0" 
-         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-         allowfullscreen></iframe>
-
-         <p>I'll trying diving deep into the concepts below, but here are the steps of the process: </p>
-         <ul>
-            <li>
-               Convert the image to grayscale.
-            </li>
-            <li>
-               On this grayscale image, we apply Canny Edge Detection Algorithm, to detect lane line markings.
-               <div>
-                  <img src={require('./canny.jpeg')} />
-               </div>
-            </li>
-            <li>
-               From this image, we mask our area of interest using a custom polygon. Then, apply Hough Transform to the image and find the point with maximum intersections.
-               <div>
-                  <img src={require('./hough.jpeg')} />
-               </div>
-            </li>
-            <li>
-               Finally, we combine the two images to get the result.
-               <div>
-                  <img src={require('./result.jpeg')} />
-               </div>
-            </li>
-         </ul>
-         
-         <h3>Canny Edge Detection</h3>
+      <Post config={vision}>
          <p>
-            After converting image to grayscale, Canny Edge Detection algorithm calculates the gradient (strength of change in color), and pick up edges using the upper and lower-bound thresholds.
+            How can we pick out lane markings in footage from a camera mounted on a car? Here’s what
+            the detector sees on the road.
+         </p>
+         <iframe
+            title="Lane detection overlay on highway footage"
+            src="https://www.youtube.com/embed/XLw5mLAbIZk"
+            loading="lazy"
+            allowFullScreen
+         />
+         <ol>
+            <li>Convert each frame to grayscale.</li>
+            <li>
+               Use Canny edge detection to highlight sharp changes in brightness.
+               <img
+                  src={require('./canny.jpeg')}
+                  alt="White edges outlining the lane markings and roadside features against black"
+               />
+            </li>
+            <li>
+               Mask out everything outside a polygon covering the road ahead. Use the Hough
+               transform to find straight segments in the remaining edges.
+               <img
+                  src={require('./hough.jpeg')}
+                  alt="Detected line segments on the left and right edges of the lane"
+               />
+            </li>
+            <li>
+               Overlay the lines on the original frame.
+               <img
+                  src={require('./result.jpeg')}
+                  alt="The detected lane boundaries drawn over the highway photograph"
+               />
+            </li>
+         </ol>
+         <h2>Canny edge detection</h2>
+         <p>
+            Small variations in brightness can produce spurious edges. A Gaussian blur smooths them
+            out. Choose an odd kernel size. A larger kernel averages over a wider area.
          </p>
          <p>
-            Note: Use Gaussian smoothing, before running Canny, which is essentially a way of suppressing noise and spurious gradients by averaging. 
-            The kernel_size for Gaussian smoothing to be any odd number. A larger kernel_size implies averaging, or smoothing, over a larger area.
+            Canny measures the intensity gradient, then uses two thresholds. It keeps strong edges
+            and follows connected weaker edges down to the lower threshold.
          </p>
-         <CodeBlock
-            text={`import cv2
+         <pre tabIndex={0} aria-label="Python code for edge detection">
+            <code>{`import cv2
 import numpy as np
 
 gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
-# Define a kernel size for Gaussian smoothing / blurring
-# Note: this step is optional as cv2.Canny() applies a 5x5 Gaussian internally
 kernel_size = 3
-blur_gray = cv2.GaussianBlur(gray,(kernel_size, kernel_size), 0)
-#low_threshold to high_threshold ratio of 1:2 or 1:3, b/w 0 to 155
-edges = cv2.Canny(gray, low_threshold, high_threshold)`}
-            language={"python"}
-            // showLineNumbers={showLineNumbers}
-            theme={dracula}
-         />
-
-         <h3>Hough Transform</h3>
-         <p>Use Hough Transform to find lines from Canny Images.</p>
+blur_gray = cv2.GaussianBlur(gray, (kernel_size, kernel_size), 0)
+edges = cv2.Canny(blur_gray, low_threshold, high_threshold)`}</code>
+         </pre>
+         <h2>The Hough transform</h2>
          <p>
-            In HT, a line y=mx+b can be represented as (m,b) in 'm vs b' Hough space.
-            In Hough Space, since parallel lines have the same slope (m), all points on a vertical line represent parallel lines.
-            A point (x1, y1) in cartesian space represents a line in Hough Space, ie, all values of (m,b) that can fit the piont.
+            Consider a line y = mx + b. Each pair (m, b) describes one line. Parallel lines share a
+            slope m, so their points in this parameter space line up vertically.
          </p>
-
-         <h3>Finding Lane Lines:</h3>
          <p>
-         Since each point on the in the canny image will be represented as a line in Hough Space, we just need to find the (m,b) value where most lines intersect. 
-         But since cartesian vertical lines have a infinite slope, we transform out XY space first to polar coordinates. 
+            Now start with a single edge pixel (x, y). Many lines could pass through it. The
+            equation b = y − mx gives all their possible slopes and intercepts. When several edge
+            pixels lie on the same line, their curves in parameter space intersect at the same pair
+            (m, b).
          </p>
-
-         <h4>&rho; = x*sin(&theta;)+y*cos(&theta;)</h4>
-         {/* equation */}
-         <p>In "polar" Hough Space (&theta; vs &rho;), a point is represented as a sine curve. For finding Lane lines, again, just have to find the points with maximum intersections.</p>
-
-         <p>Rho and theta are the distance and angular resolution of our grid in Hough space (in pixels).</p>
-         <CodeBlock
-            text={`## rho in units of pixels and theta in units of radians.
-## threshold parameter specifies the minimum number of votes 
-## (or intersections in a given grid cell) a candidate line needs to have to make it into the output.
-## min_line_length is the minimum length of a line (in pixels) that you will accept in the output.
-## max_line_gap is the maximum distance (again, in pixels) between segments 
-## that you will allow to be connected into a single line.
-lines = cv2.HoughLinesP(masked_edges, rho, theta, threshold, np.array([]),min_line_length, max_line_gap)`}
-            language={"python"}
-            // showLineNumbers={showLineNumbers}
-            theme={dracula}
-         />
+         <h2>Finding lane lines</h2>
          <p>
-            The code for this project can be found <a href="https://github.com/nnnvs/lane-detection"> here</a>.
+            Vertical lines have undefined slopes. To handle them, we describe a line by its
+            perpendicular distance from the origin and the angle of its normal.
          </p>
-         <p>Here, we tried to tune the parameters by trial and error with a few general guidelines. 
-            But this process can be further automated. {' '}
-                              <a href="https://medium.com/@maunesh/finding-the-right-parameters-for-your-computer-vision-algorithm-d55643b6f954">
-                                 This blog post 
-                              </a>
-             , showcases a GUI tool using which the user can tune the parameters easily.
+         <p>ρ = x cos(θ) + y sin(θ)</p>
+         <p>
+            Each pixel now traces a sinusoidal curve. We divide the parameter space into cells and
+            count how many curves pass through each cell. Peaks in the count point to likely lines.
          </p>
-
-      <p>“Finding the Lane Lines” is one of the projects in Udacity’s {' '} <a href="https://www.udacity.com/course/self-driving-car-engineer-nanodegree--nd013">
-         Self Driving Car Engineer Nanodegree program
-         </a>. If you are interested in learning more about Self Driving Cars, Computer Vision or Deep Learning, you should check it out.
-      </p>
-
+         <pre tabIndex={0} aria-label="Python code for detecting line segments">
+            <code>{`# rho and theta set the grid resolution in pixels and radians.
+# threshold is the minimum vote count.
+# Set the minimum line length and maximum gap in pixels.
+lines = cv2.HoughLinesP(
+    masked_edges, rho, theta, threshold,
+    minLineLength=min_line_length, maxLineGap=max_line_gap
+)`}</code>
+         </pre>
+         <p>
+            I tuned these parameters by trial and error. You can browse the{' '}
+            <a href="https://github.com/nnnvs/lane-detection">lane detection code on GitHub</a> or
+            try a{' '}
+            <a href="https://medium.com/@maunesh/finding-the-right-parameters-for-your-computer-vision-algorithm-d55643b6f954">
+               visual tool for tuning computer vision parameters
+            </a>
+            .
+         </p>
+         <p>
+            “Finding the Lane Lines” was a project in Udacity’s{' '}
+            <a href="https://www.udacity.com/course/self-driving-car-engineer-nanodegree--nd013">
+               Self-Driving Car Engineer Nanodegree
+            </a>
+            .
+         </p>
       </Post>
    );
-};
-
-export default ComputerVisionFundamentals;
+}

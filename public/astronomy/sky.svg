@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -130 620 580" fill="none">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#a27779" stop-opacity=".48"/>
+      <stop offset=".55" stop-color="#524974" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#293858" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gas" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#fff2c3"/><stop offset=".14" stop-color="#ffce8a"/>
+      <stop offset=".36" stop-color="#eb925f"/><stop offset=".45" stop-color="#ffc98b"/>
+      <stop offset=".55" stop-color="#e98c63"/><stop offset=".65" stop-color="#ae5953"/>
+      <stop offset=".82" stop-color="#774356"/><stop offset="1" stop-color="#43364d"/>
+    </linearGradient>
+    <radialGradient id="shade" cx=".17" cy=".12" r=".85">
+      <stop stop-color="#fff9d6" stop-opacity=".85"/>
+      <stop offset=".32" stop-color="#ffcd88" stop-opacity=".05"/>
+      <stop offset=".55" stop-color="#a04350" stop-opacity=".22"/>
+      <stop offset=".76" stop-color="#261e39" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#0e142c" stop-opacity=".99"/>
+    </radialGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#7b728b"/><stop offset=".17" stop-color="#ffdcad"/>
+      <stop offset=".5" stop-color="#edb281"/><stop offset=".78" stop-color="#af6e67"/>
+      <stop offset="1" stop-color="#767593"/>
+    </linearGradient>
+    <radialGradient id="moon" cx=".22" cy=".18" r=".82">
+      <stop stop-color="#fff8de"/><stop offset=".27" stop-color="#b2c1d9"/>
+      <stop offset=".69" stop-color="#444765"/><stop offset="1" stop-color="#11172b"/>
+    </radialGradient>
+    <filter id="clouds" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .42" numOctaves="3" seed="19"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="disk"><circle r="100"/></clipPath>
+    <clipPath id="front"><path d="M-240 0h480v60h-480z"/></clipPath>
+    <g id="rings" stroke="url(#ring)">
+      <ellipse rx="216" ry="37" stroke-width=".65"/>
+      <ellipse rx="204" ry="35" stroke-width="1.4"/>
+      <ellipse rx="197" ry="33.5" stroke-width="3" opacity=".7"/>
+      <ellipse rx="186" ry="31.4" stroke-width="2"/>
+      <ellipse rx="175" ry="29.5" stroke-width="6" opacity=".85"/>
+      <ellipse rx="167" ry="28" stroke-width="2.4"/>
+      <ellipse rx="152" ry="25.5" stroke-width=".7"/>
+      <ellipse rx="145" ry="24" stroke-width=".6" opacity=".65"/>
+    </g>
+    <path id="spark" d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z" fill="#ffe3ad"/>
+  </defs>
+  <ellipse cx="345" cy="162" rx="285" ry="255" fill="url(#glow)"/>
+  <g stroke="#a9b6d6" stroke-width=".65">
+    <ellipse cx="360" cy="156" rx="293" ry="108" transform="rotate(-24 360 156)" opacity=".3"/>
+    <ellipse cx="360" cy="156" rx="355" ry="133" transform="rotate(-24 360 156)" opacity=".4" stroke-dasharray="2 5"/>
+    <circle cx="360" cy="156" r="137" opacity=".28" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(360 156) rotate(-24)">
+    <use href="#rings"/>
+    <g clip-path="url(#disk)">
+      <circle r="100" fill="url(#gas)"/>
+      <path d="M-105-65Q0-30 105-65M-105-55Q0-19 105-55M-105-22Q0 11 105-22M-105 11Q0 44 105 11M-105 36Q0 68 105 36M-105 60Q0 94 105 60" stroke="#ffdc9f" stroke-width="5" opacity=".42"/>
+      <path d="M-105-50Q0-15 105-50M-105-33Q0 1 105-33M-105-4Q0 29 105-4M-105 41Q0 75 105 41" stroke="#a74639" stroke-width="2" opacity=".48"/>
+      <path d="M-105-70Q0-39 105-70M-105-37Q0-2 105-37M-105-26Q0 8 105-26M-105-12Q0 21 105-12M-105 5Q0 38 105 5" stroke="#ffedc5" opacity=".8"/>
+      <path d="M-105-105h210v210h-210Z" filter="url(#clouds)" opacity=".36" style="mix-blend-mode:soft-light"/>
+      <path d="M-110 26Q0 67 110 26" stroke="#52253c" stroke-width="9" opacity=".57"/>
+      <circle r="100" fill="url(#shade)"/>
+      <path d="M-105-105h210v210h-210Z" filter="url(#grain)" opacity=".48" style="mix-blend-mode:overlay"/>
+      <path d="M-99 14A100 100 0 0 1 42-91" stroke="#ffefd1" stroke-width="2"/>
+    </g>
+    <use href="#rings" clip-path="url(#front)"/>
+  </g>
+  <circle cx="165" cy="146" r="13" fill="url(#moon)"/>
+  <circle cx="512" cy="200" r="7" fill="url(#moon)"/>
+  <circle cx="573" cy="150" r="3" fill="#f5b78e"/>
+  <use href="#spark" x="210" y="68"/><use href="#spark" x="459" y="266"/>
+  <use href="#spark" x="104" y="261"/><use href="#spark" x="569" y="48"/>
+</svg>

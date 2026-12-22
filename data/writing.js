@@ -1,39 +1,38 @@
-
-import { config as computerVisionFundamentals } from '../pages/notes/computer-vision-fundamentals';
-import { config as helpfulLinksForMsStem } from '../pages/notes/helpful-links-for-ms-stem-applicants';
-import vanGogh from './van-gogh-smol.jpeg';
-import multithreading from './image-blog-multithreading.webp';
-
-const writing = [
-//   add new one on top of the list
-{
-   title: 'Performance Prediction of Multi-threaded Applications',
+export const vision = {
+   title: 'Detecting road lane lines with computer vision',
    description:
-      'We analyse an efficient learning based approach to estimate application performance with varying degrees of parallelism for a specific hardware.',
-   date: '05/17/2022',
-   external: true,
-   url: 'https://nikhilvinaysharma.medium.com/performance-prediction-of-multi-threaded-applications-c2c98c7f43f8',
-   categories: ['Performance Prediction'],
-   link_text: 'medium',
-   featured: true,
-   slug: 'performance-prediction',
-   img: multithreading
-},
-{
-   title: 'Analyzing Neural Style Transfer using Deep Learning',
+      'How to find lane markings in a video using Canny edge detection and the Hough transform.',
+   date: '2020-09-19',
+   slug: 'computer-vision-fundamentals',
+};
+
+export const grad = {
+   title: 'A guide to applying to grad school in STEM',
    description:
-      'This post analyses the theory behind the techniques used for artistic neural style transfer using convolutional neural networks.',
-   date: '01/04/2021',
-   external: true,
-   url: 'http://nikhilvinaysharma.medium.com/ultimate-guide-to-style-transfer-using-deep-learning-988c4df90af7',
-   categories: ['Deep Learning', 'Computer Vision','Papers'],
-   link_text: 'medium',
-   featured: true,
-   slug: 'style-transfer',
-   img: vanGogh
-},
-   computerVisionFundamentals,
-   helpfulLinksForMsStem,
+      'Resources for writing a statement of purpose, asking for recommendations and following up.',
+   date: '2021-12-23',
+   slug: 'helpful-links-for-ms-stem-applicants',
+};
+
+export default [
+   {
+      title: 'Predicting the performance of multithreaded applications',
+      date: '2022-05-17',
+      url: 'https://nikhilvinaysharma.medium.com/performance-prediction-of-multi-threaded-applications-c2c98c7f43f8',
+   },
+   grad,
+   {
+      title: 'How neural style transfer works',
+      date: '2021-01-04',
+      url: 'https://nikhilvinaysharma.medium.com/ultimate-guide-to-style-transfer-using-deep-learning-988c4df90af7',
+   },
+   vision,
 ];
 
-export default writing;
+export const displayDate = (date) =>
+   new Date(date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+   });

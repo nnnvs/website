@@ -1,126 +1,55 @@
-import styles from './index.module.scss';
 import React from 'react';
-import Socials from '../../components/Socials/Socials';
-import HeaderBanner from '../../components/HeaderBanner/HeaderBanner';
-import Container from '../../components/Container/Container';
 import { NextSeo } from 'next-seo';
-import Link from 'next/link';
+import Socials from '../../components/Socials/Socials';
+import portrait from '../../components/HeaderBanner/Nikhil__Notion_square.jpg';
+import Link from '../../components/Link';
+import styles from './index.module.scss';
 
-const About = () => {
+export default function About() {
    return (
-      <>
+      <div className={'page ' + styles.about}>
          <NextSeo
-            title="About - Nikhil"
-            description="About Nikhil Vinay Sharma"
-            canonical="https:/nikhilvs.com/about"
+            title="About — Nikhil Vinay Sharma"
+            description="Nikhil Vinay Sharma, machine learning engineer at Meta in New York."
+            canonical="https://nikhilvs.com/about"
          />
-         <HeaderBanner type="about" />
-         <Container className={styles.about}>
-            <div className="grid-1-2">
-               <div className={styles['small']}>
-                  <img src={require('../../components/HeaderBanner/Nikhil__Notion_square.jpg')} />
-               </div>
-
-               <div className={styles['item2']}>
-                  <div className={styles.lead}>
-                     👋 I'm Nikhil.
-                  </div>
-                  <div className={styles.info}>
-                     <div>
-                        I'm currently based out of NYC and working as an MLE at Meta.
-                        Previously, I did my Master's in Computer Science at {''}
-                        <a href="https://cims.nyu.edu/">
-                           NYU Courant
-                        </a>{''}. These days, as a side project I'm working on{' '}
-                        <a href="https://skydex.org/u/nnnvs">
-                           finding objects of interest
-                        </a>{''} from the vast space data!
-                     </div>
-                     <div>
-                        Previously, I've worked at Capital One, {''}
-                        <a href="https://www.joveo.com/">
-                           Joveo
-                        </a>{''} and {''}
-                        <a href="https://www.here.com/">
-                           HERE Technologies
-                        </a>{''}, where I have independently
-                        initiated and driven several research & development projects in ML & Backend Engineering.
-                     </div>
-                     <div>
-                        As a Deep Learning enthusiast, I try to work out an keep a hang of what’s going on
-                        in the flourishing world of AI. I <Link href={`notes`}>
-                           <a>write</a>
-                        </Link>  about my experiences with tech in this space.
-
-                     </div>
-                     <div>
-                        Prior to this, I completed my Bachelors in Electronics & Electrical Engineering at <a href="https://www.bits-pilani.ac.in/">
-                           BITS Pilani
-                        </a>{''}.
-                     </div>
-                     <div>
-                        I enjoy <Link href={`bookshelf`}>
-                           <a>reading</a>
-                        </Link>,  <Link href={`gallery`}>
-                           <a>photography</a>
-                        </Link>, running and video gaming.
-                     </div>
-                     <div>
-                        If you are looking to get in touch, you can either write me an email at nikhilvs[at]nyu.edu or message me on <a href="https://twitter.com/nnnnvs">twitter</a>{''}.
-                     </div>
-                     <div>
-                        Thanks for dropping by!
-                     </div>
-                  </div>
-
-                  <div className={styles['about-col']}>
-                     <div className={styles.title}>Interests</div>
-                     <div>
-                        {/* <div className={styles.item}>Natural Language Processing</div> */}
-                        <div className={styles.item}>
-                           Large Language Models
-                        </div>
-                        <div className={styles.item}>
-                           MLOps
-                        </div>
-                     </div>
-                  </div>
-
-                  <div className={styles['about-col']}>
-                     <div className={styles.title}>
-                           {' '}
-                           <a href="https://patents.google.com/?inventor=Nikhil+Vinay+Sharma">
-                              Patents
-                           </a>{' '}
-                     </div>
-                     <div>
-                        <div className={styles.item}>
-                           {' '}
-                           <a href="https://patents.google.com/patent/US20200355515A1/en?oq=US20200355515A1/">
-                              On-Street Parking Localization using Unsupervised Machine Learning on GPS Probe data, May 2019, US20200355515A1
-                           </a>{' '}
-                        </div>
-                        <div className={styles.item}>
-                           {' '}
-                           <a href="https://patents.google.com/patent/US20210270629A1/">
-                              Inquisitive approach to find the last mile path using Audio and GPS Probe data using Machine Learning, Feb 2020, US20210270629A1
-                           </a>{' '}
-                        </div>
-                     </div>
-                  </div>
-                  <div className={styles.info}>
-                     <div>
-                        All views contained herein are my own and do not represent the views of my employers or any affiliate. Last updated - Dec 2026.
-                     </div>
-                  </div>
-               </div>
-               <div className={styles['item1']}>
-                  <Socials margin={false} />
-               </div>
-            </div>
-         </Container>
-      </>
+         <img src={portrait} width="190" height="190" alt="Illustrated portrait of Nikhil" />
+         <h1>About me</h1>
+         <p>
+            I’m Nikhil Vinay Sharma, a machine learning engineer at Meta in New York. I’m interested
+            in large language models and how we build and run machine learning systems.
+         </p>
+         <Socials />
+         <p>
+            Outside work, I look for objects in archival telescope images. I keep an{' '}
+            <a href="/astronomy">astronomy research log</a> and share results on{' '}
+            <a href="https://skydex.org/u/nnnvs">SkyDex</a>. I also enjoy{' '}
+            <Link href="/gallery">photography</Link>, <Link href="/bookshelf">reading</Link>,
+            running and video games.
+         </p>
+         <p>
+            I studied electronics and electrical engineering at{' '}
+            <a href="https://www.bits-pilani.ac.in/">BITS Pilani</a> and earned my master’s in
+            computer science at <a href="https://cims.nyu.edu/">NYU Courant</a>. Before Meta, I
+            worked on machine learning and backend engineering at Capital One,{' '}
+            <a href="https://www.joveo.com/">Joveo</a> and{' '}
+            <a href="https://www.here.com/">HERE Technologies</a>. I write about some of that work
+            in my <Link href="/notes">notes</Link>.
+         </p>
+         <h2 className="section-title">Patents</h2>
+         <p>
+            <a href="https://patents.google.com/patent/US20210270629A1/">
+               Finding the last mile of a route using audio and GPS data
+            </a>
+            <small>February 2020 · US20210270629A1</small>
+         </p>
+         <p>
+            <a href="https://patents.google.com/patent/US20200355515A1/">
+               Locating on-street parking using unsupervised learning on GPS data
+            </a>
+            <small>May 2019 · US20200355515A1</small>
+         </p>
+         <small>My views are my own and do not represent my employers or their affiliates.</small>
+      </div>
    );
-};
-
-export default About;
+}

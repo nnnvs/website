@@ -1,49 +1,125 @@
-@import '../styles/global.scss';
-
-.mainstage {
+.intro {
    display: flex;
    align-items: center;
-   justify-content: center;
-   min-height: 400px;
-   height: 50vh;
-   flex-direction: column;
-
-   .lead {
-      font-size: 45px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      animation-name: lead-animation;
-      animation-duration: 1s;
-      text-align: center;
+   justify-content: space-between;
+   padding: 18px 5% 10px 0;
+   gap: 32px;
+   img {
+      order: 1;
    }
-   @keyframes lead-animation {
-      0% {
-         opacity: 0;
-         transform: translateY(20px);
-      }
-
-      100% {
-         opacity: 1;
-         transform: translateY(0px);
-      }
+   h1 {
+      font-size: clamp(46px, 6vw, 72px);
    }
-
-   .sublead {
-      opacity: 0;
-      font-size: 20px;
-      color: $text_grey;
-      animation-name: lead-animation;
-      animation-duration: 1s;
-      animation-fill-mode: forwards;
+   p {
+      max-width: 590px;
+      font-size: 19px;
+      line-height: 1.6;
+      margin: 14px 0 25px;
    }
 }
-
-.writings {
-   padding: 350px 20px 60px 20px;
-   // margin: 0 -20px;
-
-   .shiftRight {
-      margin-left: 20px;
+.collections {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 26px;
+   margin-top: 44px;
+   a {
+      color: inherit;
+      text-decoration: none;
+      font: 23px/1.3 Georgia, serif;
+      letter-spacing: -0.02em;
+      text-align: center;
    }
-
+   a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+   }
+   a > img,
+   .books {
+      width: 100%;
+      aspect-ratio: 1.8;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 12px;
+   }
+   .books {
+      background: #f5efe5;
+      position: relative;
+      img {
+         position: absolute;
+         top: 16%;
+         height: 72%;
+         left: 50%;
+         transform: translateX(-50%);
+         border-radius: 2px;
+         box-shadow: 1px 4px 10px #30251542;
+      }
+      img:first-child {
+         left: 30%;
+         transform: translateX(-50%) rotate(-10deg);
+      }
+      img:nth-child(2) {
+         top: 12%;
+         z-index: 1;
+         height: 76%;
+      }
+      img:last-child {
+         left: 70%;
+         transform: translateX(-50%) rotate(10deg);
+      }
+   }
+   .sky {
+      background: url('/astronomy/stars.svg'), #16263f;
+   }
+}
+.all {
+   display: inline-block;
+   margin-top: 26px;
+}
+@media (max-width: 850px) {
+   .intro {
+      padding: 0;
+      gap: 12px;
+      img {
+         width: 150px;
+         height: auto;
+      }
+   }
+   .collections {
+      gap: 18px;
+      a {
+         font-size: 20px;
+      }
+   }
+}
+@media (max-width: 680px) {
+   .intro {
+      position: relative;
+      h1 {
+         font-size: clamp(35px, 10vw, 46px);
+      }
+      img {
+         position: absolute;
+         right: 0;
+         top: -21px;
+         width: 76px;
+      }
+      p {
+         margin-top: 24px;
+         font-size: 17px;
+      }
+   }
+   .collections {
+      gap: 10px;
+      margin-top: 32px;
+      a {
+         font-size: clamp(15px, 4.5vw, 20px);
+      }
+      a > img,
+      .books {
+         aspect-ratio: 1.35;
+         margin-bottom: 8px;
+         border-radius: 6px;
+      }
+   }
 }

@@ -55,6 +55,12 @@ export const finished = [
    { title: 'Kitchen Confidential', author: 'Anthony Bourdain', cover: 'kitchen-confidential' },
    { title: 'The Sense of an Ending', author: 'Julian Barnes', cover: 'sense-of-an-ending' },
    { title: 'A Suitable Boy', author: 'Vikram Seth', cover: 'suitable-boy' },
+   {
+      title: 'The Subtle Art of Not Giving a F*ck',
+      author: 'Mark Manson',
+      cover: 'subtle-art',
+      alias: 'The Subtle Art of Not Giving a Fuck',
+   },
    { title: 'Persepolis', author: 'Marjane Satrapi', cover: 'persepolis' },
    { title: 'The Little Prince', author: 'Antoine de Saint-Exupéry', cover: 'little-prince' },
    { title: 'Ender’s Game', author: 'Orson Scott Card', cover: 'enders-game' },

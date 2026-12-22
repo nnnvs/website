@@ -5,6 +5,8 @@ import portrait from '../../components/HeaderBanner/Nikhil__Notion_square.jpg';
 import Link from '../../components/Link';
 import styles from './index.module.scss';
 
+export const config = { unstable_runtimeJS: false };
+
 export default function About() {
    return (
       <div className={'page ' + styles.about}>

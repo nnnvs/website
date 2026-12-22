@@ -3,10 +3,12 @@ import { NextSeo } from 'next-seo';
 import Link from '../components/Link';
 import Socials from '../components/Socials/Socials';
 import BlogTile from '../components/BlogTile/BlogTile';
-import writing, { vision } from '../data/writing';
+import writing from '../data/writing';
 import portrait from '../components/HeaderBanner/Nikhil__Notion_square.jpg';
 import hills from '../data/design/thumbnails/IMG_3586_e.jpg';
 import styles from './index.module.scss';
+
+export const config = { unstable_runtimeJS: false };
 
 export default function Home() {
    return (
@@ -31,9 +33,9 @@ export default function Home() {
          <nav id="work" className={styles.collections} aria-label="Collections">
             <Link href="/bookshelf">
                <span className={styles.books}>
-                  <img src="/books/ikigai.jpg" alt="" />
-                  <img src="/books/dune.jpg" alt="" />
-                  <img src="/books/little-prince.jpg" alt="" />
+                  <img src={require('../public/books/ikigai.jpg?compact')} alt="" />
+                  <img src={require('../public/books/dune.jpg?compact')} alt="" />
+                  <img src={require('../public/books/little-prince.jpg?compact')} alt="" />
                </span>
                Bookshelf
             </Link>
@@ -47,11 +49,9 @@ export default function Home() {
             </a>
          </nav>
          <h2 className="section-title">Writing</h2>
-         {writing
-            .filter((post) => post !== vision)
-            .map((post) => (
-               <BlogTile key={post.date} writing={post} />
-            ))}
+         {writing.slice(0, 3).map((post) => (
+            <BlogTile key={post.slug || post.url} writing={post} />
+         ))}
          <Link className={styles.all} href="/notes">
             All notes →
          </Link>

@@ -1,9 +1,23 @@
-my space on the web
+# Nikhil’s website
 
-built using next.js
+Use Node 22 and npm. Run `npm ci` and `npm run dev` to start the local site.
 
-to run locally:
+## Production preview
 
-> npm install
+Run these commands in a clean checkout. Export replaces the contents of `out/`, which still contains tracked files from an older deployment.
 
-> npm run dev
+```sh
+npm ci
+npm run build
+npm run export
+npm run check:export
+```
+
+Netlify serves `out/`. Only files under `/_next/static/` get immutable browser caching. The build gives them content hashes or build-specific paths. HTML and replaceable assets under `public/` can revalidate on each deploy.
+
+## Performance notes
+
+- The homepage, About, Notes index and 404 page export as HTML without React hydration. Their theme switch uses the same small script as Astronomy. Remove the page’s `unstable_runtimeJS` setting before adding React interactions.
+- The production build generates WebP previews from imported jackets and thumbnails. Keep original book JPEGs in `public/books/` and add entries in `data/books.js`. The cover dialog loads the original JPEG on demand. The gallery also keeps full-size files for its viewer.
+- Use a fresh browser cache and compare the same viewport and pixel ratio when measuring a production export. Development serves the original images. The export check reports HTML and eager image sizes separately. Browser lazy loading can also fetch nearby images.
+- Next 9 uses an older build toolchain. The dev and build commands scope Node’s compatibility flag to those processes. Keep the deployment static and plan a framework upgrade separately.

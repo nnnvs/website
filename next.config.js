@@ -1,19 +1,48 @@
-const withVideos = require('next-videos');
-const withImages = require('next-images');
-
 const config = {
-   // Next 9 otherwise prefers the obsolete native node-sass binding.
-   webpack(config) {
-      for (const group of config.module.rules) {
-         for (const rule of group.oneOf || []) {
-            if (!Array.isArray(rule.use)) continue;
-            for (const loader of rule.use) {
-               if (loader.loader && loader.loader.includes('sass-loader')) {
-                  loader.options.implementation = require('sass');
-               }
-            }
-         }
+   webpack(config, { dev, isServer }) {
+      function imageFile(extension) {
+         return {
+            loader: require.resolve('file-loader'),
+            options: {
+               name: '[name]-[sha256:hash:hex:16].' + extension,
+               publicPath: '/_next/static/images/',
+               outputPath: 'static/images/',
+               emitFile: !isServer,
+               esModule: false,
+            },
+         };
       }
+
+      function preview(test, size, quality, resourceQuery) {
+         return {
+            test,
+            resourceQuery,
+            use: [
+               imageFile('webp'),
+               {
+                  loader: require.resolve('./scripts/preview-loader'),
+                  options: { size, quality },
+               },
+            ],
+         };
+      }
+
+      config.module.rules.push({
+         test: /\.(jpe?g|png|gif|webp|svg)$/i,
+         oneOf: [
+            ...(!dev
+               ? [
+                    preview(/\.jpg$/, 246, 79, /^\?compact$/),
+                    preview(/[\\/]public[\\/]books[\\/]/, 430, 79),
+                    preview(/[\\/]design[\\/]thumbnails[\\/]/, 480, 78),
+                    preview(/Nikhil__Notion_square\.jpg$/, 440, 87),
+                    preview(/lane_detection\.jpeg$/, 864, 78),
+                    preview(/computer-vision-fundamentals[\\/].+\.jpeg$/, 432, 86),
+                 ]
+               : []),
+            { use: [imageFile('[ext]')] },
+         ],
+      });
       return config;
    },
 };
@@ -37,4 +66,4 @@ if (process.env.NODE_ENV === 'development') {
    };
 }
 
-module.exports = withImages(withVideos(config));
+module.exports = config;

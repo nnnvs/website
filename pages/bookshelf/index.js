@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { NextSeo } from 'next-seo';
-import Disqus from 'disqus-react';
+import Discussion from '../../components/Discussion';
 import Container from '../../components/Container/Container';
 import { reading, finished, unfinished } from '../../data/books';
 import styles from './index.module.scss';
@@ -18,7 +18,11 @@ const shelves = [
    { title: 'Did not finish', books: unfinished },
 ];
 
-const discussion = { url: config.url, identifier: config.slug, title: config.title };
+const discussion = {
+   url: config.url,
+   identifier: config.slug,
+   title: config.title,
+};
 const normalize = (text) =>
    text
       .normalize('NFD')
@@ -26,7 +30,18 @@ const normalize = (text) =>
       .toLowerCase()
       .replace(/['’.\s-]/g, '');
 
-function Book({ book, onOpen }) {
+const searchable = new Map();
+function matches(book, terms) {
+   if (!searchable.has(book)) {
+      searchable.set(book, normalize(`${book.title} ${book.author} ${book.alias || ''}`));
+   }
+   const text = searchable.get(book);
+   return terms.every((term) => text.includes(term));
+}
+
+function Book({ book, onOpen, eager, compact }) {
+   const small = require(`../../public/books/${book.cover}.jpg?compact`);
+   const large = compact ? null : require(`../../public/books/${book.cover}.jpg`);
    return (
       <li>
          <button
@@ -36,7 +51,13 @@ function Book({ book, onOpen }) {
             onClick={() => onOpen(book)}
          >
             <span className={styles.cover}>
-               <img src={`/books/${book.cover}.jpg`} alt="" loading="lazy" />
+               <img
+                  src={small}
+                  srcSet={large ? `${large} 2x` : undefined}
+                  alt=""
+                  loading={eager ? 'eager' : 'lazy'}
+                  decoding="async"
+               />
             </span>
             <span>
                <span className={styles.title}>{book.title}</span>
@@ -52,18 +73,17 @@ function Bookshelf() {
    const [query, setQuery] = useState('');
    const [list, setList] = useState(false);
    const [selected, setSelected] = useState(null);
-   const [showDiscussion, setShowDiscussion] = useState(false);
    const dialog = useRef(null);
    const input = useRef(null);
    const terms = query.trim().split(/\s+/).map(normalize);
-   const results = shelves
-      .map((shelf) => ({
-         ...shelf,
-         books: shelf.books.filter(({ title, author, alias = '' }) =>
-            terms.every((term) => normalize(`${title} ${author} ${alias}`).includes(term))
-         ),
-      }))
-      .filter((shelf) => shelf.books.length);
+   const results = query.trim()
+      ? shelves
+           .map((shelf) => ({
+              ...shelf,
+              books: shelf.books.filter((book) => matches(book, terms)),
+           }))
+           .filter((shelf) => shelf.books.length)
+      : shelves;
 
    const count = results.reduce((sum, shelf) => sum + shelf.books.length, 0);
 
@@ -136,7 +156,13 @@ function Bookshelf() {
                      </h2>
                      <ul className={list ? styles.list : featured ? styles.reading : styles.grid}>
                         {books.map((book) => (
-                           <Book key={book.cover} book={book} onOpen={openCover} />
+                           <Book
+                              key={book.cover}
+                              book={book}
+                              compact={list || featured}
+                              eager={featured}
+                              onOpen={openCover}
+                           />
                         ))}
                      </ul>
                   </section>
@@ -178,15 +204,7 @@ function Bookshelf() {
                )}
             </dialog>
 
-            <details
-               className={styles.discussion}
-               onToggle={(event) => setShowDiscussion(event.currentTarget.open)}
-            >
-               <summary>Discussion</summary>
-               {showDiscussion && (
-                  <Disqus.DiscussionEmbed shortname="nikhilvs" config={discussion} />
-               )}
-            </details>
+            <Discussion className={styles.discussion} config={discussion} />
          </Container>
       </>
    );

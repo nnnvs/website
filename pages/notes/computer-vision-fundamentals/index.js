@@ -1,25 +1,47 @@
-import React from 'react';
+import React, { useState } from 'react';
+import poster from './lane_detection.jpeg';
+import styles from './video.module.scss';
 import Post from '../../../components/Post/Post';
 import { vision } from '../../../data/writing';
 
 export default function ComputerVisionFundamentals() {
+   const [playing, setPlaying] = useState(false);
    return (
       <Post config={vision}>
          <p>
             How can we pick out lane markings in footage from a camera mounted on a car? Here’s what
             the detector sees on the road.
          </p>
-         <iframe
-            title="Lane detection overlay on highway footage"
-            src="https://www.youtube.com/embed/XLw5mLAbIZk"
-            loading="lazy"
-            allowFullScreen
-         />
+         {playing ? (
+            <iframe
+               title="Lane detection overlay on highway footage"
+               src="https://www.youtube.com/embed/XLw5mLAbIZk?autoplay=1"
+               allow="autoplay"
+               allowFullScreen
+            />
+         ) : (
+            <a
+               className={styles.video}
+               href="https://www.youtube.com/watch?v=XLw5mLAbIZk"
+               onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  setPlaying(true);
+               }}
+            >
+               <img src={poster} width="1280" height="720" alt="" />
+               <span>▶ Play lane detection video</span>
+            </a>
+         )}
          <ol>
             <li>Convert each frame to grayscale.</li>
             <li>
                Use Canny edge detection to highlight sharp changes in brightness.
                <img
+                  width="432"
+                  height="288"
+                  loading="lazy"
+                  decoding="async"
                   src={require('./canny.jpeg')}
                   alt="White edges outlining the lane markings and roadside features against black"
                />
@@ -28,6 +50,10 @@ export default function ComputerVisionFundamentals() {
                Mask out everything outside a polygon covering the road ahead. Use the Hough
                transform to find straight segments in the remaining edges.
                <img
+                  width="432"
+                  height="288"
+                  loading="lazy"
+                  decoding="async"
                   src={require('./hough.jpeg')}
                   alt="Detected line segments on the left and right edges of the lane"
                />
@@ -35,6 +61,10 @@ export default function ComputerVisionFundamentals() {
             <li>
                Overlay the lines on the original frame.
                <img
+                  width="432"
+                  height="288"
+                  loading="lazy"
+                  decoding="async"
                   src={require('./result.jpeg')}
                   alt="The detected lane boundaries drawn over the highway photograph"
                />

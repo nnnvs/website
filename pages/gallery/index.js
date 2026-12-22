@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { NextSeo } from 'next-seo';
 import photos from '../../components/Gallery/Gallery';
 import styles from './index.module.scss';
@@ -18,10 +18,40 @@ const wide = widths(4);
 const medium = widths(3);
 const narrow = widths(2);
 
+// Navigating the viewer should only update the open photograph.
+const PhotoGrid = React.memo(function PhotoGrid({ onOpen }) {
+   return (
+      <div className={styles.photos}>
+         {photos.map(({ thumbnail, width, height, alt }, i) => (
+            <button
+               type="button"
+               key={thumbnail}
+               aria-haspopup="dialog"
+               style={{ '--wide': wide[i], '--medium': medium[i], '--narrow': narrow[i] }}
+               onClick={() => onOpen(i)}
+            >
+               <img
+                  src={thumbnail}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  loading={i < 4 ? 'eager' : 'lazy'}
+                  decoding="async"
+               />
+            </button>
+         ))}
+      </div>
+   );
+});
+
 export default function Gallery() {
    const [index, setIndex] = useState(null);
    const dialog = useRef(null);
    const current = photos[index];
+   const openPhoto = useCallback((i) => {
+      setIndex(i);
+      dialog.current.showModal();
+   }, []);
    function step(offset) {
       setIndex((i) => (i + offset + photos.length) % photos.length);
    }
@@ -33,28 +63,7 @@ export default function Gallery() {
             canonical="https://nikhilvs.com/gallery"
          />
          <h1>Gallery</h1>
-         <div className={styles.photos}>
-            {photos.map(({ thumbnail, width, height, alt }, i) => (
-               <button
-                  type="button"
-                  key={thumbnail}
-                  aria-haspopup="dialog"
-                  style={{ '--wide': wide[i], '--medium': medium[i], '--narrow': narrow[i] }}
-                  onClick={() => {
-                     setIndex(i);
-                     dialog.current.showModal();
-                  }}
-               >
-                  <img
-                     src={thumbnail}
-                     alt={alt}
-                     width={width}
-                     height={height}
-                     loading={i < 8 ? 'eager' : 'lazy'}
-                  />
-               </button>
-            ))}
-         </div>
+         <PhotoGrid onOpen={openPhoto} />
          <dialog
             ref={dialog}
             aria-label="Photo viewer"
@@ -73,7 +82,18 @@ export default function Gallery() {
             </button>
             {current && (
                <figure>
-                  <img key={current.src} src={current.src} alt={current.alt} />
+                  <img
+                     key={current.src}
+                     src={current.src}
+                     alt={current.alt}
+                     decoding="async"
+                     style={{ backgroundImage: `url("${current.thumbnail}")` }}
+                     onError={({ currentTarget }) => {
+                        if (currentTarget.getAttribute('src') !== current.thumbnail) {
+                           currentTarget.src = current.thumbnail;
+                        }
+                     }}
+                  />
                   <figcaption>
                      <button type="button" aria-label="Previous photo" onClick={() => step(-1)}>
                         ←

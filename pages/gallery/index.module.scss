@@ -10,16 +10,22 @@
    display: flex;
    flex-wrap: wrap;
    margin: 28px -4px 0;
+   @media (max-width: 600px) {
+      margin-inline: -2px;
+   }
    button {
-      flex: 0 0 var(--wide);
+      // Allow for fractional rounding before wrapping, then grow to fill the row.
+      --share: var(--wide);
+      flex: 1 0 calc(var(--share) - 1px);
+      box-sizing: border-box;
       padding: 4px;
       min-width: 0;
       cursor: zoom-in;
       @media (max-width: 960px) {
-         flex-basis: var(--medium);
+         --share: var(--medium);
       }
       @media (max-width: 600px) {
-         flex-basis: var(--narrow);
+         --share: var(--narrow);
          padding: 2px;
       }
       &:focus-visible {
@@ -76,6 +82,8 @@
       height: calc(100vh - 195px);
       height: calc(100dvh - 195px);
       object-fit: contain;
+      // Match the cached thumbnail to the photograph while it downloads.
+      background: center / contain no-repeat;
    }
    figcaption {
       display: flex;

@@ -2,6 +2,8 @@ import React from 'react';
 import Link from '../components/Link';
 import { NextSeo } from 'next-seo';
 
+export const config = { unstable_runtimeJS: false };
+
 export default function Missing() {
    return (
       <div className="page">

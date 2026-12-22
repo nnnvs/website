@@ -3,6 +3,8 @@ import { NextSeo } from 'next-seo';
 import writing from '../../data/writing';
 import BlogTile from '../../components/BlogTile/BlogTile';
 
+export const config = { unstable_runtimeJS: false };
+
 export default function Notes() {
    return (
       <div className="page">
@@ -13,7 +15,7 @@ export default function Notes() {
          />
          <h1>Notes</h1>
          {writing.map((post) => (
-            <BlogTile writing={post} key={post.date} />
+            <BlogTile writing={post} key={post.slug || post.url} />
          ))}
       </div>
    );

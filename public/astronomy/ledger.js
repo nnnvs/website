@@ -53,7 +53,7 @@ function planetEvidence(row) {
   return 'followup';
 }
 
-function makeEntry(row, categories, level) {
+function makeEntry(row, categories, level, size) {
   const entry = element('details', '', 'entry');
   entry.id = 'record-' + row.dataset.idx;
   const summary = element('summary');
@@ -68,9 +68,8 @@ function makeEntry(row, categories, level) {
     const label = evidence.querySelector('[value="' + level + '"]').textContent;
     tags.append(element('span', label, level === 'followup' ? 'st-candidate' : 'st-confirmed'));
   }
-  const diameter = row.querySelector('.diam-main')?.textContent || '—';
   const uploaded = row.querySelector('.uploaded-main, .uploaded-date, .uploaded-none');
-  summary.append(object, tags, element('span', diameter, 'size'), element('span', uploaded?.textContent, 'date'));
+  summary.append(object, tags, element('span', size || '—', 'size'), element('span', uploaded?.textContent, 'date'));
   entry.append(summary);
   entry.addEventListener('toggle', () => {
     if (entry.open && !entry.hidden && !results.hidden) saveState(entry.id);
@@ -95,52 +94,76 @@ function makeEntry(row, categories, level) {
   return entry;
 }
 
+const totals = new Map();
 const rows = Array.from(body.rows, row => {
   const categories = row.dataset.cat.split(/\s+/);
-  const text = [row.textContent, ...categories.map(key => shortLabels[key]),
-    ...Array.from(row.querySelectorAll('a'), a => a.href)].join(' ').toLowerCase();
+  for (const key of categories) totals.set(key, (totals.get(key) || 0) + 1);
+  const index = Number(row.dataset.idx);
+  const uploaded = row.dataset.uploaded ? Date.parse(row.dataset.uploaded) : null;
   // Some survey rows carry a size threshold instead of an object's diameter.
   const size = row.querySelector('.diam-main')?.textContent || '';
   const diameter = size.includes('km') ? Number(row.dataset.diam) : -1;
   const level = categories.includes('planet') ? planetEvidence(row) : null;
-  return { row, categories, text, diameter, level, entry: makeEntry(row, categories, level) };
+  const entry = makeEntry(row, categories, level, size);
+  return { row, categories, index, uploaded, diameter, level, entry };
 });
 
 for (const option of category.options) {
   if (option.value === 'all') continue;
-  const total = rows.filter(item => item.categories.includes(option.value)).length;
-  option.textContent += ` (${total})`;
+  option.textContent += ` (${totals.get(option.value) || 0})`;
+}
+
+// Read the long descriptions and source URLs only when searching these records.
+function matchesSearch(item, query) {
+  if (!query) return true;
+  if (item.text === undefined) {
+    const { row, categories } = item;
+    item.text = [row.textContent, ...categories.map(key => shortLabels[key]),
+      ...Array.from(row.querySelectorAll('a'), a => a.href)].join(' ').toLowerCase();
+  }
+  return item.text.includes(query);
 }
 
 function filter() {
-  evidence.hidden = category.value !== 'planet';
+  const selected = category.value;
+  evidence.hidden = selected !== 'planet';
   if (evidence.hidden) evidence.value = 'all';
+  const level = evidence.value;
   const query = search.value.trim().toLowerCase();
   let matches = 0;
   for (const item of rows) {
-    const inCategory = category.value === 'all' || item.categories.includes(category.value);
-    const visible = inCategory && item.text.includes(query) &&
-      (evidence.value === 'all' || item.level === evidence.value);
-    item.row.hidden = item.entry.hidden = !visible;
+    const visible = (selected === 'all' || item.categories.includes(selected)) &&
+      (level === 'all' || item.level === level) && matchesSearch(item, query);
+    const hidden = !visible;
+    if (item.entry.hidden !== hidden) item.row.hidden = item.entry.hidden = hidden;
     if (visible) matches++;
   }
   count.textContent = matches === rows.length ? matches : `${matches} of ${rows.length}`;
   empty.hidden = matches > 0;
 }
 
-function sortRows() {
-  rows.sort((left, right) => {
-    const a = left.row.dataset;
-    const b = right.row.dataset;
-    const original = a.idx - b.idx;
-    if (sort.value === 'default') return original;
-    if (sort.value === 'diam') return right.diameter - left.diameter || original;
-    // Unpublished entries always follow records with a SkyDex date.
-    if (!a.uploaded || !b.uploaded) return Number(!!b.uploaded) - Number(!!a.uploaded) || original;
-    const diff = Date.parse(a.uploaded) - Date.parse(b.uploaded);
-    return (sort.value === 'newest' ? -diff : diff) || original;
-  });
+// Moving every rich table row also detaches thousands of descendants. Keep the
+// source table in place until the reader actually requests the table layout.
+let tableOrder;
+function syncTableOrder() {
+  if (tableOrder === sort.value) return;
   body.append(...rows.map(item => item.row));
+  tableOrder = sort.value;
+}
+
+function sortRows() {
+  const order = sort.value;
+  rows.sort((left, right) => {
+    const original = left.index - right.index;
+    if (order === 'default') return original;
+    if (order === 'diam') return right.diameter - left.diameter || original;
+    // Unpublished entries always follow records with a SkyDex date.
+    if (left.uploaded === null) return right.uploaded === null ? original : 1;
+    if (right.uploaded === null) return -1;
+    const diff = left.uploaded - right.uploaded;
+    return (order === 'newest' ? -diff : diff) || original;
+  });
+  if (results.hidden) syncTableOrder();
   results.append(...rows.map(item => item.entry));
   for (const button of table.querySelectorAll('[data-sort]')) {
     const active = button.dataset.sort === sort.value ||
@@ -200,7 +223,7 @@ for (const [key, control] of Object.entries(controls)) {
   if (control.value === '') control.value = defaults[key];
 }
 listView.addEventListener('click', () => { setTableMode(false); saveState(); });
-tableView.addEventListener('click', () => { setTableMode(true); saveState(); });
+tableView.addEventListener('click', () => { syncTableOrder(); setTableMode(true); saveState(); });
 function updateFilters() {
   filter();
   saveState();

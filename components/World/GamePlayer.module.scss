@@ -1,12 +1,15 @@
 .world[data-silent="true"] .now {
-   bottom: var(--bottom);
+   left: var(--pad);
+   width: auto;
    right: var(--pad);
+   transform: none;
+   text-align: left;
    h1 { margin: 0; }
 }
 
 .world {
    --pad: clamp(16px, 3vw, 52px);
-   --frame: clamp(230px, 30vw, 356px);
+   --frame: clamp(212px, 17vw, 248px);
    --bottom: max(var(--pad), env(safe-area-inset-bottom));
    --top: max(var(--pad), env(safe-area-inset-top));
    position: fixed;
@@ -33,7 +36,7 @@
    &::after {
       content: '';
       pointer-events: none;
-      background: linear-gradient(transparent 48%, #02071344 65%, #01040ce6);
+      background: linear-gradient(transparent 48%, #02071366 71%, #01040cef);
    }
    button, .back {
       display: inline-flex;
@@ -75,30 +78,79 @@
    a { color: white; }
 }
 .now {
-   left: var(--pad);
-   right: calc(var(--frame) + 2 * var(--pad));
+   left: 50%;
+   transform: translateX(-50%);
+   width: min(520px, 100% - 2 * (var(--frame) + var(--pad) + 16px));
    bottom: var(--bottom);
-   text-shadow: 0 2px 12px #0009;
+   text-align: center;
+   text-shadow: 0 2px 12px #000b;
    h1 {
-      font-size: clamp(22px, 3.7vw, 62px);
+      font-size: clamp(24px, 2.5vw, 36px);
       font-weight: 600;
-      letter-spacing: -.045em;
-      line-height: 1.08;
-      margin: 0 0 18px;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+      margin: 0 0 6px;
       color: white;
       text-wrap: balance;
+   }
+   strong {
+      display: block;
+      font: 500 15px/1.35 system-ui, sans-serif;
+      text-wrap: balance;
+      color: var(--accent);
+   }
+}
+.timeline {
+   display: flex;
+   max-width: 420px;
+   margin: auto;
+   align-items: center;
+   gap: 12px;
+   font-size: 12px;
+   font-variant-numeric: tabular-nums;
+   span { min-width: 4ch; }
+   input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0;
+      margin: 0;
+      appearance: none;
+      cursor: pointer;
+      touch-action: pan-y;
+      background: linear-gradient(to right, var(--accent) var(--progress), #ffffff59 var(--progress)) center / 100% 3px no-repeat;
+      &:disabled { cursor: default; opacity: .6; }
+      &::-webkit-slider-thumb {
+         appearance: none;
+         width: 12px;
+         height: 12px;
+         border-radius: 50%;
+         background: var(--accent);
+         box-shadow: 0 1px 6px #0005;
+      }
+      &::-moz-range-thumb {
+         width: 12px;
+         height: 12px;
+         border: 0;
+         border-radius: 50%;
+         background: var(--accent);
+      }
    }
 }
 .controls {
    display: flex;
+   justify-content: center;
    align-items: center;
-   gap: 4px;
-   margin-left: -10px;
-   button.toggle { color: #090f18; background: var(--accent); }
-   button.toggle:focus-visible { outline-color: #090f18; box-shadow: 0 0 0 2px white; }
-   .loading { color: var(--accent); font-size: 13px; }
-   .loading:first-child, button.toggle:first-child { margin-left: 10px; }
-   strong { margin-left: 8px; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.25; font-weight: 500; }
+   gap: 14px;
+   button.toggle {
+      color: #090f18;
+      background: var(--accent);
+      width: 48px;
+      height: 48px;
+      &:hover { filter: brightness(1.12); }
+      &:disabled { cursor: wait; opacity: .65; }
+      &:focus-visible { outline-color: #090f18; box-shadow: 0 0 0 2px white; }
+   }
 }
 .queue {
    z-index: 2;
@@ -139,30 +191,38 @@
       font-size: 15px;
    }
 }
-@media (max-width: 620px) and (orientation: portrait) {
-   .world { --frame: min(356px, 100% - 2 * var(--pad)); }
-   .video { right: 50%; transform: translateX(50%); }
+@media (max-width: 760px) {
    .now {
-      right: var(--pad);
-      bottom: calc(var(--bottom) + 216px);
-      .controls { flex-wrap: wrap; }
-      .loading { margin-left: 8px; }
-      .loading ~ strong { flex-basis: 100%; }
-      h1 { margin-bottom: 10px; font-size: clamp(19px, 6vw, 28px); }
+      width: calc(100% - var(--frame) - 3 * var(--pad));
+      left: var(--pad);
+      transform: none;
+      h1 { font-size: 23px; }
    }
-   .world[data-fallback="true"] .now { bottom: calc(var(--bottom) + 268px); }
-   .world::after { background: linear-gradient(transparent 30%, #020812c9 65%, #020812); }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+   .world { --frame: 224px; }
+   .world[data-cinema="false"] .video {
+      right: 50%;
+      transform: translateX(50%);
+      bottom: calc(var(--bottom) + 174px);
+   }
+   .now {
+      width: calc(100% - 2 * var(--pad));
+      h1 { font-size: clamp(18px, 5vw, 23px); }
+      strong { font-size: 14px; }
+   }
+   .queue { max-height: calc(100% - var(--top) - var(--bottom) - 440px); }
+   .world[data-fallback="true"] .queue { max-height: calc(100% - var(--top) - var(--bottom) - 488px); }
 }
 @media (max-height: 530px) and (orientation: landscape) {
-   .world { --pad: 12px; --frame: 40vw; }
+   .world { --pad: 12px; --frame: 200px; }
    .queue {
       left: var(--pad);
       width: calc(100% - var(--frame) - 3 * var(--pad));
       max-height: calc(100% - var(--top) - var(--bottom) - 55px);
    }
-   .now h1 { font-size: 21px; margin-bottom: 8px; }
-   .controls { flex-wrap: wrap; gap: 0; }
-   .controls strong { width: 100%; margin-top: 6px; }
+   .now h1 { font-size: 20px; }
+   .now strong { font-size: 13px; }
 }
 
 .environment {
@@ -273,20 +333,20 @@
    }
 }
 
-@media (max-width: 620px) and (orientation: portrait) {
+@media (max-width: 700px) and (orientation: portrait) {
    .world[data-cinema="false"][data-silent="false"] .environment {
-      bottom: 175px;
+      bottom: 310px;
       mask-image: linear-gradient(black 72%,transparent);
       &[data-rotating="true"] {
-         bottom: 246px;
+         bottom: 340px;
          mask-image: linear-gradient(black 82%, transparent);
       }
       &[data-scene="smb2"] {
          top: 62px;
-         bottom: 260px;
+         bottom: 380px;
       }
       &[data-scene="ntsd"], &[data-scene="cricket07"], &[data-scene="fifa05"] {
-         bottom: 290px;
+         bottom: 386px;
          mask-image: linear-gradient(black 91%, transparent);
          img { height: calc(100% - var(--top) - 68px); }
       }
@@ -309,6 +369,6 @@
 }
 .world[data-silent="true"] .now h1 { font-size: clamp(19px, 3vw, 42px); }
 @media (max-width: 360px) {
-   .bar { gap: 4px; }
-   .bar :is(button:not([aria-pressed]), .back) { padding: 0 9px; gap: 4px; }
+   .bar { gap: 4px; font-size: 13px; }
+   .bar :is(button:not([aria-pressed]), .back) { padding: 0 6px; gap: 4px; }
 }

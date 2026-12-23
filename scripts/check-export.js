@@ -73,6 +73,11 @@ for (const slug of slugs) {
    assert(page.includes('href="https://nikhilvs.com/games/' + slug + '"'), 'Missing canonical for ' + slug);
    assert(page.includes('href="/games#' + slug + '"'), 'Missing return link for ' + slug);
    assert(page.includes('<h1>') && page.includes('data-active="true"'), 'Missing title or scene for ' + slug);
+   const { tracks } = JSON.parse(page.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)[1]).props.pageProps.game;
+   for (const control of ['Seek', 'Play', 'Previous track', 'Next track']) {
+      const expected = control.endsWith('track') ? tracks.length > 1 : tracks.length > 0;
+      assert.equal(page.includes('aria-label="' + control + '"'), expected, control + ' control on ' + slug);
+   }
 }
 
 assert(!html('notes/computer-vision-fundamentals').includes('<iframe'), 'Video loaded before play');

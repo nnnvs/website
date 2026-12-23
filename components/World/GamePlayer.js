@@ -6,9 +6,59 @@ const watch = item => 'https://www.youtube.com/watch?v=' + item.video +
    (item.start ? '&t=' + item.start + 's' : '');
 
 function duration(seconds) {
+   seconds = Math.floor(seconds);
    const mins = Math.floor(seconds / 60);
    const pad = n => String(n).padStart(2, '0');
    return (mins >= 60 ? Math.floor(mins / 60) + ':' + pad(mins % 60) : mins) + ':' + pad(seconds % 60);
+}
+
+function SeekBar({ player, item, ready }) {
+   const [position, setPosition] = useState(item.start || 0);
+   const [length, setLength] = useState(item.seconds);
+   const dragging = useRef(false);
+
+   useEffect(() => {
+      if (!ready) return;
+      function sync() {
+         if (dragging.current || !player.current || document.hidden) return;
+         const total = player.current.getDuration();
+         if (total >= 1) setLength(Math.floor(total));
+         setPosition(Math.floor(player.current.getCurrentTime() || 0));
+      }
+      sync();
+      const timer = setInterval(sync, 500);
+      return () => clearInterval(timer);
+   }, [player, ready]);
+
+   function seek(value) {
+      setPosition(value);
+      if (player.current) player.current.seekTo(value, true);
+   }
+
+   const elapsed = Math.min(length, position);
+   return (
+      <div className={styles.timeline}>
+         <span>{duration(elapsed)}</span>
+         <input type="range" min="0" max={length} value={elapsed} step="1" disabled={!ready}
+            aria-label="Seek" aria-valuetext={duration(elapsed) + ' of ' + duration(length)}
+            style={{ '--progress': (100 * elapsed / length) + '%' }}
+            onPointerDown={event => {
+               event.currentTarget.setPointerCapture(event.pointerId);
+               dragging.current = true;
+            }}
+            onChange={event => {
+               const value = event.currentTarget.valueAsNumber;
+               if (dragging.current) setPosition(value);
+               else seek(value);
+            }}
+            onPointerUp={event => {
+               dragging.current = false;
+               seek(event.currentTarget.valueAsNumber);
+            }}
+            onLostPointerCapture={() => { dragging.current = false; }} />
+         <span>{duration(length)}</span>
+      </div>
+   );
 }
 
 function views(n) {
@@ -137,6 +187,7 @@ export default function GamePlayer({ game }) {
    const [open, setOpen] = useState(false);
    const [status, setStatus] = useState('loading');
    const playing = status === 'playing';
+   const ready = playing || status === 'paused';
    const [current, setCurrent] = useState(game.tracks[0]);
    const hasAmbience = game.mix && game.mix.label !== 'Full album';
    const cinema = Boolean(hasAmbience && current === game.mix);
@@ -232,17 +283,17 @@ export default function GamePlayer({ game }) {
          </section>}
          {!cinema && <div className={styles.now}>
             <h1>{game.title}</h1>
-            {current && <div className={styles.controls}>
-               {last > 0 && <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>}
-               {status === 'loading' && <span role="status" className={styles.loading}>Connecting…</span>}
-               {(playing || status === 'paused') && (
-                  <button className={styles.toggle} aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}>
+            {current && <>
+               <strong aria-live="polite">{current.title}</strong>
+               <SeekBar key={current.video} item={current} player={player} ready={ready} />
+               <div className={styles.controls}>
+                  {last > 0 && <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>}
+                  <button className={styles.toggle} aria-label={playing ? 'Pause' : 'Play'} disabled={!ready} onClick={toggle}>
                      <Icon name={playing ? 'pause' : 'play'} />
                   </button>
-               )}
-               {last > 0 && <button aria-label="Next track" onClick={next}><Icon name="next" /></button>}
-               <strong aria-live="polite">{current.title}</strong>
-            </div>}
+                  {last > 0 && <button aria-label="Next track" onClick={next}><Icon name="next" /></button>}
+               </div>
+            </>}
          </div>}
          {current && <Player key={current.video} item={current} onEnd={next} controls={player} status={status} onStatus={setStatus} />}
       </main>

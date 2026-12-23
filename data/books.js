@@ -64,11 +64,6 @@ export const finished = [
    { title: 'A Suitable Boy', author: 'Vikram Seth', cover: 'suitable-boy' },
    { title: 'Shantaram', author: 'Gregory David Roberts', cover: 'shantaram' },
    {
-      title: 'I Too Had a Love Story',
-      author: 'Ravinder Singh',
-      cover: 'i-too-had-a-love-story',
-   },
-   {
       title: '2 States: The Story of My Marriage',
       author: 'Chetan Bhagat',
       cover: '2-states',

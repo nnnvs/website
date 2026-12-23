@@ -19,8 +19,8 @@ without sound or interactive game controls. The Mario poster is a supplied
 image of Super Mario Bros. World 1-1. The [Road Rash poster](https://cdn.mobygames.com/covers/20516434-road-rash-windows-front-cover.jpg)
 is from the Windows edition.
 
-Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
-with a silent [map of Kanto](https://cdn.readawrite.com/publicassets/2025147/images/8264938438_FRLG_Kanto.png).
+Pokémon FireRed pairs a [portrait Charizard cover](https://www.imdb.com/title/tt0433620/)
+with the silent [Snorlax encounter from Nintendo’s FireRed gallery](https://www.nintendo.com/us/store/products/english-pokemon-firered-version-switch/).
 The VALORANT poster comes from [Riot Games on Xbox](https://www.xbox.com/en-us/games/store/p/9N1NLJK9SKRN).
 Naruto: The Setting Dawn uses a supplied Naruto Shippuden poster,
 a [Stage 1-1 gameplay screenshot](https://cartfasr902.weebly.com/uploads/1/2/6/3/126392228/406265636.jpg)

@@ -244,8 +244,20 @@
       }
    }
    &[data-scene="firered"] {
-      background: radial-gradient(ellipse, #456d89, #0a1726 78%);
-      img { object-fit: contain; }
+      background: radial-gradient(ellipse, #942e17, #37141a 58%, #120e17);
+      img {
+         // Fit the original 3:2 screen, excluding Nintendo's black side bars.
+         width: min(91vw, 110dvh);
+         height: auto;
+         aspect-ratio: 3 / 2;
+         margin: auto;
+         border-radius: 4px;
+         box-shadow: 0 0 0 1.2vmin #17151a, 0 0 0 1.35vmin #ffbc89,
+            0 0 0 2vmin #d73e1d, 0 1.2vmin 0 1.9vmin #751b13, 0 4vmin 8vmin #08030ae6;
+         @media (max-height: 600px) and (orientation: landscape) {
+            width: 104dvh;
+         }
+      }
    }
    &[data-rotating="true"] {
       [data-photo="red"] { object-position: 56% center; }

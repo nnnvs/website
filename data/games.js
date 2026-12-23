@@ -315,7 +315,7 @@ const games = [
    {
       title: 'Pokémon FireRed',
       scene: 'firered',
-      cover: require('./games/firered.png'),
+      cover: require('./games/firered.jpg'),
       still: true,
       tracks: [],
    },

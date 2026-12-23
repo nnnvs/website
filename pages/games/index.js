@@ -246,7 +246,6 @@ function World({ game, onClose }) {
 }
 
 const posterStyles = {
-   firered: styles.boxArt,
    nfs2se: styles.boxArt,
    roadrash: styles.boxArt,
    smb2: styles.mario,

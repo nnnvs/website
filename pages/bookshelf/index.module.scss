@@ -295,6 +295,7 @@ section:first-child .heading { margin-top: 18px; }
 
 .grid {
    grid-template-columns: repeat(5, minmax(0, 1fr));
+   reading-flow: grid-rows;
    gap: 38px 5%;
 
    .book {

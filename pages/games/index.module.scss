@@ -228,6 +228,11 @@
       mask-image: linear-gradient(black 20%, transparent 95%);
    }
    &[data-scene="witcher3"] img { object-position: 45% center; }
+   &[data-scene="ntsd"] img { object-position: 21% center; }
+   &[data-scene="firered"] {
+      background: radial-gradient(ellipse, #456d89, #0a1726 78%);
+      img { object-fit: contain; }
+   }
    &[data-rotating="true"] {
       [data-photo="red"] { object-position: 56% center; }
       [data-photo="red-valentine"] { object-position: 36% center; }

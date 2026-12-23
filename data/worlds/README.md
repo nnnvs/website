@@ -15,9 +15,15 @@ Blur uses the muted MP4 version of [Bboneboy65’s racing GIF](https://tenor.com
 and a still from the same clip for reduced motion. The [poster comes from IGDB](https://www.igdb.com/games/blur).
 
 Need for Speed II SE displays a static [main menu image](https://www.youtube.com/watch?v=BPgiCaUkzu8)
-without sound or interactive game controls. The retro poster sources are
-[Super Mario Bros. 2](https://mario.fandom.com/wiki/Super_Mario_Bros._2) and
-[Road Rash for Windows](https://cdn.mobygames.com/covers/20516434-road-rash-windows-front-cover.jpg).
+without sound or interactive game controls. The Mario poster is a supplied
+image of Super Mario Bros. World 1-1. The [Road Rash poster](https://cdn.mobygames.com/covers/20516434-road-rash-windows-front-cover.jpg)
+is from the Windows edition.
+
+Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
+with a silent [map of Kanto](https://cdn.readawrite.com/publicassets/2025147/images/8264938438_FRLG_Kanto.png).
+Naruto: The Setting Dawn uses a [community cover](https://naruto-vnonline.forumvi.com/t89-topic),
+a [sunset view of the Hidden Leaf Village](https://www.animesparks.blog/blog/naruto-new-anime-movie-nycc-2026-what-we-know)
+and a playlist of recordings and arrangements of themes from the anime.
 
 The [Pexels clip](https://www.pexels.com/license/) was encoded as
 H.264 with no audio track and fast-start metadata for inline playback.

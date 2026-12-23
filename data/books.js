@@ -33,6 +33,7 @@ export const finished = [
    { title: 'The Last Lecture', author: 'Randy Pausch', cover: 'last-lecture' },
    { title: 'Jaya', author: 'Devdutt Pattanaik', cover: 'jaya' },
    { title: 'Flowers for Algernon', author: 'Daniel Keyes', cover: 'flowers-for-algernon' },
+   { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu', row: 3 },
    { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
    { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    { title: 'Normal People', author: 'Sally Rooney', cover: 'normal-people' },

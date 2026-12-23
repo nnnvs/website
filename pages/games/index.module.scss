@@ -228,7 +228,19 @@
       mask-image: linear-gradient(black 20%, transparent 95%);
    }
    &[data-scene="witcher3"] img { object-position: 45% center; }
-   &[data-scene="ntsd"] img { object-position: 21% center; }
+   &[data-scene="ntsd"] {
+      background: radial-gradient(ellipse, #674221, #101827 75%);
+      img {
+         top: calc(var(--top) + 58px);
+         height: calc(100% - var(--top) - var(--bottom) - 272px);
+         object-fit: contain;
+         @media (max-height: 590px) and (orientation: landscape) {
+            left: var(--pad);
+            width: calc(100% - var(--frame) - 3 * var(--pad));
+            height: calc(100% - var(--top) - var(--bottom) - 172px);
+         }
+      }
+   }
    &[data-scene="firered"] {
       background: radial-gradient(ellipse, #456d89, #0a1726 78%);
       img { object-fit: contain; }
@@ -285,6 +297,11 @@
       &[data-scene="smb2"] {
          top: 62px;
          bottom: 260px;
+      }
+      &[data-scene="ntsd"] {
+         bottom: 290px;
+         mask-image: linear-gradient(black 91%, transparent);
+         img { height: calc(100% - var(--top) - 68px); }
       }
    }
    .world[data-cinema="false"]::after {

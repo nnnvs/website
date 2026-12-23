@@ -22,7 +22,7 @@ is from the Windows edition.
 Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
 with a silent [map of Kanto](https://cdn.readawrite.com/publicassets/2025147/images/8264938438_FRLG_Kanto.png).
 Naruto: The Setting Dawn uses a [community cover](https://naruto-vnonline.forumvi.com/t89-topic),
-a [sunset view of the Hidden Leaf Village](https://www.animesparks.blog/blog/naruto-new-anime-movie-nycc-2026-what-we-know)
+a [Stage 1-1 gameplay screenshot](https://cartfasr902.weebly.com/uploads/1/2/6/3/126392228/406265636.jpg)
 and a playlist of recordings and arrangements of themes from the anime.
 
 The [Pexels clip](https://www.pexels.com/license/) was encoded as

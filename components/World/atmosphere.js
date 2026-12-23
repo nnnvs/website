@@ -1,5 +1,8 @@
+import { drawDragon } from './dragon';
+
 // Positions are relative to the artwork, including the part clipped by object-fit.
 const lighting = {
+   witcher3: [[.163,.126,.22,'#ffcb76']],
    smb2: [[.506,.196,.23,'#9fcbff'],[.16,.18,.31,'#ffc475']],
    roadrash: [[.437,.403,.064,'#ff2900'],[.487,.387,.064,'#ff2900'],[.828,.07,.23,'#ffad51']],
    hogwarts: [[.33,.60,.13,'#ff901c'],[.68,.60,.15,'#ffac3a'],[.5,.12,.15,'#aedfff']],
@@ -16,7 +19,7 @@ const lighting = {
 // Wind, vertical velocity and density for each kind of airborne material.
 const weather = {
    smb2: [3,-5,60],
-   mw2: [250,135,540], skyrim: [12,23,126], witcher3: [71,410,385],
+   mw2: [250,135,540], skyrim: [12,23,126], witcher3: [13,-4,48],
    cs: [38,-6,96], clair: [-24,27,45], val: [23,31,40], vvvvvv: [0,56,80],
    portal2: [4,15,110], hogwarts: [-4,-9,78], rocket: [29,-5,72],
 };
@@ -63,20 +66,19 @@ export function atmosphere(canvas, scene) {
    }
 
    function particles() {
-      const rain = scene === 'witcher3';
       const petal = scene === 'clair' || scene === 'val';
       const pixel = scene === 'vvvvvv';
       const flurry = scene === 'mw2';
       for (const {x,y,phase,depth} of motes) {
          const a = phase + t*depth;
-         const vx = depth*(wind + (flurry ? 58*cos(t) : 0));
          const vy = depth*fall*(pixel && x<.5 ? -1 : 1);
          const px = wrap(x*width + t*wind*depth + (pixel ? 0 : flurry ? 58*depth*sin(t) : 14*sin(a)),width);
          const py = wrap(y*height + t*vy,height);
-         c.globalAlpha = (rain ? .16 : .52) * (.66+.33*cos(a));
-         if (rain || flurry) {
+         c.globalAlpha = .52 * (.66+.33*cos(a));
+         if (flurry) {
+            const vx = depth*(wind + 58*cos(t));
             c.strokeStyle = '#e3f1ff';
-            c.lineWidth = depth*(rain ? .67 : 1.3);
+            c.lineWidth = depth*1.3;
             c.beginPath();
             c.moveTo(px,py);
             c.lineTo(px+vx*.026,py+vy*.026);
@@ -97,6 +99,7 @@ export function atmosphere(canvas, scene) {
    function draw() {
       c.clearRect(0,0,width,height);
       lights();
+      if (scene === 'skyrim') drawDragon(c, t, width, height);
       particles();
    }
    const observer = new ResizeObserver(() => {
@@ -108,7 +111,7 @@ export function atmosphere(canvas, scene) {
       canvas.height = Math.round(height*ratio);
       c.scale(ratio,ratio);
       scale = Math.max(width/16,height/9);
-      left = (width-16*scale)/2;
+      left = (width-16*scale) * (scene === 'witcher3' ? .45 : .5);
       top = (height-9*scale)/2;
       draw();
    });

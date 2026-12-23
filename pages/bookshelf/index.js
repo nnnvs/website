@@ -100,6 +100,15 @@ function Bookshelf() {
                <h1>
                   Bookshelf <img src="/books/stack.svg" alt="" />
                </h1>
+               <div className={styles.intro}>
+                  <p>
+                     When we were kids, my brother and I dreamed of owning every book we loved,
+                     that endeavor continues here.
+                  </p>
+                  <p>
+                     Inspired by <a href="https://patrickcollison.com/bookshelf">Patrick Collison’s bookshelf</a>.
+                  </p>
+               </div>
                <div className={styles.tools}>
                   <label className={styles.search}>
                      <svg viewBox="0 0 24 24" aria-hidden="true">

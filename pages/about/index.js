@@ -27,7 +27,7 @@ export default function About() {
             <a href="/astronomy">astronomy research log</a> and share results on{' '}
             <a href="https://skydex.org/u/nnnvs">SkyDex</a>. I also enjoy{' '}
             <Link href="/gallery">photography</Link>, <Link href="/bookshelf">reading</Link>,
-            running and video games.
+            running and <Link href="/games">video games</Link>.
          </p>
          <p>
             I studied electronics and electrical engineering at{' '}

@@ -10,6 +10,8 @@
    margin-top: 28px;
    gap: clamp(14px, 2.5vw, 27px);
    button {
+      position: relative;
+      container-type: inline-size;
       background: #101923;
       border: 0;
       padding: 0;
@@ -29,6 +31,23 @@
    @media (max-width: 760px) { grid-template-columns: repeat(4, 1fr); }
    @media (max-width: 580px) { grid-template-columns: repeat(3, 1fr); }
    @media (max-width: 375px) { grid-template-columns: repeat(2, 1fr); }
+}
+
+.posterTitle {
+   position: absolute;
+   inset: auto 0 0;
+   height: 23%;
+   display: grid;
+   place-items: center;
+   padding-top: 4%;
+   box-sizing: border-box;
+   background: linear-gradient(transparent, #110e14 34%, #08080d);
+   font: italic 900 29cqi/1 'Arial Black', Arial, sans-serif;
+   letter-spacing: -.055em;
+   color: #ff922d;
+   -webkit-text-stroke: .85cqi #fff3ce;
+   paint-order: stroke fill;
+   text-shadow: 0 .07em #b8310c;
 }
 
 .world[data-silent="true"] .now {
@@ -282,6 +301,10 @@
       }
    }
    [data-photo="clair"] { object-position: 50% top; }
+   [data-photo="ac2"] { object-position: 17% center; }
+   [data-photo="ac2-dive"] { object-position: 62% center; }
+   [data-photo="ac2-canal"] { object-position: 57% center; }
+   [data-photo="fc4"] { object-position: 41% center; }
    @media (prefers-reduced-motion: reduce) {
       video { transition: none; }
    }

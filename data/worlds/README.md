@@ -6,10 +6,15 @@ original backgrounds were produced with the built-in image generator using
 drawn separately in the browser.
 
 Skyrim, Red Dead Redemption 2, Clair Obscur: Expedition 33, Hogwarts Legacy,
-Modern Warfare 2, Halo: Combat Evolved and VALORANT each cycle through five
+Modern Warfare 2, Halo: Combat Evolved, VALORANT and Assassin’s Creed II each cycle through five
 views at ten-second intervals. The player loads one view ahead and holds the
 current image until the next one is ready. Freezing the scene leaves the
 soundtrack playing.
+
+The posters and in-game screenshots for [Assassin’s Creed II](https://store.steampowered.com/app/33230/)
+and [Far Cry 4](https://store.steampowered.com/app/298110/) come from Ubisoft’s Steam listings.
+Assassin’s Creed II plays Jesper Kyd’s soundtrack from Ubisoft Music, starting with
+[Ezio’s Family](https://www.youtube.com/watch?v=FSVHx23ByhM). Far Cry 4 uses one silent view of Kyrat.
 
 Blur uses the muted MP4 version of [Bboneboy65’s racing GIF](https://tenor.com/view/blur-racing-game-racing-game-missile-gif-1903843292385171991)
 and a still from the same clip for reduced motion. The [poster comes from IGDB](https://www.igdb.com/games/blur).
@@ -19,7 +24,7 @@ without sound or interactive game controls. The Mario poster is a supplied
 image of Super Mario Bros. World 1-1. The [Road Rash poster](https://cdn.mobygames.com/covers/20516434-road-rash-windows-front-cover.jpg)
 is from the Windows edition.
 
-Pokémon FireRed pairs a [portrait Charizard cover](https://www.imdb.com/title/tt0433620/)
+Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
 with the silent [Snorlax encounter from Nintendo’s FireRed gallery](https://www.nintendo.com/us/store/products/english-pokemon-firered-version-switch/).
 The VALORANT poster comes from [Riot Games on Xbox](https://www.xbox.com/en-us/games/store/p/9N1NLJK9SKRN).
 Naruto: The Setting Dawn uses a supplied Naruto Shippuden poster,

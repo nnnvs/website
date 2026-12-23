@@ -14,10 +14,14 @@ const Navigation = () => {
          <button
             type="button"
             className="menu-toggle"
+            aria-label="Menu"
             aria-controls="site-links"
             aria-expanded="false"
          >
-            Menu
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M3 6h18M3 12h18M3 18h18" />
+               <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
          </button>
          <div className="site-actions" id="site-links">
             <Link className="about-link" href="/about" aria-current={current('about')}>

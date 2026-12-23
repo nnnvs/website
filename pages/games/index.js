@@ -202,14 +202,14 @@ function World({ game, onClose }) {
             )}
          </div>
          {current && last > 0 && <section id="tracks" className={styles.queue} aria-label="Soundtrack" hidden={!open}>
-            <p>Ranked by YouTube views · Dec 2026</p>
+            <p>{game.tracks[0].favorite ? 'My pick first, then by YouTube views' : 'Ranked by YouTube views'} · Dec 2026</p>
             <ol>
                {game.tracks.concat(game.mix || []).map((song, i) => (
                   <li key={song.video + i}>
                      <button aria-current={song === current || undefined}
                         onClick={() => { if (current !== song) select(song); else if (!playing) toggle(); dismiss(); }}>
                         <span>{song === current ? <Icon name="audio" /> : song.views ? i + 1 : '＋'}</span>
-                        <span>{song.title}<small>{song.views ? views(song.views) + ' views' : hasAmbience ? 'Ambience video' : 'Extended mix'}</small></span>
+                        <span>{song.title}<small>{song.favorite && '★ My pick · '}{song.views ? views(song.views) + ' views' : hasAmbience ? 'Ambience video' : 'Extended mix'}</small></span>
                         <span>{duration(song.seconds)}</span>
                      </button>
                   </li>

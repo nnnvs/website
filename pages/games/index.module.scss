@@ -210,13 +210,34 @@
       object-fit: cover;
    }
    video { opacity: 0; transition: opacity .7s ease; }
+   &[data-scene="blur"] {
+      background: #000;
+      img, video { object-fit: contain; }
+      @media (orientation: portrait) {
+         img, video {
+            top: 14%;
+            height: min(65%, 78vw);
+            object-fit: cover;
+         }
+      }
+   }
    &[data-scene="skyrim"] video {
       mix-blend-mode: screen;
       height: 52%;
       mask-image: linear-gradient(black 20%, transparent 95%);
    }
    &[data-scene="witcher3"] img { object-position: 45% center; }
-   &[data-scene="red"] img { object-position: 42% 20%; }
+   &[data-scene="red"] {
+      [data-photo="red"] { object-position: 56% center; }
+      [data-photo="red-valentine"] { object-position: 36% center; }
+      @media (prefers-reduced-motion: no-preference) {
+         img { opacity: 0; transition: opacity 0s .85s; }
+         img[data-active="true"] { z-index: 1; opacity: 1; transition: opacity .85s ease; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+         img[data-active="false"] { visibility: hidden; }
+      }
+   }
    &[data-scene="cs"] img { object-position: 45% center; }
    &[data-scene="nfs2se"] {
       background: #000;
@@ -251,6 +272,10 @@
    .world[data-cinema="false"][data-silent="false"] .environment {
       bottom: 175px;
       mask-image: linear-gradient(black 72%,transparent);
+      &[data-scene="red"] {
+         bottom: 246px;
+         mask-image: linear-gradient(black 82%, transparent);
+      }
       &[data-scene="smb2"] {
          top: 62px;
          bottom: 260px;

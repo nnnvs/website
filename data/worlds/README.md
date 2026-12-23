@@ -1,12 +1,16 @@
 # Game environments
 
-The poster grid loads independently. Each scene opens with local artwork. Fourteen
+The poster grid loads independently. Each scene opens with local artwork. Seventeen
 original backgrounds were produced with the built-in image generator using
 [these prompts](prompts.json), then converted to WebP. Lighting and weather are
 drawn separately in the browser.
 
-Red Dead Redemption 2 uses a static [Arthur Morgan portrait published by GMX](https://www.gmx.ch/magazine/unterhaltung/gaming/red-dead-redemption-2-rdr2-pc-release-infos-34136702)
-with the soundtrack player.
+Red Dead Redemption 2 cycles through the river valley, Valentine and Braithwaite
+Manor every ten seconds. Freezing the scene holds the current view without
+interrupting the soundtrack.
+
+Blur uses the muted MP4 version of [Bboneboy65’s racing GIF](https://tenor.com/view/blur-racing-game-racing-game-missile-gif-1903843292385171991)
+and a still from the same clip for reduced motion. The [poster comes from IGDB](https://www.igdb.com/games/blur).
 
 Need for Speed II SE displays a static [main menu image](https://www.youtube.com/watch?v=BPgiCaUkzu8)
 without sound or interactive game controls. The retro poster sources are

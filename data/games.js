@@ -30,7 +30,6 @@ const games = [
       title: 'Red Dead Redemption 2',
       accent: '#ffc08e',
       scene: 'red',
-      still: true,
       cover: require('./games/red.jpg'),
       mix: {
          title: 'Across the frontier',
@@ -60,7 +59,7 @@ const games = [
       },
       tracks: [
          track('Dragonborn', '813-3iL5OsE', 3591953, 236),
-         track('Far Horizons', 'pPWVfCtnGyg', 3384795, 334),
+         { ...track('Far Horizons', 'pPWVfCtnGyg', 3384795, 334), favorite: true },
          track('Secunda', 'VPgZFgOvJDE', 2154673, 123),
          track('The Streets of Whiterun', 'j7GGMjCDtyg', 987055, 245),
          track('Tundra', 'r04ToGh71A0', 870977, 232),
@@ -264,6 +263,26 @@ const games = [
       tracks: [],
    },
    {
+      title: 'Blur',
+      accent: '#a9fcff',
+      scene: 'blur',
+      cover: require('./games/blur.png'),
+      external: [
+         { title: 'Smile · The Crystal Method', video: '_FF3jdxjg7E' },
+         { title: 'Starting Line · The Crystal Method', video: 'BPdcOZXkyKQ' },
+      ],
+      tracks: [
+         track('S.W.A.G. · The Qemists', 'fnSxozOKN2Y', 141339, 290),
+         track('Welcome Back', '0_VoTyLbL5Q', 85477, 236),
+         track('Multiplayer Menu', 'mYd4FASjCCU', 67765, 268),
+         track('Multiplayer Demo', 'SBOHWnzaEwc', 55970, 552),
+         track('Checkpoint', 'tFktuiGk790', 9730, 208),
+         track('That’s What It Is', 'KXKoib8aTEA', 4520, 238),
+         track('In My Cage', 'tGjr315iklU', 3441, 228),
+         track('Beeping Alert', 'QlV7yDKC3-I', 3142, 252),
+      ],
+   },
+   {
       title: 'Road Rash',
       accent: '#ffbc88',
       scene: 'roadrash',
@@ -321,7 +340,10 @@ const games = [
 ];
 
 for (const game of games) {
-   game.tracks.sort((a, b) => b.views - a.views);
+   game.tracks.sort((a, b) => {
+      if (a.favorite !== b.favorite) return a.favorite ? -1 : 1;
+      return b.views - a.views;
+   });
 }
 
 export default games;

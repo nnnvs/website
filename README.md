@@ -17,7 +17,8 @@ Netlify serves `out/`. Only files under `/_next/static/` get immutable browser c
 
 ## Performance notes
 
-- The homepage, About, Notes index and 404 page export as HTML without React hydration. Their theme switch uses the same small script as Astronomy. Remove the page’s `unstable_runtimeJS` setting before adding React interactions.
+- The homepage, About, Notes index, Games grid and 404 page export as HTML without React hydration. Their theme switch uses the same small script as Astronomy. Remove the page’s `unstable_runtimeJS` setting before adding React interactions.
+- Each game has a static URL under `/games/` and loads its own player and playlist when opened. See [game environments](data/worlds/README.md) for the catalog and media sources.
 - The production build generates WebP previews from imported jackets and thumbnails. Keep original book JPEGs in `public/books/` and add entries in `data/books.js`. The cover dialog loads the original JPEG on demand. The gallery also keeps full-size files for its viewer.
 - Use a fresh browser cache and compare the same viewport and pixel ratio when measuring a production export. Development serves the original images. The export check reports HTML and eager image sizes separately. Browser lazy loading can also fetch nearby images.
 - Next 9 uses an older build toolchain. The dev and build commands scope Node’s compatibility flag to those processes. Keep the deployment static and plan a framework upgrade separately.

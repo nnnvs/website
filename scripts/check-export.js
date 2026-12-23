@@ -6,7 +6,7 @@ const { gzipSync } = require('node:zlib');
 
 const out = path.resolve('out');
 const html = (page) => fs.readFileSync(path.join(out, page + '.html'), 'utf8');
-const staticPages = ['index', 'about', 'notes', '404'];
+const staticPages = ['index', 'about', 'notes', 'games', '404'];
 
 for (const page of staticPages) {
    const source = html(page);
@@ -40,6 +40,7 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
       const posters = images.filter(tag => !tag.includes('src="/gamepad.svg"'));
       assert(posters.length && posters.every(tag => tag.includes('.webp"')), 'Missing or unoptimized game posters');
       assert(posters.some(tag => tag.includes('loading="lazy"')), 'Game posters should load on demand');
+      assert.equal(posters.length, (source.match(/<a [^>]*href="\/games\/[^"]+"/g) || []).length, 'Each poster needs a game page');
    }
    if (name === 'index.html') assert(eagerBytes < 64 * 1024, 'Homepage images exceed 64 KiB');
    console.log(
@@ -65,16 +66,14 @@ for (const id of ['reading', 'finished', 'unfinished']) {
 
 const games = html('games');
 assert(!games.includes('<iframe') && !games.includes('youtube.com/iframe_api'), 'Soundtrack loaded before play');
-assert(games.includes('aria-haspopup="dialog"'), 'Missing game controls');
-
-// The HTML alone can't tell us whether the player leaked into the initial JS.
-const initialScripts = [...games.matchAll(/<script\b[^>]* src="(\/_next\/[^"]+\.js)"/g)]
-   .map(([, url]) => fs.readFileSync(path.join(out, url), 'utf8'));
-assert(initialScripts.length, 'No scripts found for the game grid');
-const initialGames = [games, ...initialScripts].join('\n');
-assert(!initialGames.includes('youtube-nocookie.com/embed/'), 'Game player loaded before selection');
-assert(!initialGames.includes('Far Horizons'), 'Skyrim soundtrack loaded before selection');
-assert(!initialGames.includes('skyrim-whiterun'), 'Scene rotation loaded before selection');
+const slugs = [...games.matchAll(/href="\/games\/([a-z0-9-]+)"/g)].map(match => match[1]);
+assert(slugs.length && new Set(slugs).size === slugs.length, 'Missing or duplicate game URLs');
+for (const slug of slugs) {
+   const page = html('games/' + slug);
+   assert(page.includes('href="https://nikhilvs.com/games/' + slug + '"'), 'Missing canonical for ' + slug);
+   assert(page.includes('href="/games#' + slug + '"'), 'Missing return link for ' + slug);
+   assert(page.includes('<h1>') && page.includes('data-active="true"'), 'Missing title or scene for ' + slug);
+}
 
 assert(!html('notes/computer-vision-fundamentals').includes('<iframe'), 'Video loaded before play');
 assert(fs.existsSync(path.join(out, '_headers')), 'Missing static cache rules');

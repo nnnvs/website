@@ -9,8 +9,9 @@
    grid-template-columns: repeat(5, 1fr);
    margin-top: 28px;
    gap: clamp(14px, 2.5vw, 27px);
-   button {
+   a {
       position: relative;
+      scroll-margin-top: 15vh;
       background: #101923;
       border: 0;
       padding: 0;
@@ -25,7 +26,7 @@
    // Keep the original scan intact and clip its 50px frame inside the poster.
    img.mario { object-fit: contain; transform: scale(1.156); }
    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      button:hover { transform: translateY(-5px); box-shadow: 0 10px 20px #06111e44; }
+      a:hover { transform: translateY(-5px); box-shadow: 0 10px 20px #06111e44; }
    }
    @media (max-width: 760px) { grid-template-columns: repeat(4, 1fr); }
    @media (max-width: 580px) { grid-template-columns: repeat(3, 1fr); }
@@ -39,21 +40,4 @@
    background:
       url('/ntsd.svg') center 75% / 89% auto no-repeat,
       linear-gradient(transparent 20%, #150e1a 54%, #08080d);
-}
-
-.status {
-   position: absolute;
-   inset: 0;
-   display: grid;
-   place-items: center;
-   background: #090f18d9;
-   color: white;
-   padding: 8px;
-   font: 500 14px/1.4 system-ui, sans-serif;
-}
-.grid [aria-busy] .status {
-   animation: reveal .15s .15s backwards;
-}
-@keyframes reveal {
-   from { opacity: 0; }
 }

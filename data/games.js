@@ -1,8 +1,9 @@
-// The catalog is rendered at build time. Fetch only the selected soundtrack on click.
+// Stable public URLs are independent of the internal scene names.
 const games = [
    {
       title: 'Clair Obscur: Expedition 33',
       accent: '#ffdb9e',
+      slug: 'expedition-33',
       scene: 'clair',
       cover: require('./games/clair.jpg'),
       soundtrack: () => import('./soundtracks/clair'),
@@ -10,6 +11,7 @@ const games = [
    {
       title: 'Red Dead Redemption 2',
       accent: '#ffc08e',
+      slug: 'rdr2',
       scene: 'red',
       cover: require('./games/red.jpg'),
       soundtrack: () => import('./soundtracks/red'),
@@ -17,6 +19,7 @@ const games = [
    {
       title: 'The Elder Scrolls V: Skyrim',
       accent: '#acfff3',
+      slug: 'skyrim',
       scene: 'skyrim',
       cover: require('./games/skyrim.jpg'),
       soundtrack: () => import('./soundtracks/skyrim'),
@@ -24,6 +27,7 @@ const games = [
    {
       title: 'VALORANT',
       accent: '#ffb7bf',
+      slug: 'valorant',
       scene: 'val',
       cover: require('./games/val.jpg'),
       soundtrack: () => import('./soundtracks/val'),
@@ -31,6 +35,7 @@ const games = [
    {
       title: 'The Witcher 3: Wild Hunt',
       accent: '#ffd699',
+      slug: 'the-witcher-3',
       scene: 'witcher3',
       cover: require('./games/witcher3.jpg'),
       soundtrack: () => import('./soundtracks/witcher3'),
@@ -38,6 +43,7 @@ const games = [
    {
       title: 'Hogwarts Legacy',
       accent: '#e7d6fd',
+      slug: 'hogwarts-legacy',
       scene: 'hogwarts',
       cover: require('./games/hogwarts.jpg'),
       soundtrack: () => import('./soundtracks/hogwarts'),
@@ -45,6 +51,7 @@ const games = [
    {
       title: 'Rocket League',
       accent: '#b5c9ff',
+      slug: 'rocket-league',
       scene: 'rocket',
       cover: require('./games/rocket.jpg'),
       soundtrack: () => import('./soundtracks/rocket'),
@@ -52,6 +59,7 @@ const games = [
    {
       title: 'Call of Duty: Modern Warfare 2',
       accent: '#b2e4ff',
+      slug: 'modern-warfare-2',
       scene: 'mw2',
       cover: require('./games/mw2.jpg'),
       soundtrack: () => import('./soundtracks/mw2'),
@@ -59,6 +67,7 @@ const games = [
    {
       title: 'Halo: Combat Evolved',
       accent: '#a9d8ff',
+      slug: 'halo-combat-evolved',
       scene: 'halo',
       cover: require('./games/halo.jpg'),
       soundtrack: () => import('./soundtracks/halo'),
@@ -66,6 +75,7 @@ const games = [
    {
       title: 'Portal',
       accent: '#ffcca0',
+      slug: 'portal',
       scene: 'portal',
       cover: require('./games/portal.jpg'),
       soundtrack: () => import('./soundtracks/portal'),
@@ -73,6 +83,7 @@ const games = [
    {
       title: 'Portal 2',
       accent: '#a6eeff',
+      slug: 'portal-2',
       scene: 'portal2',
       cover: require('./games/portal2.jpg'),
       soundtrack: () => import('./soundtracks/portal2'),
@@ -80,6 +91,7 @@ const games = [
    {
       title: 'Cricket 07',
       accent: '#b1eca8',
+      slug: 'cricket-07',
       scene: 'cricket07',
       cover: require('./games/cricket07.png'),
       still: true,
@@ -88,6 +100,7 @@ const games = [
    {
       title: 'FIFA Football 2005',
       accent: '#ffd79c',
+      slug: 'fifa-05',
       scene: 'fifa05',
       cover: require('./games/fifa05.jpg'),
       still: true,
@@ -96,6 +109,7 @@ const games = [
    {
       title: 'Assassin’s Creed II',
       accent: '#ffd7b0',
+      slug: 'assassins-creed-2',
       scene: 'ac2',
       cover: require('./games/ac2.jpg'),
       soundtrack: () => import('./soundtracks/ac2'),
@@ -103,6 +117,7 @@ const games = [
    {
       title: 'Counter-Strike 1.6',
       accent: '#e8d5a7',
+      slug: 'counter-strike-1-6',
       scene: 'cs',
       cover: require('./games/cs.jpg'),
       soundtrack: () => import('./soundtracks/cs'),
@@ -110,6 +125,7 @@ const games = [
    {
       title: 'Need for Speed II: Special Edition',
       accent: '#ffd1a0',
+      slug: 'need-for-speed-2-se',
       scene: 'nfs2se',
       cover: require('./games/nfs2se.jpg'),
       still: true,
@@ -117,6 +133,7 @@ const games = [
    {
       title: 'Blur',
       accent: '#a9fcff',
+      slug: 'blur',
       scene: 'blur',
       cover: require('./games/blur.png'),
       soundtrack: () => import('./soundtracks/blur'),
@@ -124,18 +141,21 @@ const games = [
    {
       title: 'Road Rash',
       accent: '#ffbc88',
+      slug: 'road-rash',
       scene: 'roadrash',
       cover: require('./games/roadrash.jpg'),
       soundtrack: () => import('./soundtracks/roadrash'),
    },
    {
       title: 'Far Cry 4',
+      slug: 'far-cry-4',
       scene: 'fc4',
       cover: require('./games/fc4.jpg'),
       still: true,
    },
    {
       title: 'Pokémon FireRed',
+      slug: 'pokemon-firered',
       scene: 'firered',
       cover: require('./games/firered.png'),
       still: true,
@@ -144,6 +164,7 @@ const games = [
       title: 'Naruto: The Setting Dawn',
       posterTitle: 'NTSD',
       accent: '#ffbc85',
+      slug: 'ntsd',
       scene: 'ntsd',
       cover: require('./games/ntsd.jpg'),
       still: true,
@@ -152,6 +173,7 @@ const games = [
    {
       title: 'VVVVVV',
       accent: '#82fff7',
+      slug: 'vvvvvv',
       scene: 'vvvvvv',
       cover: require('./games/vvvvvv.jpg'),
       soundtrack: () => import('./soundtracks/vvvvvv'),
@@ -159,6 +181,7 @@ const games = [
    {
       title: 'Super Mario Bros. 2',
       accent: '#ffd483',
+      slug: 'super-mario-bros-2',
       scene: 'smb2',
       cover: require('./games/smb2.jpg'),
       soundtrack: () => import('./soundtracks/smb2'),

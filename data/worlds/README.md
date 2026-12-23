@@ -1,8 +1,9 @@
 # Game environments
 
-The poster grid in `data/games.js` loads independently. Selecting a poster loads
-the shared game dialog and its styles in parallel with that game's playlist
-from `data/soundtracks/`. Silent games omit the soundtrack import.
+The poster grid at `/games` links to one static page per game. Give each entry in
+`data/games.js` a unique, stable `slug` for its public URL. At build time,
+`pages/games/[slug].js` includes only that game's playlist from `data/soundtracks/`.
+Silent games omit the soundtrack import.
 
 Each scene opens with local artwork. Forty-three
 original backgrounds were produced with the built-in image generator using

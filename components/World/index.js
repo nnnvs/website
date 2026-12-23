@@ -24,7 +24,7 @@ export default function Environment({ scene, motion, className, staticImage }) {
    const effects = useRef(null);
    const [{ slide, previous }, setFrame] = useState({ slide: 0, previous: -1 });
    const [failed, setFailed] = useState([]);
-   const [visible, setVisible] = useState(() => !document.hidden);
+   const [visible, setVisible] = useState(false);
    const run = motion && visible;
    const photos = rotations[scene] || [scene];
    const current = photos[slide];
@@ -34,6 +34,7 @@ export default function Environment({ scene, motion, className, staticImage }) {
 
    useEffect(() => {
       const update = () => setVisible(!document.hidden);
+      update();
       document.addEventListener('visibilitychange', update);
       return () => document.removeEventListener('visibilitychange', update);
    }, []);

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Environment from './index';
-import styles from './GameDialog.module.scss';
+import styles from './GamePlayer.module.scss';
 
 const watch = item => 'https://www.youtube.com/watch?v=' + item.video +
    (item.start ? '&t=' + item.start + 's' : '');
@@ -58,7 +58,7 @@ function youtubeReady() {
    return api;
 }
 
-// Start the embed directly on selection. The API adds automatic track changes
+// Start the embed when the game page opens. The API adds automatic track changes
 // once available, so even a blocked API script leaves native playback controls.
 function Player({ item, onEnd, controls, status, onStatus }) {
    const host = useRef(null);
@@ -129,11 +129,11 @@ function Player({ item, onEnd, controls, status, onStatus }) {
    );
 }
 
-export default function GameDialog({ game, onClose }) {
-   const dialog = useRef(null);
+export default function GamePlayer({ game }) {
+   const back = useRef(null);
    const player = useRef(null);
    const menu = useRef(null);
-   const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData));
+   const [motion, setMotion] = useState(false);
    const [open, setOpen] = useState(false);
    const [status, setStatus] = useState('loading');
    const playing = status === 'playing';
@@ -168,21 +168,27 @@ export default function GameDialog({ game, onClose }) {
    }
 
    useEffect(() => {
-      const node = dialog.current;
-      node.showModal();
-      return () => node.close();
+      setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData);
    }, []);
    useEffect(() => {
-      if (open) dialog.current.querySelector('[aria-current]').scrollIntoView({ block: 'nearest' });
+      function escape(event) {
+         if (event.key !== 'Escape') return;
+         if (open) dismiss();
+         else back.current.click();
+      }
+      document.addEventListener('keydown', escape);
+      return () => document.removeEventListener('keydown', escape);
+   }, [open]);
+   useEffect(() => {
+      if (open) document.querySelector('#tracks [aria-current]').scrollIntoView({ block: 'nearest' });
    }, [open, current]);
 
    return (
-      <dialog ref={dialog} className={styles.world} data-cinema={cinema} data-fallback={status === 'failed' || status === 'native'} data-silent={!current} onClose={onClose}
-         onCancel={event => { if (open) { event.preventDefault(); dismiss(); } }}
+      <main id="main" className={styles.world} data-cinema={cinema} data-fallback={status === 'failed' || status === 'native'} data-silent={!current}
          aria-label={game.title} style={{ '--accent': game.accent }}>
          <Environment scene={game.scene} className={styles.environment} staticImage={game.still} motion={motion && !cinema} />
          <div className={styles.bar}>
-            <button onClick={() => dialog.current.close()}><Icon name="back" /> All games</button>
+            <a ref={back} className={styles.back} href={'/games#' + game.slug}><Icon name="back" /> All games</a>
             {hasAmbience && (
                <button aria-label={cinema ? 'Back to soundtrack' : 'Watch ambience video'}
                   title={cinema ? 'Back to soundtrack' : game.mix.title}
@@ -225,7 +231,7 @@ export default function GameDialog({ game, onClose }) {
             )}
          </section>}
          {!cinema && <div className={styles.now}>
-            <h2>{game.title}</h2>
+            <h1>{game.title}</h1>
             {current && <div className={styles.controls}>
                {last > 0 && <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>}
                {status === 'loading' && <span role="status" className={styles.loading}>Connecting…</span>}
@@ -239,6 +245,6 @@ export default function GameDialog({ game, onClose }) {
             </div>}
          </div>}
          {current && <Player key={current.video} item={current} onEnd={next} controls={player} status={status} onStatus={setStatus} />}
-      </dialog>
+      </main>
    );
 }

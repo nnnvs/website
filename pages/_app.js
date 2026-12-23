@@ -5,6 +5,8 @@ import Navigation from '../components/Navigation/Navigation';
 import Footer from '../components/Footer/Footer';
 
 export default function App({ Component, pageProps }) {
+   if (Component.fullScreen) return <Component {...pageProps} />;
+
    return (
       <div className="app">
          <a className="skip" href="#main">

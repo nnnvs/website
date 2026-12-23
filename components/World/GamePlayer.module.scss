@@ -1,7 +1,7 @@
 .world[data-silent="true"] .now {
    bottom: var(--bottom);
    right: var(--pad);
-   h2 { margin: 0; }
+   h1 { margin: 0; }
 }
 
 .world {
@@ -24,7 +24,6 @@
    margin: 0;
    overflow: hidden;
    overscroll-behavior: contain;
-   &::backdrop { background: #090e15; }
    canvas, &::after {
       position: absolute;
       inset: 0;
@@ -36,7 +35,7 @@
       pointer-events: none;
       background: linear-gradient(transparent 48%, #02071344 65%, #01040ce6);
    }
-   button {
+   button, .back {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -51,7 +50,7 @@
       min-width: 44px;
       border-radius: 50px;
    }
-   button:hover { background: #ffffff26; }
+   button:hover, .back:hover { background: #ffffff26; }
    :focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 }
 .bar, .now, .video, .queue { position: absolute; z-index: 1; }
@@ -62,10 +61,10 @@
    display: flex;
    gap: 8px;
    font-size: 14px;
-   button, button:hover { background: #07101fcc; backdrop-filter: blur(12px); }
+   button, button:hover, .back { background: #07101fcc; backdrop-filter: blur(12px); }
    button:hover, [aria-expanded=true], [aria-pressed=true] { color: var(--accent); }
-   button:first-child { margin-right: auto; }
-   button:not([aria-pressed]) { padding: 0 16px; }
+   .back { margin-right: auto; text-decoration: none; }
+   :is(button:not([aria-pressed]), .back) { padding: 0 16px; }
 }
 .video {
    width: var(--frame);
@@ -80,7 +79,7 @@
    right: calc(var(--frame) + 2 * var(--pad));
    bottom: var(--bottom);
    text-shadow: 0 2px 12px #0009;
-   h2 {
+   h1 {
       font-size: clamp(22px, 3.7vw, 62px);
       font-weight: 600;
       letter-spacing: -.045em;
@@ -149,7 +148,7 @@
       .controls { flex-wrap: wrap; }
       .loading { margin-left: 8px; }
       .loading ~ strong { flex-basis: 100%; }
-      h2 { margin-bottom: 10px; font-size: clamp(19px, 6vw, 28px); }
+      h1 { margin-bottom: 10px; font-size: clamp(19px, 6vw, 28px); }
    }
    .world[data-fallback="true"] .now { bottom: calc(var(--bottom) + 268px); }
    .world::after { background: linear-gradient(transparent 30%, #020812c9 65%, #020812); }
@@ -161,7 +160,7 @@
       width: calc(100% - var(--frame) - 3 * var(--pad));
       max-height: calc(100% - var(--top) - var(--bottom) - 55px);
    }
-   .now h2 { font-size: 21px; margin-bottom: 8px; }
+   .now h1 { font-size: 21px; margin-bottom: 8px; }
    .controls { flex-wrap: wrap; gap: 0; }
    .controls strong { width: 100%; margin-top: 6px; }
 }
@@ -299,7 +298,7 @@
       justify-content: center;
       > div { flex: 0 0 auto; aspect-ratio: 16 / 9; }
    }
-   .bar button:not([aria-pressed]) { padding: 0 12px; }
+   .bar :is(button:not([aria-pressed]), .back) { padding: 0 12px; }
    .bar button[aria-label="Watch ambience video"] {
       padding: 0;
       span { display: none; }
@@ -308,8 +307,8 @@
 .world[data-silent="true"]::after {
    background: linear-gradient(transparent 82%, #020813d9);
 }
-.world[data-silent="true"] .now h2 { font-size: clamp(19px, 3vw, 42px); }
+.world[data-silent="true"] .now h1 { font-size: clamp(19px, 3vw, 42px); }
 @media (max-width: 360px) {
    .bar { gap: 4px; }
-   .bar button:not([aria-pressed]) { padding: 0 9px; gap: 4px; }
+   .bar :is(button:not([aria-pressed]), .back) { padding: 0 9px; gap: 4px; }
 }

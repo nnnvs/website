@@ -39,11 +39,11 @@ function matches(book, terms) {
    return terms.every((term) => text.includes(term));
 }
 
-function Book({ book, onOpen, eager, compact, row }) {
+function Book({ book, onOpen, eager, compact }) {
    const small = require(`../../public/books/${book.cover}.jpg?compact`);
    const large = compact ? null : require(`../../public/books/${book.cover}.jpg`);
    return (
-      <li style={row ? { gridRow: `var(--pinned-row, ${row})` } : undefined}>
+      <li>
          <button
             type="button"
             aria-haspopup="dialog"
@@ -181,7 +181,6 @@ function Bookshelf() {
                               key={book.cover}
                               book={book}
                               compact={list || featured}
-                              row={!list && !query.trim() ? book.row : undefined}
                               eager={featured}
                               onOpen={openCover}
                            />

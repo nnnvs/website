@@ -21,9 +21,9 @@ export const finished = [
    { title: 'The Three-Body Problem', author: 'Cixin Liu', cover: 'three-body-problem' },
    { title: 'The Dark Forest', author: 'Cixin Liu', cover: 'dark-forest' },
    { title: 'Death’s End', author: 'Cixin Liu', cover: 'deaths-end' },
-   { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu', row: 3 },
-   { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn', row: 3 },
    { title: 'Project Hail Mary', author: 'Andy Weir', cover: 'project-hail-mary' },
+   { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu' },
+   { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn' },
    { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
    { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    {

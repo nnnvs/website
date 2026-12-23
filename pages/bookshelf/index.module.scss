@@ -456,8 +456,6 @@ section:first-child .heading { margin-top: 18px; }
       flex: 1;
    }
    .grid {
-      // Let the manga follow the trilogy in the last two slots of row three.
-      --pinned-row: auto;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 30px 6%;
    }
@@ -465,7 +463,6 @@ section:first-child .heading { margin-top: 18px; }
 
 @media (max-width: 520px) {
    .grid {
-      --pinned-row: 5;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px 8%;
    }

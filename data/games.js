@@ -73,6 +73,14 @@ const games = [
       soundtrack: () => import('./soundtracks/halo'),
    },
    {
+      title: 'Counter-Strike 1.6',
+      accent: '#e8d5a7',
+      slug: 'counter-strike-1-6',
+      scene: 'cs',
+      cover: require('./games/cs.jpg'),
+      soundtrack: () => import('./soundtracks/cs'),
+   },
+   {
       title: 'Portal',
       accent: '#ffcca0',
       slug: 'portal',
@@ -97,6 +105,13 @@ const games = [
       soundtrack: () => import('./soundtracks/ac2'),
    },
    {
+      title: 'Batman: Arkham City',
+      slug: 'batman-arkham-city',
+      accent: '#bceaff',
+      scene: 'arkham',
+      cover: require('./games/arkham.jpg'),
+   },
+   {
       title: 'Cricket 07',
       accent: '#b1eca8',
       slug: 'cricket-07',
@@ -113,14 +128,6 @@ const games = [
       cover: require('./games/fifa05.jpg'),
       still: true,
       soundtrack: () => import('./soundtracks/fifa05'),
-   },
-   {
-      title: 'Counter-Strike 1.6',
-      accent: '#e8d5a7',
-      slug: 'counter-strike-1-6',
-      scene: 'cs',
-      cover: require('./games/cs.jpg'),
-      soundtrack: () => import('./soundtracks/cs'),
    },
    {
       title: 'Need for Speed II: Special Edition',
@@ -152,13 +159,6 @@ const games = [
       scene: 'fc4',
       cover: require('./games/fc4.jpg'),
       still: true,
-   },
-   {
-      title: 'Batman: Arkham City',
-      slug: 'batman-arkham-city',
-      accent: '#bceaff',
-      scene: 'arkham',
-      cover: require('./games/arkham.jpg'),
    },
    {
       title: 'Pokémon FireRed',

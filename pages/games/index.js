@@ -132,7 +132,14 @@ function World({ game, onClose }) {
       setPlaying(false);
       setCurrent(item);
    }, []);
-   const next = React.useCallback(() => select(game.tracks[index === last ? 0 : index + 1]), [game, index, last, select]);
+   const next = React.useCallback(() => {
+      if (last === 0 && index === 0 && player.current) {
+         player.current.seekTo(0, true);
+         player.current.playVideo();
+         return;
+      }
+      select(game.tracks[index === last ? 0 : index + 1]);
+   }, [game, index, last, select]);
    const previous = () => select(game.tracks[index <= 0 ? last : index - 1]);
    function toggle() {
       if (!player.current) return;
@@ -157,7 +164,7 @@ function World({ game, onClose }) {
       <dialog ref={dialog} className={styles.world} data-cinema={cinema} data-silent={!current} onClose={onClose}
          onCancel={event => { if (open) { event.preventDefault(); dismiss(); } }}
          aria-label={game.title} style={{ '--accent': game.accent }}>
-         <Environment scene={game.scene} className={styles.environment} motion={motion && !cinema} />
+         <Environment scene={game.scene} className={styles.environment} staticImage={game.still} motion={motion && !cinema} />
          <div className={styles.bar}>
             <button onClick={() => dialog.current.close()}><Icon name="back" /> All games</button>
             {hasAmbience && (
@@ -168,15 +175,15 @@ function World({ game, onClose }) {
                   <span>{cinema ? 'Soundtrack' : 'Ambience'}</span>
                </button>
             )}
-            {!cinema && <button aria-label="Animate scene" title={motion ? 'Freeze scene' : 'Animate scene'}
+            {!cinema && !game.still && <button aria-label="Animate scene" title={motion ? 'Freeze scene' : 'Animate scene'}
                onClick={() => setMotion(!motion)} aria-pressed={motion}><Icon name="wind" /></button>}
-            {current && !cinema && (
+            {current && last > 0 && !cinema && (
                <button ref={menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="tracks">
                   <Icon name="queue" /> Tracks
                </button>
             )}
          </div>
-         {current && <section id="tracks" className={styles.queue} aria-label="Soundtrack" hidden={!open}>
+         {current && last > 0 && <section id="tracks" className={styles.queue} aria-label="Soundtrack" hidden={!open}>
             <p>Ranked by YouTube views · Dec 2026</p>
             <ol>
                {game.tracks.concat(game.mix || []).map((song, i) => (
@@ -190,13 +197,23 @@ function World({ game, onClose }) {
                   </li>
                ))}
             </ol>
+            {game.external && (
+               <div className={styles.external}>
+                  <p>Listen on YouTube</p>
+                  {game.external.map(song => (
+                     <a key={song.video} href={watch(song)} target="_blank" rel="noreferrer">
+                        {song.title} ↗
+                     </a>
+                  ))}
+               </div>
+            )}
          </section>}
          {!cinema && <div className={styles.now}>
             <h2>{game.title}</h2>
             {current && <div className={styles.controls}>
-               <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>
-               <button aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} /></button>
-               <button aria-label="Next track" onClick={next}><Icon name="next" /></button>
+               {last > 0 && <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>}
+               <button className={styles.toggle} aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} /></button>
+               {last > 0 && <button aria-label="Next track" onClick={next}><Icon name="next" /></button>}
                <strong aria-live="polite">{current.title}</strong>
             </div>}
          </div>}
@@ -216,7 +233,7 @@ export default function Games() {
             {games.map((game, i) => (
                <button key={game.scene} aria-haspopup="dialog" aria-label={(game.tracks.length ? 'Play ' : 'Explore ') + game.title}
                   title={game.title} onClick={() => setSelected(game)}>
-                  <img className={game.scene === 'nfs2se' ? styles.boxArt : undefined}
+                  <img className={['nfs2se', 'roadrash', 'smb2'].includes(game.scene) ? styles.boxArt : undefined}
                      src={game.cover} loading={i < 4 ? 'eager' : 'lazy'} alt={game.title} width="300" height="450" />
                </button>
             ))}

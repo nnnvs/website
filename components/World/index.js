@@ -2,12 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { atmosphere } from './atmosphere';
 
 const clips = {
-   nfs2se: '/worlds/canyon.mp4',
    red: '/worlds/frontier.mp4',
    skyrim: '/worlds/aurora.mp4',
 };
 
-export default function Environment({ scene, motion, className }) {
+export default function Environment({ scene, motion, className, staticImage }) {
    const video = useRef(null);
    const canvas = useRef(null);
    const effects = useRef(null);
@@ -50,7 +49,7 @@ export default function Environment({ scene, motion, className }) {
          {clip && <video ref={video} muted loop playsInline preload="none"
             onPlaying={e => { e.currentTarget.style.opacity = '1'; }}
             onError={e => { e.currentTarget.style.opacity = '0'; }} />}
-         {(!clip || scene === 'skyrim') && <canvas ref={canvas} />}
+         {!staticImage && (!clip || scene === 'skyrim') && <canvas ref={canvas} />}
       </div>
    );
 }

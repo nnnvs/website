@@ -1,5 +1,7 @@
 // Positions are relative to the artwork, including the part clipped by object-fit.
 const lighting = {
+   smb2: [[.506,.196,.23,'#9fcbff'],[.16,.18,.31,'#ffc475']],
+   roadrash: [[.437,.403,.064,'#ff2900'],[.487,.387,.064,'#ff2900'],[.828,.07,.23,'#ffad51']],
    hogwarts: [[.33,.60,.13,'#ff901c'],[.68,.60,.15,'#ffac3a'],[.5,.12,.15,'#aedfff']],
    clair: [[.421,.105,.15,'#ffb472']],
    mw2: [[.19,.22,.09,'#ffdbb5'],[.924,.26,.015,'#ff4800']],
@@ -13,6 +15,7 @@ const lighting = {
 
 // Wind, vertical velocity and density for each kind of airborne material.
 const weather = {
+   smb2: [3,-5,60],
    mw2: [250,135,540], skyrim: [12,23,126], witcher3: [71,410,385],
    cs: [38,-6,96], clair: [-24,27,45], val: [23,31,40], vvvvvv: [0,56,80],
    portal2: [4,15,110], hogwarts: [-4,-9,78], rocket: [29,-5,72],

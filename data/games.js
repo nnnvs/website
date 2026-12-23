@@ -250,14 +250,47 @@ const games = [
       accent: '#e8d5a7',
       scene: 'cs',
       cover: require('./games/cs.jpg'),
-      tracks: [],
+      tracks: [
+         track('Main Menu Theme', '0lDfQT0yiwc', 2590823, 110),
+      ],
    },
    {
       title: 'Need for Speed II: Special Edition',
       accent: '#ffd1a0',
       scene: 'nfs2se',
       cover: require('./games/nfs2se.jpg'),
+      still: true,
       tracks: [],
+   },
+   {
+      title: 'Road Rash',
+      accent: '#ffbc88',
+      scene: 'roadrash',
+      cover: require('./games/roadrash.jpg'),
+      // These recordings are only available on YouTube, outside the embedded player.
+      external: [
+         { title: 'Rusty Cage · Soundgarden', video: 'pBZs_Py-1_0' },
+         { title: 'Kickstand · Soundgarden', video: '6faxkdj9pMk' },
+      ],
+      tracks: [
+         track('The Peninsula', '2IptEYqIkzU', 148787, 313),
+         track('The City', '-l_CMay1wNg', 57662, 287),
+         track('Sierra Nevada', 'xe-ql2_nL6U', 55268, 298),
+         track('Napa Valley', 'xPYWf7mJKtY', 52758, 349),
+         track('Pacific Highway', '1KLTQw-SHyM', 43826, 252),
+      ],
+   },
+   {
+      title: 'Super Mario Bros. 2',
+      accent: '#ffd483',
+      scene: 'smb2',
+      cover: require('./games/smb2.jpg'),
+      tracks: [
+         track('Super Mario Bros. · Classic Theme', 'NTa6Xbzfq1U', 19900277, 82),
+         track('Super Mario Bros. 2 · Overworld', 'yBISfv-6hfo', 6498870, 176),
+         track('Super Mario Bros. 2 · Title Theme', 'fqtKBlK3YII', 1119225, 30),
+         track('Super Mario Bros. 2 · Cave Theme', 'LnttCOuRMVQ', 848284, 180),
+      ],
    },
    {
       title: 'VVVVVV',

@@ -1,4 +1,9 @@
 .library h1 img { width: .9em; vertical-align: -.02em; }
+.library .intro {
+   margin: 14px 0 0;
+   font: clamp(17px, 2vw, 19px)/1.5 Georgia, 'Times New Roman', serif;
+   text-wrap: balance;
+}
 .grid {
    display: grid;
    grid-template-columns: repeat(5, 1fr);

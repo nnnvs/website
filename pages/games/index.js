@@ -211,6 +211,7 @@ export default function Games() {
       <div className={'page ' + styles.library}>
          <NextSeo title="Games" description="Explore animated scenes inspired by my favorite games, with ranked soundtrack picks where available." canonical="https://nikhilvs.com/games" />
          <h1>Games <img src="/gamepad.svg" alt="" /></h1>
+         <p className={styles.intro}>Click a title to step back into its world and relive the nostalgia.</p>
          <div className={styles.grid}>
             {games.map((game, i) => (
                <button key={game.scene} aria-haspopup="dialog" aria-label={(game.tracks.length ? 'Play ' : 'Explore ') + game.title}

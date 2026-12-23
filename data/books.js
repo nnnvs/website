@@ -94,6 +94,7 @@ export const finished = [
       cover: 'hunger-games',
       alias: 'The Hunger Games 1',
    },
+   { title: 'The Godfather', author: 'Mario Puzo', cover: 'the-godfather' },
    { title: 'Inferno', author: 'Dan Brown', cover: 'inferno', alias: 'Robert Langdon' },
    {
       title: 'The Da Vinci Code',

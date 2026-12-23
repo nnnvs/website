@@ -13,6 +13,7 @@ export const palettes = {
    portal2: ['#173537', '#498689', '#ffefb8', '#416770', '#153537', '#070f18'],
    rocket: ['#110b35', '#4e20b6', '#ff669d', '#5a3593', '#27185a', '#0c092c'],
    vvvvvv: ['#050633', '#291261', '#5d21a1', '#31186b', '#0d0c3d', '#030414'],
+   nfs2se: ['#261c55', '#f65a4e', '#ffcf77', '#b35550', '#542846', '#1c142f'],
 };
 
 export const shore = 552;
@@ -63,9 +64,9 @@ export function sky(c, w, scene, p, rand) {
       c.globalAlpha = 1;
    }
    if (pixel) return;
-   const x = w * ({ skyrim: .71, hogwarts: .37, witcher3: .32, halo: .69, red: .47, clair: .5 }[scene] || .64);
+   const x = w * ({ skyrim: .71, hogwarts: .37, witcher3: .32, halo: .69, red: .47, clair: .5, nfs2se: .33 }[scene] || .64);
    const y = night ? (scene === 'clair' ? 255 : 186) : 294;
-   const r = { red: 112, clair: 94, hogwarts: 58, halo: 106, skyrim: 29 }[scene] || 48;
+   const r = { red: 112, clair: 94, hogwarts: 58, halo: 106, skyrim: 29, nfs2se: 92 }[scene] || 48;
    const light = night && scene !== 'clair' ? '#dafaff' : '#ffefb5';
    glow(c, x, y, r * 4.8, light + '6a');
    glow(c, x, y, r * 1.7, light + 'bb');
@@ -246,6 +247,13 @@ function cables(c, w, color) {
 }
 
 export function terrain(c, w, scene, p, rand) {
+   if (scene === 'nfs2se') {
+      mountains(c, w, scene, p, rand);
+      for (let i=0; i<24; i++) {
+         palm(c, w*(.69 + rand()*.36), shore, 40+rand()*236, p[5], rand);
+      }
+      return;
+   }
    if (scene.startsWith('portal') || scene === 'vvvvvv' || scene === 'rocket') {
       interior(c, w, scene, p, rand);
       return;
@@ -272,6 +280,59 @@ export function terrain(c, w, scene, p, rand) {
          c.lineTo(x+15,shore);
          c.fill();
       }
+   }
+}
+
+// Project the highway and its markings with the same inverse distance so that
+// the lights, lane dividers and guardrail posts pass at a consistent speed.
+export function highway(c, w, h, time) {
+   const depth = h - shore;
+   const halfWidth = Math.min(w*.82, depth*2);
+   const bend = Math.sin(time*.31)*.13;
+   function x(lane, z) {
+      return w*(.5 + bend*(1-z)**2) + halfWidth*lane*z;
+   }
+   function y(z) { return shore + depth*z; }
+   function strip(color, lane, width, a=0, b=1, elevation=0) {
+      const points = [];
+      const count = Math.max(1, Math.ceil((b-a)*24));
+      for (let i=0; i<=count; i++) {
+         const z = a + (b-a)*i/count;
+         points.push(x(lane,z), y(z)-elevation*z);
+      }
+      for (let i=count; i>=0; i--) {
+         const z = a + (b-a)*i/count;
+         points.push(x(lane+width,z), y(z)-elevation*z);
+      }
+      poly(c, color, ...points);
+   }
+   strip(gradient(c,shore,h,'#aa6564','#49334d','#211c38'), -1.25,2.5);
+   strip('#ffbb4e',-.019,.012);
+   strip('#ffbb4e',.007,.012);
+   for (const side of [-1,1]) {
+      strip('#ffefe1',side*.98,.014);
+      strip('#271c34',side*1.12,.074);
+      for (let i=36; i>=1; i--) {
+         const distance = i + 1 - (time*3.6 % 4);
+         if (distance < .8) continue;
+         const z = 1/distance;
+         const px = x(side*1.16,z);
+         const py = y(z);
+         strip('#fff6e5',side*.49,.018,1/(distance+.4),z);
+         c.fillStyle = '#251633';
+         c.fillRect(px-8*z,py-98*z,16*z,98*z);
+         c.fillStyle = '#ff9965';
+         c.fillRect(px-7*z,py-96*z,14*z,13*z);
+         if (i%4) continue;
+         const top = py - 870*z;
+         const lamp = px - side*191*z;
+         poly(c,'#1e132c',px-9*z,py,px-5*z,top,px+5*z,top,px+9*z,py);
+         poly(c,'#1e132c',px,top, lamp,top-33*z,lamp,top-17*z,px,top+18*z);
+         glow(c,lamp,top-15*z,130*z,'#ffba68bb');
+         disk(c,lamp,top-15*z,12*z,'#fffbcd');
+      }
+      strip('#41263a',side*1.16,.003,0,1,74);
+      strip('#ef9c79',side*1.16,.003,0,1,79);
    }
 }
 

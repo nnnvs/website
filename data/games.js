@@ -250,18 +250,14 @@ const games = [
       accent: '#e8d5a7',
       scene: 'cs',
       cover: require('./games/cs.jpg'),
-      mix: {
-         title: 'Dust II',
-         video: 'BdXxSJ33h9Y',
-         label: 'Map ambience',
-         seconds: 7273,
-      },
-      tracks: [
-         track('Main Menu Theme', '0lDfQT0yiwc', 2590780, 110),
-         track('Italy · Guitar', 'ymtUSoMFBcw', 133352, 46),
-         track('Militia · Radio', 'kIvwre2ui3w', 1420, 105),
-         track('Italy · Opera excerpt', 'ca6zmcrm3hU', 569, 15),
-      ],
+      tracks: [],
+   },
+   {
+      title: 'Need for Speed II: Special Edition',
+      accent: '#ffd1a0',
+      scene: 'nfs2se',
+      cover: require('./games/nfs2se.jpg'),
+      tracks: [],
    },
    {
       title: 'VVVVVV',

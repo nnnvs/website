@@ -162,20 +162,22 @@ function World({ game, onClose }) {
    return (
       <dialog ref={dialog} className={styles.world} onClose={onClose}
          onCancel={event => { if (open) { event.preventDefault(); dismiss(); } }}
-         aria-label={game.title + ' soundtrack'} style={{ '--accent': game.accent }}>
+         aria-label={game.title} style={{ '--accent': game.accent }}>
          <Environment scene={game.scene} motion={motion} />
          <div className={styles.bar}>
             <button onClick={() => dialog.current.close()}><Icon name="back" /> All games</button>
             <button aria-label="Animate scene" title={motion ? 'Freeze scene' : 'Animate scene'}
                onClick={() => setMotion(!motion)} aria-pressed={motion}><Icon name="wind" /></button>
-            <button ref={menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="tracks">
-               <Icon name="queue" /> Tracks
-            </button>
+            {current && (
+               <button ref={menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="tracks">
+                  <Icon name="queue" /> Tracks
+               </button>
+            )}
          </div>
-         <section id="tracks" className={styles.queue} aria-label="Soundtrack" hidden={!open}>
+         {current && <section id="tracks" className={styles.queue} aria-label="Soundtrack" hidden={!open}>
             <p>Ranked by YouTube views · Dec 2026</p>
             <ol>
-               {game.tracks.concat(game.mix).map((song, i) => (
+               {game.tracks.concat(game.mix || []).map((song, i) => (
                   <li key={song.video + i}>
                      <button aria-current={song === current || undefined}
                         onClick={() => { if (current !== song) select(song); else if (!playing) toggle(); dismiss(); }}>
@@ -186,17 +188,17 @@ function World({ game, onClose }) {
                   </li>
                ))}
             </ol>
-         </section>
+         </section>}
          <div className={styles.now}>
             <h2>{game.title}</h2>
-            <div className={styles.controls}>
+            {current && <div className={styles.controls}>
                <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>
                <button aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} /></button>
                <button aria-label="Next track" onClick={next}><Icon name="next" /></button>
                <strong aria-live="polite">{current.title}</strong>
-            </div>
+            </div>}
          </div>
-         <Player key={current.video} item={current} onEnd={next} controls={player} onPlaying={setPlaying} />
+         {current && <Player key={current.video} item={current} onEnd={next} controls={player} onPlaying={setPlaying} />}
       </dialog>
    );
 }
@@ -205,13 +207,14 @@ export default function Games() {
    const [selected, setSelected] = useState(null);
    return (
       <div className={'page ' + styles.library}>
-         <NextSeo title="Games" description="Choose a game to explore an animated scene and listen to its most popular soundtrack picks." canonical="https://nikhilvs.com/games" />
+         <NextSeo title="Games" description="Explore animated scenes inspired by my favorite games, with ranked soundtrack picks where available." canonical="https://nikhilvs.com/games" />
          <h1>Games <img src="/gamepad.svg" alt="" /></h1>
          <div className={styles.grid}>
             {games.map((game, i) => (
-               <button key={game.scene} aria-haspopup="dialog" aria-label={'Play ' + game.title}
+               <button key={game.scene} aria-haspopup="dialog" aria-label={(game.tracks.length ? 'Play ' : 'Explore ') + game.title}
                   title={game.title} onClick={() => setSelected(game)}>
-                  <img src={game.cover} loading={i < 4 ? 'eager' : 'lazy'} alt={game.title} width="300" height="450" />
+                  <img className={game.scene === 'nfs2se' ? styles.boxArt : undefined}
+                     src={game.cover} loading={i < 4 ? 'eager' : 'lazy'} alt={game.title} width="300" height="450" />
                </button>
             ))}
          </div>

@@ -1,4 +1,4 @@
-import { palettes, shore, randomSource, gradient, sky, terrain, foreground } from './landscapes';
+import { palettes, shore, randomSource, gradient, sky, terrain, foreground, highway } from './landscapes';
 
 const { sin, cos, PI } = Math;
 
@@ -95,6 +95,10 @@ export function renderWorld(canvas, scene, motion) {
       // and flushing the canvas that we're currently drawing into.
       reflection.drawImage(canvas,0,0);
       ripples(c,reflection.canvas,w,h,scale,time,p);
+      if (scene === 'nfs2se') {
+         highway(c,w,h,time);
+         return;
+      }
       c.drawImage(near,offset*3-19,0,w+38,h);
       particles(c,w,h,scene,points,time);
    }
@@ -114,6 +118,7 @@ export function renderWorld(canvas, scene, motion) {
       buffer.height = skyLayer.height;
       reflection = buffer.getContext('2d');
       land = layer(shore,ctx => terrain(ctx,w,scene,p,rand));
+      if (scene === 'nfs2se') return paint();
       near = layer(h,ctx => foreground(ctx,w,h,scene,p,rand));
       points = Array.from({length: scene === 'mw2' ? 560 : 176}, () => [rand()*w,rand()*h,.4+rand()*2]);
       paint();

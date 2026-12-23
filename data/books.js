@@ -14,18 +14,18 @@ export const reading = [
 ];
 
 export const finished = [
+   { title: 'Careless People', author: 'Sarah Wynn-Williams', cover: 'careless-people' },
    { title: 'The Will of the Many', author: 'James Islington', cover: 'will-of-the-many' },
    { title: 'The Strength of the Few', author: 'James Islington', cover: 'strength-of-the-few' },
-   { title: 'Careless People', author: 'Sarah Wynn-Williams', cover: 'careless-people' },
-   { title: 'Project Hail Mary', author: 'Andy Weir', cover: 'project-hail-mary' },
-   { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu', row: 3 },
-   { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn', row: 3 },
-   { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
-   { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    { title: 'Normal People', author: 'Sally Rooney', cover: 'normal-people' },
    { title: 'The Three-Body Problem', author: 'Cixin Liu', cover: 'three-body-problem' },
    { title: 'The Dark Forest', author: 'Cixin Liu', cover: 'dark-forest' },
    { title: 'Death’s End', author: 'Cixin Liu', cover: 'deaths-end' },
+   { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu', row: 3 },
+   { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn', row: 3 },
+   { title: 'Project Hail Mary', author: 'Andy Weir', cover: 'project-hail-mary' },
+   { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
+   { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    {
       title: 'When Breath Becomes Air',
       author: 'Paul Kalanithi',

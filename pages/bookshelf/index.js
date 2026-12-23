@@ -43,7 +43,7 @@ function Book({ book, onOpen, eager, compact, row }) {
    const small = require(`../../public/books/${book.cover}.jpg?compact`);
    const large = compact ? null : require(`../../public/books/${book.cover}.jpg`);
    return (
-      <li style={row ? { gridRow: row } : undefined}>
+      <li style={row ? { gridRow: `var(--pinned-row, ${row})` } : undefined}>
          <button
             type="button"
             aria-haspopup="dialog"

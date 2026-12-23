@@ -88,6 +88,12 @@ export const finished = [
    { title: 'Persepolis', author: 'Marjane Satrapi', cover: 'persepolis' },
    { title: 'The Little Prince', author: 'Antoine de Saint-Exupéry', cover: 'little-prince' },
    { title: 'Ender’s Game', author: 'Orson Scott Card', cover: 'enders-game' },
+   {
+      title: 'The Hunger Games',
+      author: 'Suzanne Collins',
+      cover: 'hunger-games',
+      alias: 'The Hunger Games 1',
+   },
    { title: 'Inferno', author: 'Dan Brown', cover: 'inferno', alias: 'Robert Langdon' },
    {
       title: 'The Da Vinci Code',
@@ -170,6 +176,12 @@ export const finished = [
       alias: 'Harry Potter Newt Scamander',
    },
    {
+      title: 'The Tales of Beedle the Bard',
+      author: 'J. K. Rowling',
+      cover: 'tales-of-beedle-the-bard',
+      alias: 'Harry Potter',
+   },
+   {
       title: 'Harry Potter and the Cursed Child',
       author: 'J. K. Rowling, John Tiffany and Jack Thorne',
       cover: 'cursed-child',
@@ -181,6 +193,12 @@ export const finished = [
       cover: 'hound-of-the-baskervilles',
    },
    { title: 'Gulliver’s Travels', author: 'Jonathan Swift', cover: 'gullivers-travels' },
+   {
+      title: 'Around the World in Eighty Days',
+      author: 'Jules Verne',
+      cover: 'around-the-world-in-eighty-days',
+      alias: 'Around the World in 80 Days',
+   },
    { title: 'Lord of the Flies', author: 'William Golding', cover: 'lord-of-the-flies' },
    {
       title: 'Charlie and the Chocolate Factory',
@@ -268,6 +286,12 @@ export const finished = [
    },
    { title: 'The Road to the Bazaar', author: 'Ruskin Bond', cover: 'road-to-the-bazaar' },
    {
+      title: 'Garfield at Large: His First Book',
+      author: 'Jim Davis',
+      cover: 'garfield-at-large',
+      alias: 'Garfield Book One 1',
+   },
+   {
       title: 'The Secret of the Unicorn',
       author: 'Hergé',
       cover: 'secret-of-the-unicorn',
@@ -292,6 +316,12 @@ export const finished = [
       alias: 'The Adventures of Tintin',
    },
    { title: 'Chandra Shekhar Azad', author: 'Amar Chitra Katha', cover: 'chandra-shekhar-azad' },
+   {
+      title: 'Phantom of the Auditorium',
+      author: 'R. L. Stine',
+      cover: 'phantom-of-the-auditorium',
+      alias: 'Goosebumps 24',
+   },
    {
       title: 'The Secret Panel',
       author: 'Franklin W. Dixon',

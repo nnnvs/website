@@ -24,7 +24,7 @@
    @media (max-width: 375px) { grid-template-columns: repeat(2, 1fr); }
 }
 
-.world .now:last-child {
+.world[data-silent="true"] .now {
    bottom: var(--bottom);
    right: var(--pad);
    h2 { margin: 0; }
@@ -173,4 +173,70 @@
    .now h2 { font-size: 21px; margin-bottom: 8px; }
    .controls { flex-wrap: wrap; gap: 0; }
    .controls strong { width: 100%; margin-top: 6px; }
+}
+
+.environment {
+   position: absolute;
+   inset: 0;
+   isolation: isolate;
+   pointer-events: none;
+   img, video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      object-fit: cover;
+   }
+   video { opacity: 0; transition: opacity .7s ease; }
+   &[data-scene="skyrim"] video {
+      mix-blend-mode: screen;
+      height: 52%;
+      mask-image: linear-gradient(black 20%, transparent 95%);
+   }
+   &[data-scene="red"] video { object-position: 40% center; }
+   &[data-scene="red"] img { object-position: 63% center; }
+   &[data-scene="cs"] img { object-position: 45% center; }
+   &[data-scene="clair"] img { object-position: 50% top; }
+   @media (prefers-reduced-motion: reduce) {
+      video { transition: none; }
+   }
+}
+
+.world[data-cinema="true"] {
+   .environment { opacity: .25; }
+   .video {
+      inset: calc(var(--top) + 58px) var(--pad) var(--bottom);
+      width: auto;
+      transform: none;
+      display: flex;
+      flex-direction: column;
+      > div { min-height: 200px; flex: 1; }
+      iframe { height: 100%; }
+   }
+}
+
+@media (max-width: 620px) and (orientation: portrait) {
+   .world[data-cinema="false"][data-silent="false"] .environment {
+      bottom: 175px;
+      mask-image: linear-gradient(black 72%,transparent);
+   }
+   .world[data-cinema="false"]::after {
+      background: linear-gradient(transparent 32%, #02081299 60%, #020812);
+   }
+   .world[data-cinema="true"] .video {
+      justify-content: center;
+      > div { flex: 0 0 auto; aspect-ratio: 16 / 9; }
+   }
+   .bar button:not([aria-pressed]) { padding: 0 12px; }
+   .bar button[aria-label="Watch ambience video"] {
+      padding: 0;
+      span { display: none; }
+   }
+}
+.world[data-silent="true"]::after {
+   background: linear-gradient(transparent 68%, #02081322 80%, #020813d9);
+}
+@media (max-width: 360px) {
+   .bar { gap: 4px; }
+   .bar button:not([aria-pressed]) { padding: 0 9px; gap: 4px; }
 }

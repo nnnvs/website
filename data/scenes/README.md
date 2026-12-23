@@ -1,8 +1,7 @@
 # Games artwork
 
-The landscape images are displayed behind the player on /games. The production
-build generates 600px WebP library previews and larger WebP backdrops. The
-Skyrim feature uses the wide image in both places.
+These are archived source references from an earlier version of the Games page.
+The current environments and their credits are in [data/worlds](../worlds).
 
 - Skyrim — [STEP SkyrimSE weather comparison, Azurite night sky](https://stepmodifications.org/wiki/SkyrimSE%3AWeather_Compares) ([screenshot](https://stepmodifications.org/wiki/images/d/d4/10E1F2NightAz.jpg))
 - VALORANT — [Ascent map splash via Valorant-API](https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png)

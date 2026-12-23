@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NextSeo } from 'next-seo';
+import Environment from '../../components/World';
 import games from '../../data/games';
 import styles from './index.module.scss';
 
@@ -20,6 +21,7 @@ function views(n) {
 
 const paths = {
    back: 'M20 12H4m7 7-7-7 7-7',
+   film: 'M3 5h18v14H3zM7 5v14M17 5v14M3 10h4m10 0h4M3 14h4m10 0h4',
    queue: 'M4 6h16M4 12h16M4 18h9',
    audio: 'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
    play: 'M7 4v16l13-8z',
@@ -79,10 +81,14 @@ function Player({ item, onEnd, controls, onPlaying }) {
          player = new YT.Player(frame, {
             events: {
                onReady({ target }) {
-                  if (!disposed) controls.current = target;
+                  if (disposed) return;
+                  controls.current = target;
+                  // Autoplay can start before the API has registered the state listener.
+                  onPlaying(target.getPlayerState() === YT.PlayerState.PLAYING);
                },
                onStateChange(event) {
                   if (disposed) return;
+                  if (event.data === YT.PlayerState.BUFFERING) return;
                   onPlaying(event.data === YT.PlayerState.PLAYING);
                   if (event.data === YT.PlayerState.ENDED) onEnd();
                },
@@ -108,33 +114,21 @@ function Player({ item, onEnd, controls, onPlaying }) {
    );
 }
 
-function Environment({ scene, motion }) {
-   const canvas = useRef(null);
-   useEffect(() => {
-      let cancelled = false;
-      let stop;
-      import('../../components/World').then(({ renderWorld }) => {
-         if (!cancelled) stop = renderWorld(canvas.current, scene, motion);
-      });
-      return () => {
-         cancelled = true;
-         if (stop) stop();
-      };
-   }, [scene, motion]);
-   return <canvas ref={canvas} aria-hidden="true" />;
-}
-
 function World({ game, onClose }) {
    const dialog = useRef(null);
    const player = useRef(null);
    const menu = useRef(null);
-   const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+   const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData));
    const [open, setOpen] = useState(false);
    const [playing, setPlaying] = useState(false);
    const [current, setCurrent] = useState(game.tracks[0]);
+   const hasAmbience = game.mix && game.mix.label !== 'Full album';
+   const cinema = Boolean(hasAmbience && current === game.mix);
+   const lastSong = useRef(current);
    const index = game.tracks.indexOf(current);
    const last = game.tracks.length - 1;
    const select = React.useCallback(item => {
+      if (item.views) lastSong.current = item;
       setPlaying(false);
       setCurrent(item);
    }, []);
@@ -160,15 +154,23 @@ function World({ game, onClose }) {
    }, [open, current]);
 
    return (
-      <dialog ref={dialog} className={styles.world} onClose={onClose}
+      <dialog ref={dialog} className={styles.world} data-cinema={cinema} data-silent={!current} onClose={onClose}
          onCancel={event => { if (open) { event.preventDefault(); dismiss(); } }}
          aria-label={game.title} style={{ '--accent': game.accent }}>
-         <Environment scene={game.scene} motion={motion} />
+         <Environment scene={game.scene} className={styles.environment} motion={motion && !cinema} />
          <div className={styles.bar}>
             <button onClick={() => dialog.current.close()}><Icon name="back" /> All games</button>
-            <button aria-label="Animate scene" title={motion ? 'Freeze scene' : 'Animate scene'}
-               onClick={() => setMotion(!motion)} aria-pressed={motion}><Icon name="wind" /></button>
-            {current && (
+            {hasAmbience && (
+               <button aria-label={cinema ? 'Back to soundtrack' : 'Watch ambience video'}
+                  title={cinema ? 'Back to soundtrack' : game.mix.title}
+                  onClick={() => { setOpen(false); select(cinema ? lastSong.current : game.mix); }}>
+                  <Icon name={cinema ? 'audio' : 'film'} />
+                  <span>{cinema ? 'Soundtrack' : 'Ambience'}</span>
+               </button>
+            )}
+            {!cinema && <button aria-label="Animate scene" title={motion ? 'Freeze scene' : 'Animate scene'}
+               onClick={() => setMotion(!motion)} aria-pressed={motion}><Icon name="wind" /></button>}
+            {current && !cinema && (
                <button ref={menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="tracks">
                   <Icon name="queue" /> Tracks
                </button>
@@ -182,14 +184,14 @@ function World({ game, onClose }) {
                      <button aria-current={song === current || undefined}
                         onClick={() => { if (current !== song) select(song); else if (!playing) toggle(); dismiss(); }}>
                         <span>{song === current ? <Icon name="audio" /> : song.views ? i + 1 : '＋'}</span>
-                        <span>{song.title}<small>{song.views ? views(song.views) + ' views' : 'Extended mix'}</small></span>
+                        <span>{song.title}<small>{song.views ? views(song.views) + ' views' : hasAmbience ? 'Ambience video' : 'Extended mix'}</small></span>
                         <span>{duration(song.seconds)}</span>
                      </button>
                   </li>
                ))}
             </ol>
          </section>}
-         <div className={styles.now}>
+         {!cinema && <div className={styles.now}>
             <h2>{game.title}</h2>
             {current && <div className={styles.controls}>
                <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>
@@ -197,7 +199,7 @@ function World({ game, onClose }) {
                <button aria-label="Next track" onClick={next}><Icon name="next" /></button>
                <strong aria-live="polite">{current.title}</strong>
             </div>}
-         </div>
+         </div>}
          {current && <Player key={current.video} item={current} onEnd={next} controls={player} onPlaying={setPlaying} />}
       </dialog>
    );

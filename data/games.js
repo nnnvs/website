@@ -82,6 +82,13 @@ const games = [
       video: '0lDfQT0yiwc',
       views: 201699,
    },
+   {
+      title: 'VVVVVV',
+      track: 'Positive Force',
+      cover: require('./games/vvvvvv.jpg'),
+      video: '18pqyuWqtb8',
+      views: 126723,
+   },
 ];
 
 export default games.sort((a, b) => b.views - a.views);

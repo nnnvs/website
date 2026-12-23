@@ -135,13 +135,6 @@ const games = [
       still: true,
    },
    {
-      title: 'Super Mario Bros. 2',
-      accent: '#ffd483',
-      scene: 'smb2',
-      cover: require('./games/smb2.jpg'),
-      soundtrack: () => import('./soundtracks/smb2'),
-   },
-   {
       title: 'Pokémon FireRed',
       scene: 'firered',
       cover: require('./games/firered.png'),
@@ -162,6 +155,13 @@ const games = [
       scene: 'vvvvvv',
       cover: require('./games/vvvvvv.jpg'),
       soundtrack: () => import('./soundtracks/vvvvvv'),
+   },
+   {
+      title: 'Super Mario Bros. 2',
+      accent: '#ffd483',
+      scene: 'smb2',
+      cover: require('./games/smb2.jpg'),
+      soundtrack: () => import('./soundtracks/smb2'),
    },
 ];
 

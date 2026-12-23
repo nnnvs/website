@@ -5,6 +5,8 @@ import styles from './index.module.scss';
 
 export const config = { unstable_runtimeJS: false };
 
+const description = "Some video games I've enjoyed over the years. Click a title to step back into its world and relive the nostalgia.";
+
 const posterStyles = {
    firered: styles.boxArt,
    nfs2se: styles.boxArt,
@@ -14,9 +16,9 @@ const posterStyles = {
 export default function Games() {
    return (
       <div className={'page ' + styles.library}>
-         <NextSeo title="Games" description="Explore animated scenes inspired by my favorite games, with ranked soundtrack picks where available." canonical="https://nikhilvs.com/games" />
+         <NextSeo title="Games" description={description} canonical="https://nikhilvs.com/games" />
          <h1>Games <img src="/gamepad.svg" alt="" /></h1>
-         <p className={styles.intro}>Click a title to step back into its world and relive the nostalgia.</p>
+         <p className={styles.intro}>{description}</p>
          <div className={styles.grid}>
             {games.map((game, i) => (
                <a key={game.slug} id={game.slug} href={'/games/' + game.slug} title={game.title}

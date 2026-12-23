@@ -89,6 +89,14 @@ const games = [
       soundtrack: () => import('./soundtracks/portal2'),
    },
    {
+      title: 'Assassin’s Creed II',
+      accent: '#ffd7b0',
+      slug: 'assassins-creed-2',
+      scene: 'ac2',
+      cover: require('./games/ac2.jpg'),
+      soundtrack: () => import('./soundtracks/ac2'),
+   },
+   {
       title: 'Cricket 07',
       accent: '#b1eca8',
       slug: 'cricket-07',
@@ -105,14 +113,6 @@ const games = [
       cover: require('./games/fifa05.jpg'),
       still: true,
       soundtrack: () => import('./soundtracks/fifa05'),
-   },
-   {
-      title: 'Assassin’s Creed II',
-      accent: '#ffd7b0',
-      slug: 'assassins-creed-2',
-      scene: 'ac2',
-      cover: require('./games/ac2.jpg'),
-      soundtrack: () => import('./soundtracks/ac2'),
    },
    {
       title: 'Counter-Strike 1.6',

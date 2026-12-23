@@ -311,9 +311,14 @@
       }
    }
    [data-photo="clair"] { object-position: 50% top; }
-   [data-photo="ac2"] { object-position: 17% center; }
-   [data-photo="ac2-dive"] { object-position: 62% center; }
-   [data-photo="ac2-canal"] { object-position: 57% center; }
+   [data-photo="ac2"] { object-position: 54% 12%; }
+   [data-photo="ac2-canal"] { object-position: 61% center; }
+   [data-photo="ac2-hills"] { object-position: 32% center; }
+   [data-photo="ac2-night"] { object-position: 60% center; }
+   [data-photo="arkham"] { object-position: 52% 12%; }
+   [data-photo="arkham-theater"] { object-position: 42% center; }
+   [data-photo="arkham-waterfront"] { object-position: 39% center; }
+   [data-photo="arkham-foundry"] { object-position: 59% center; }
    [data-photo="fc4"] { object-position: 41% center; }
    @media (prefers-reduced-motion: reduce) {
       video { transition: none; }

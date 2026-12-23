@@ -7,7 +7,8 @@ const clips = {
 };
 
 const rotations = {
-   ac2: ['ac2', 'ac2-dive', 'ac2-piazza', 'ac2-night', 'ac2-canal'],
+   ac2: ['ac2', 'ac2-piazza', 'ac2-hills', 'ac2-canal', 'ac2-night'],
+   arkham: ['arkham', 'arkham-theater', 'arkham-chapel', 'arkham-foundry', 'arkham-waterfront'],
    skyrim: ['skyrim', 'skyrim-whiterun', 'skyrim-riverwood', 'skyrim-blackreach', 'skyrim-high'],
    red: ['red', 'red-valentine', 'red-manor', 'red-colter', 'red-denis'],
    clair: ['clair', 'clair-lumiere', 'clair-meadows', 'clair-waters', 'clair-camp'],

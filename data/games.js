@@ -154,6 +154,13 @@ const games = [
       still: true,
    },
    {
+      title: 'Batman: Arkham City',
+      slug: 'batman-arkham-city',
+      accent: '#bceaff',
+      scene: 'arkham',
+      cover: require('./games/arkham.jpg'),
+   },
+   {
       title: 'Pokémon FireRed',
       slug: 'pokemon-firered',
       scene: 'firered',

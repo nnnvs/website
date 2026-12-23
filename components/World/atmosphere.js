@@ -2,6 +2,7 @@ import { drawDragon } from './dragon';
 
 // Positions are relative to the artwork, including the part clipped by object-fit.
 const lighting = {
+   'arkham-chapel': [[.497,.31,.16,'#89cfff'],[.39,.675,.06,'#ffa04b']],
    witcher3: [[.163,.126,.22,'#ffcb76']],
    smb2: [[.506,.196,.23,'#9fcbff'],[.16,.18,.31,'#ffc475']],
    roadrash: [[.437,.403,.064,'#ff2900'],[.487,.387,.064,'#ff2900'],[.828,.07,.23,'#ffad51']],
@@ -19,6 +20,9 @@ const lighting = {
 
 // Wind, vertical velocity and density for each kind of airborne material.
 const weather = {
+   arkham: [14,29,140], 'arkham-theater': [16,24,90], 'arkham-waterfront': [25,29,115],
+   'arkham-foundry': [10,-37,50], 'arkham-chapel': [4,8,43],
+   ac2: [9,-6,28], 'ac2-piazza': [12,-7,45], 'ac2-hills': [18,-8,36],
    smb2: [3,-5,60],
    mw2: [250,135,540], skyrim: [12,23,126], witcher3: [13,-4,48],
    cs: [38,-6,96], clair: [-24,27,45], val: [23,31,40], vvvvvv: [0,56,80],
@@ -40,7 +44,8 @@ export function atmosphere(canvas, scene) {
    const c = canvas.getContext('2d');
    const [wind, fall, count] = weather[scene] || [0,0,0];
    const petal = ['clair','clair-meadows','clair-lumiere','val'].includes(scene);
-   const snow = ['skyrim','skyrim-high','red-colter','hogwarts-hogsmeade','halo-control','val-icebox'].includes(scene);
+   const snow = ['skyrim','skyrim-high','red-colter','hogwarts-hogsmeade','halo-control','val-icebox',
+      'arkham','arkham-theater','arkham-waterfront'].includes(scene);
    const motes = Array.from({ length: count }, () => ({
       x: Math.random(), y: Math.random(), phase: Math.random()*PI*2,
       depth: .28 + Math.random()**3 * 1.6,

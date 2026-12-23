@@ -31,6 +31,13 @@ const games = [
       views: 541845,
    },
    {
+      title: 'Call of Duty: Modern Warfare 2',
+      track: 'Opening Titles',
+      cover: require('./games/mw2.jpg'),
+      video: 'FXLY_5xaYFo',
+      views: 504569,
+   },
+   {
       title: 'Halo: Combat Evolved',
       track: 'Opening Suite',
       cover: require('./games/halo.jpg'),

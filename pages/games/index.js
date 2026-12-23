@@ -54,7 +54,7 @@ export default function Games() {
       <div className={'page ' + styles.games}>
          <NextSeo
             title="Games"
-            description="Eight games and a track from each soundtrack."
+            description="Pick a game to play a track from its soundtrack."
             canonical="https://nikhilvs.com/games"
          />
          <h1>Games <img src="/gamepad.svg" alt="" /></h1>

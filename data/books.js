@@ -423,4 +423,5 @@ export const unfinished = [
       cover: 'a-game-of-thrones',
       alias: 'GOT A Song of Ice and Fire',
    },
+   { title: 'Into the Wild', author: 'Jon Krakauer', cover: 'into-the-wild' },
 ];

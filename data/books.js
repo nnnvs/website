@@ -45,6 +45,13 @@ export const finished = [
    },
    { title: 'Zero to One', author: 'Peter Thiel with Blake Masters', cover: 'zero-to-one' },
    { title: 'Sapiens', author: 'Yuval Noah Harari', cover: 'sapiens' },
+   { title: 'Outliers', author: 'Malcolm Gladwell', cover: 'outliers', alias: 'The Story of Success' },
+   {
+      title: 'The Tipping Point',
+      author: 'Malcolm Gladwell',
+      cover: 'the-tipping-point',
+      alias: 'How Little Things Can Make a Big Difference',
+   },
    { title: 'The Three-Body Problem', author: 'Cixin Liu', cover: 'three-body-problem' },
    { title: 'The Dark Forest', author: 'Cixin Liu', cover: 'dark-forest' },
    { title: 'Death’s End', author: 'Cixin Liu', cover: 'deaths-end' },

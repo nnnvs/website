@@ -30,6 +30,7 @@ const games = [
       title: 'Red Dead Redemption 2',
       accent: '#ffc08e',
       scene: 'red',
+      still: true,
       cover: require('./games/red.jpg'),
       mix: {
          title: 'Across the frontier',

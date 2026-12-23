@@ -323,7 +323,7 @@ const games = [
       title: 'Naruto: The Setting Dawn',
       accent: '#ffbc85',
       scene: 'ntsd',
-      cover: require('./games/ntsd.png'),
+      cover: require('./games/ntsd.jpg'),
       still: true,
       // Embeddable arrangements of Naruto and Shippuden anime themes.
       tracks: [

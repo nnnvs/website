@@ -6,9 +6,8 @@ const games = [
    {
       title: 'Clair Obscur: Expedition 33',
       accent: '#ffdb9e',
+      scene: 'clair',
       cover: require('./games/clair.jpg'),
-      preview: require('./scenes/clair.jpg'),
-      landscape: require('./scenes/clair.jpg?wide'),
       mix: {
          title: 'The campfire',
          video: 'rScGhs_sa34',
@@ -30,9 +29,8 @@ const games = [
    {
       title: 'Red Dead Redemption 2',
       accent: '#ffc08e',
+      scene: 'red',
       cover: require('./games/red.jpg'),
-      preview: require('./scenes/red.jpg'),
-      landscape: require('./scenes/red.jpg?wide'),
       mix: {
          title: 'Across the frontier',
          video: 'SCx8NvBYe7g',
@@ -51,15 +49,13 @@ const games = [
    {
       title: 'The Elder Scrolls V: Skyrim',
       accent: '#acfff3',
+      scene: 'skyrim',
       cover: require('./games/skyrim.jpg'),
-      featured: true,
-      landscape: require('./scenes/skyrim.jpg?wide'),
       mix: {
          title: 'Skyrim at night',
          video: 'aK4JSwhdcdE',
          seconds: 3600,
          start: 163,
-         creator: 'Everness',
       },
       tracks: [
          track('Dragonborn', '813-3iL5OsE', 3591953, 236),
@@ -80,9 +76,8 @@ const games = [
    {
       title: 'The Witcher 3: Wild Hunt',
       accent: '#ffd699',
+      scene: 'witcher3',
       cover: require('./games/witcher3.jpg'),
-      preview: require('./scenes/witcher3.jpg'),
-      landscape: require('./scenes/witcher3.jpg?wide'),
       mix: {
          title: 'The valley of Kaer Morhen',
          video: 'F80W0wnbj6Y',
@@ -100,9 +95,8 @@ const games = [
    {
       title: 'Hogwarts Legacy',
       accent: '#e7d6fd',
+      scene: 'hogwarts',
       cover: require('./games/hogwarts.jpg'),
-      preview: require('./scenes/hogwarts.jpg'),
-      landscape: require('./scenes/hogwarts.jpg?wide'),
       mix: {
          title: 'Autumn at Hogwarts',
          video: 'HKsJQ09G7Gk',
@@ -122,9 +116,8 @@ const games = [
    {
       title: 'Call of Duty: Modern Warfare 2',
       accent: '#b2e4ff',
+      scene: 'mw2',
       cover: require('./games/mw2.jpg'),
-      preview: require('./scenes/mw2.jpg'),
-      landscape: require('./scenes/mw2.jpg?wide'),
       mix: {
          title: 'Rain on the main menu',
          video: '7R4wN0hrTcY',
@@ -144,9 +137,8 @@ const games = [
    {
       title: 'Halo: Combat Evolved',
       accent: '#a9d8ff',
+      scene: 'halo',
       cover: require('./games/halo.jpg'),
-      preview: require('./scenes/halo.jpg'),
-      landscape: require('./scenes/halo.jpg?wide'),
       mix: {
          title: 'Day and night on the ring',
          video: 'uQGrzMwVGtI',
@@ -167,9 +159,8 @@ const games = [
    {
       title: 'VALORANT',
       accent: '#ffb7bf',
+      scene: 'val',
       cover: require('./games/val.jpg'),
-      preview: require('./scenes/val.png'),
-      landscape: require('./scenes/val.png?wide'),
       mix: {
          title: 'Sunset in VALORANT',
          video: 'IRf-JAq3Eq0',
@@ -188,9 +179,8 @@ const games = [
    {
       title: 'Portal',
       accent: '#ffcca0',
+      scene: 'portal',
       cover: require('./games/portal.jpg'),
-      preview: require('./scenes/portal.jpg'),
-      landscape: require('./scenes/portal.jpg?wide'),
       mix: {
          title: 'Aperture after hours',
          video: 'hAJWWLVLkTA',
@@ -212,9 +202,8 @@ const games = [
    {
       title: 'Portal 2',
       accent: '#a6eeff',
+      scene: 'portal2',
       cover: require('./games/portal2.jpg'),
-      preview: require('./scenes/portal2.jpg'),
-      landscape: require('./scenes/portal2.jpg?wide'),
       mix: {
          title: 'Depth of Field',
          video: 'vzQvvdh3JME',
@@ -236,16 +225,14 @@ const games = [
    {
       title: 'Rocket League',
       accent: '#b5c9ff',
+      scene: 'rocket',
       cover: require('./games/rocket.jpg'),
-      preview: require('./scenes/rocket.jpg'),
-      landscape: require('./scenes/rocket.jpg?wide'),
       mix: {
          title: 'Rocket League OST',
          video: 'e0x1q0c5kNI',
          label: 'Full album',
          seconds: 3575,
       },
-      openWithTrack: true,
       tracks: [
          track('Angel Wings', 'Dc1OQ8hlog0', 4161328, 368),
          track('Rocket League Theme', 'jrB6DLpIDaA', 2821097, 88),
@@ -261,16 +248,14 @@ const games = [
    {
       title: 'Counter-Strike 1.6',
       accent: '#e8d5a7',
+      scene: 'cs',
       cover: require('./games/cs.jpg'),
-      preview: require('./scenes/cs.jpg'),
-      landscape: require('./scenes/cs.jpg?wide'),
       mix: {
          title: 'Dust II',
          video: 'BdXxSJ33h9Y',
          label: 'Map ambience',
          seconds: 7273,
       },
-      openWithTrack: true,
       tracks: [
          track('Main Menu Theme', '0lDfQT0yiwc', 2590780, 110),
          track('Italy · Guitar', 'ymtUSoMFBcw', 133352, 46),
@@ -281,16 +266,14 @@ const games = [
    {
       title: 'VVVVVV',
       accent: '#82fff7',
+      scene: 'vvvvvv',
       cover: require('./games/vvvvvv.jpg'),
-      preview: require('./scenes/vvvvvv.jpg'),
-      landscape: require('./scenes/vvvvvv.jpg?wide'),
       mix: {
          title: 'PPPPPP',
          video: 'KDvjPIsOgFM',
          label: 'Full album',
          seconds: 2076,
       },
-      openWithTrack: true,
       tracks: [
          track('Potential for Anything', 'Uj8MsbgpjaQ', 1311826, 223),
          track('Pushing Onwards', 'iYANYGCgRz4', 317202, 221),

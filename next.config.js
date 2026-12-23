@@ -46,9 +46,7 @@ const config = {
             ...(!dev
                ? [
                     preview(/\.jpg$/, 246, 79, /^\?compact$/),
-                    preview(/[\\/]data[\\/]scenes[\\/]/, 1680, 83, /^\?wide$/),
-                    preview(/[\\/]data[\\/]scenes[\\/]/, 600, 78),
-                    preview(/[\\/]data[\\/]games[\\/](?!.*-header)/, 150, 80),
+                    preview(/[\\/]data[\\/]games[\\/]/, 450, 84),
                     preview(/[\\/]public[\\/]books[\\/]/, 430, 79),
                     preview(/[\\/]design[\\/]thumbnails[\\/]/, 480, 78),
                     preview(/Nikhil__Notion_square\.jpg$/, 440, 87),

@@ -37,9 +37,9 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
       assert(!images.some((tag) => /src="\/books\/.*\.jpg"/.test(tag)), 'Original jacket in grid');
    }
    if (name === 'games.html') {
-      const scenes = images.filter(tag => !tag.includes('src="/gamepad.svg"'));
-      assert.equal(scenes.filter(tag => !tag.includes('loading="lazy"')).length, 1, 'Only load one scene eagerly');
-      assert(scenes.every(tag => tag.includes('.webp"')), 'Unoptimized game scene');
+      const posters = images.filter(tag => !tag.includes('src="/gamepad.svg"'));
+      assert(posters.length && posters.every(tag => tag.includes('.webp"')), 'Missing or unoptimized game posters');
+      assert(posters.some(tag => tag.includes('loading="lazy"')), 'Game posters should load on demand');
    }
    if (name === 'index.html') assert(eagerBytes < 64 * 1024, 'Homepage images exceed 64 KiB');
    console.log(
@@ -53,7 +53,7 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
 
 const games = html('games');
 assert(!games.includes('<iframe') && !games.includes('youtube.com/iframe_api'), 'Soundtrack loaded before play');
-assert(games.includes('youtube.com/watch?v='), 'Missing soundtrack links');
+assert(games.includes('aria-haspopup="dialog"'), 'Missing game controls');
 
 assert(!html('notes/computer-vision-fundamentals').includes('<iframe'), 'Video loaded before play');
 assert(fs.existsSync(path.join(out, '_headers')), 'Missing static cache rules');

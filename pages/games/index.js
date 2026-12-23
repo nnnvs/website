@@ -3,10 +3,6 @@ import { NextSeo } from 'next-seo';
 import games from '../../data/games';
 import styles from './index.module.scss';
 
-const featured = games.find(game => game.featured);
-const library = games.filter(game => game !== featured);
-const count = games.reduce((sum, game) => sum + game.tracks.length, 0);
-const opening = game => game.openWithTrack ? game.tracks[0] : game.mix;
 const watch = item => 'https://www.youtube.com/watch?v=' + item.video +
    (item.start ? '&t=' + item.start + 's' : '');
 
@@ -24,16 +20,16 @@ function views(n) {
 
 const paths = {
    back: 'M20 12H4m7 7-7-7 7-7',
-   external: 'M6 18 18 6M7 6h11v11',
-   expand: 'M9 4H3v5m12-5h6v5M3 15v5h6m6 0h6v-5',
    queue: 'M4 6h16M4 12h16M4 18h9',
    audio: 'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
    play: 'M7 4v16l13-8z',
+   pause: 'M5 4h5v16H5zM14 4h5v16h-5z',
+   wind: 'M3 8h10a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M4 16h9a3 3 0 1 1-3 3',
    next: 'M5 5v14l11-7zM17 5h2v14h-2z',
    previous: 'M19 5v14L8 12zM5 5h2v14H5z',
 };
 function Icon({ name }) {
-   const solid = ['play', 'next', 'previous'].includes(name);
+   const solid = ['play', 'pause', 'next', 'previous'].includes(name);
    return (
       <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"
          fill={solid ? 'currentColor' : 'none'} stroke={solid ? 'none' : 'currentColor'}
@@ -112,25 +108,47 @@ function Player({ item, onEnd, controls, onPlaying }) {
    );
 }
 
+function Environment({ scene, motion }) {
+   const canvas = useRef(null);
+   useEffect(() => {
+      let cancelled = false;
+      let stop;
+      import('../../components/World').then(({ renderWorld }) => {
+         if (!cancelled) stop = renderWorld(canvas.current, scene, motion);
+      });
+      return () => {
+         cancelled = true;
+         if (stop) stop();
+      };
+   }, [scene, motion]);
+   return <canvas ref={canvas} aria-hidden="true" />;
+}
+
 function World({ game, onClose }) {
    const dialog = useRef(null);
    const player = useRef(null);
+   const menu = useRef(null);
+   const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+   const [open, setOpen] = useState(false);
    const [playing, setPlaying] = useState(false);
-   const [current, setCurrent] = useState(opening(game));
-   const [theater, setTheater] = useState(false);
+   const [current, setCurrent] = useState(game.tracks[0]);
    const index = game.tracks.indexOf(current);
    const last = game.tracks.length - 1;
-   const next = React.useCallback(() => {
-      setCurrent(game.tracks[index === last ? 0 : index + 1]);
-   }, [game, index, last]);
-   const previous = () => setCurrent(game.tracks[index <= 0 ? last : index - 1]);
-   function select(item) {
-      if (item !== current) return setCurrent(item);
+   const select = React.useCallback(item => {
+      setPlaying(false);
+      setCurrent(item);
+   }, []);
+   const next = React.useCallback(() => select(game.tracks[index === last ? 0 : index + 1]), [game, index, last, select]);
+   const previous = () => select(game.tracks[index <= 0 ? last : index - 1]);
+   function toggle() {
       if (!player.current) return;
       if (playing) player.current.pauseVideo();
       else player.current.playVideo();
    }
-   const action = item => item === current && playing ? 'Pause' : 'Play';
+   function dismiss() {
+      setOpen(false);
+      menu.current.focus();
+   }
 
    useEffect(() => {
       const node = dialog.current;
@@ -138,97 +156,63 @@ function World({ game, onClose }) {
       return () => node.close();
    }, []);
    useEffect(() => {
-      const selected = dialog.current.querySelector('[aria-current]');
-      if (selected && !theater) selected.scrollIntoView({ block: 'nearest' });
-   }, [current, theater]);
+      if (open) dialog.current.querySelector('[aria-current]').scrollIntoView({ block: 'nearest' });
+   }, [open, current]);
 
    return (
       <dialog ref={dialog} className={styles.world} onClose={onClose}
-         aria-label={game.title + ' soundtrack'} data-theater={theater}
-         data-track={index >= 0} style={{ '--accent': game.accent }}>
-         <img className={styles.landscape} src={game.landscape} alt="" />
-         <div className={styles.room}>
-            <div className={styles.bar}>
-               <button onClick={() => dialog.current.close()}><Icon name="back" /> All games</button>
-               <button onClick={() => setTheater(!theater)} aria-pressed={theater}>
-                  <Icon name={theater ? 'queue' : 'expand'} />
-                  {theater ? 'Show tracks' : 'Theater'}
-               </button>
-            </div>
-            <div className={styles.stage}>
-               <div className={styles.screen}>
-                  <h2>{game.title}</h2>
-                  <Player key={current.video} item={current} onEnd={next} controls={player} onPlaying={setPlaying} />
-                  <div className={styles.controls}>
-                     <div aria-live="polite">
-                        <strong>{current.title}</strong>
-                        <a href={watch(current)} target="_blank" rel="noreferrer">
-                           YouTube <Icon name="external" />
-                        </a>
-                     </div>
-                     <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>
-                     <button aria-label="Next track" onClick={next}><Icon name="next" /></button>
-                  </div>
-               </div>
-               <section className={styles.queue} aria-label="Soundtrack" hidden={theater}>
-                  <button className={styles.mix} aria-current={index === -1 || undefined}
-                     aria-label={action(game.mix) + ' ' + game.mix.title} onClick={() => select(game.mix)}>
-                     <img src={game.cover} alt="" width="38" height="54" />
-                     <span><small>{game.mix.label || 'Music & ambience'} · {duration(game.mix.seconds)}</small>{game.mix.title}</span>
-                     <Icon name={index === -1 && playing ? 'audio' : 'play'} />
-                  </button>
-                  <div className={styles.tracks}>
-                     <h3>Popular tracks</h3>
-                     <p>Ranked by YouTube views · Dec 2026</p>
-                     <ol>
-                        {game.tracks.map((song, i) => (
-                           <li key={song.video}>
-                              <button aria-current={i === index || undefined} onClick={() => select(song)}
-                                 aria-label={action(song) + ' ' + song.title + ', rank ' + (i + 1) + ', ' + song.views + ' views'}>
-                                 <span>{i === index ? <Icon name={playing ? 'audio' : 'play'} /> : i + 1}</span>
-                                 <span>{song.title}<small>{views(song.views)} views</small></span>
-                                 <span>{duration(song.seconds)}</span>
-                              </button>
-                           </li>
-                        ))}
-                     </ol>
-                  </div>
-               </section>
+         onCancel={event => { if (open) { event.preventDefault(); dismiss(); } }}
+         aria-label={game.title + ' soundtrack'} style={{ '--accent': game.accent }}>
+         <Environment scene={game.scene} motion={motion} />
+         <div className={styles.bar}>
+            <button onClick={() => dialog.current.close()}><Icon name="back" /> All games</button>
+            <button aria-label="Animate scene" title={motion ? 'Freeze scene' : 'Animate scene'}
+               onClick={() => setMotion(!motion)} aria-pressed={motion}><Icon name="wind" /></button>
+            <button ref={menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="tracks">
+               <Icon name="queue" /> Tracks
+            </button>
+         </div>
+         <section id="tracks" className={styles.queue} aria-label="Soundtrack" hidden={!open}>
+            <p>Ranked by YouTube views · Dec 2026</p>
+            <ol>
+               {game.tracks.concat(game.mix).map((song, i) => (
+                  <li key={song.video + i}>
+                     <button aria-current={song === current || undefined}
+                        onClick={() => { if (current !== song) select(song); else if (!playing) toggle(); dismiss(); }}>
+                        <span>{song === current ? <Icon name="audio" /> : song.views ? i + 1 : '＋'}</span>
+                        <span>{song.title}<small>{song.views ? views(song.views) + ' views' : 'Extended mix'}</small></span>
+                        <span>{duration(song.seconds)}</span>
+                     </button>
+                  </li>
+               ))}
+            </ol>
+         </section>
+         <div className={styles.now}>
+            <h2>{game.title}</h2>
+            <div className={styles.controls}>
+               <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>
+               <button aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} /></button>
+               <button aria-label="Next track" onClick={next}><Icon name="next" /></button>
+               <strong aria-live="polite">{current.title}</strong>
             </div>
          </div>
+         <Player key={current.video} item={current} onEnd={next} controls={player} onPlaying={setPlaying} />
       </dialog>
    );
 }
 
 export default function Games() {
    const [selected, setSelected] = useState(null);
-   const enter = game => event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      setSelected(game);
-   };
-
    return (
-      <div className="page">
-         <NextSeo title="Games" description="Step into a game through its music. Listen to long mixes and explore each soundtrack’s popular tracks." canonical="https://nikhilvs.com/games" />
-         <div className={styles.intro}>
-            <h1>Games <img src="/gamepad.svg" alt="" /></h1>
-            <span>{games.length} games · {count} tracks</span>
-         </div>
-         <a className={styles.feature} href={watch(featured.mix)} onClick={enter(featured)}>
-            <img src={featured.landscape} alt="" />
-            <span className={styles.kicker}><Icon name="audio" /> Music &amp; ambience</span>
-            <h2>{featured.mix.title}</h2>
-            <span className={styles.listen}><Icon name="play" /> Listen</span>
-            <span className={styles.credit}>{featured.mix.creator} · 1 hour</span>
-         </a>
+      <div className={'page ' + styles.library}>
+         <NextSeo title="Games" description="Choose a game to explore an animated scene and listen to its most popular soundtrack picks." canonical="https://nikhilvs.com/games" />
+         <h1>Games <img src="/gamepad.svg" alt="" /></h1>
          <div className={styles.grid}>
-            {library.map(game => (
-               <a key={game.title} href={watch(opening(game))} onClick={enter(game)}>
-                  <img loading="lazy" src={game.preview} alt="" />
-                  <span><strong>{game.title}</strong>{game.tracks.length} tracks</span>
-                  <span className={styles.play}><Icon name="play" /></span>
-               </a>
+            {games.map((game, i) => (
+               <button key={game.scene} aria-haspopup="dialog" aria-label={'Play ' + game.title}
+                  title={game.title} onClick={() => setSelected(game)}>
+                  <img src={game.cover} loading={i < 4 ? 'eager' : 'lazy'} alt={game.title} width="300" height="450" />
+               </button>
             ))}
          </div>
          {selected && <World game={selected} onClose={() => setSelected(null)} />}

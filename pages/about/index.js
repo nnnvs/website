@@ -19,7 +19,7 @@ export default function About() {
          <h1>About me</h1>
          <p>
             I’m Nikhil Vinay Sharma, a machine learning engineer at Meta in New York. I’m interested
-            in large language models and how we build and run machine learning systems.
+            in large language models and building &amp; running machine learning systems.
          </p>
          <Socials />
          <p>

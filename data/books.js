@@ -300,6 +300,7 @@ export const finished = [
       cover: 'garfield-at-large',
       alias: 'Garfield Book One 1',
    },
+   { title: 'The Tale of Peter Rabbit', author: 'Beatrix Potter', cover: 'the-tale-of-peter-rabbit' },
    {
       title: 'The Secret of the Unicorn',
       author: 'Hergé',

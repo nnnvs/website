@@ -46,6 +46,8 @@ const config = {
             ...(!dev
                ? [
                     preview(/\.jpg$/, 246, 79, /^\?compact$/),
+                    preview(/[\\/]data[\\/]scenes[\\/]/, 1680, 83, /^\?wide$/),
+                    preview(/[\\/]data[\\/]scenes[\\/]/, 600, 78),
                     preview(/[\\/]data[\\/]games[\\/](?!.*-header)/, 150, 80),
                     preview(/[\\/]public[\\/]books[\\/]/, 430, 79),
                     preview(/[\\/]design[\\/]thumbnails[\\/]/, 480, 78),

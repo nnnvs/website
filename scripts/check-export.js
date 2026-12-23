@@ -36,6 +36,11 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
       assert(images.length && images.some((tag) => tag.includes('loading="lazy"')), name);
       assert(!images.some((tag) => /src="\/books\/.*\.jpg"/.test(tag)), 'Original jacket in grid');
    }
+   if (name === 'games.html') {
+      const scenes = images.filter(tag => !tag.includes('src="/gamepad.svg"'));
+      assert.equal(scenes.filter(tag => !tag.includes('loading="lazy"')).length, 1, 'Only load one scene eagerly');
+      assert(scenes.every(tag => tag.includes('.webp"')), 'Unoptimized game scene');
+   }
    if (name === 'index.html') assert(eagerBytes < 64 * 1024, 'Homepage images exceed 64 KiB');
    console.log(
       name,
@@ -47,7 +52,7 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
 }
 
 const games = html('games');
-assert(!games.includes('<iframe'), 'Soundtrack loaded before play');
+assert(!games.includes('<iframe') && !games.includes('youtube.com/iframe_api'), 'Soundtrack loaded before play');
 assert(games.includes('youtube.com/watch?v='), 'Missing soundtrack links');
 
 assert(!html('notes/computer-vision-fundamentals').includes('<iframe'), 'Video loaded before play');

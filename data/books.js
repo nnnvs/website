@@ -45,12 +45,6 @@ export const finished = [
       cover: 'the-tipping-point',
       alias: 'How Little Things Can Make a Big Difference',
    },
-   {
-      title: 'Introduction to Algorithms',
-      author: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein',
-      cover: 'introduction-to-algorithms',
-      alias: 'CLRS',
-   },
    { title: 'The Three-Body Problem', author: 'Cixin Liu', cover: 'three-body-problem' },
    { title: 'The Dark Forest', author: 'Cixin Liu', cover: 'dark-forest' },
    { title: 'Death’s End', author: 'Cixin Liu', cover: 'deaths-end' },
@@ -300,6 +294,12 @@ export const finished = [
       cover: 'time-stops-at-shamli',
    },
    { title: 'The Road to the Bazaar', author: 'Ruskin Bond', cover: 'road-to-the-bazaar' },
+   {
+      title: 'Introduction to Algorithms',
+      author: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein',
+      cover: 'introduction-to-algorithms',
+      alias: 'CLRS',
+   },
    { title: 'Problems in General Physics', author: 'I. E. Irodov', cover: 'problems-in-general-physics' },
    { title: 'Concepts of Physics', author: 'H. C. Verma', cover: 'concepts-of-physics' },
    {

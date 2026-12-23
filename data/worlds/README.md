@@ -21,7 +21,9 @@ is from the Windows edition.
 
 Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
 with a silent [map of Kanto](https://cdn.readawrite.com/publicassets/2025147/images/8264938438_FRLG_Kanto.png).
-Naruto: The Setting Dawn uses a [community cover](https://naruto-vnonline.forumvi.com/t89-topic),
+The VALORANT poster comes from [Riot Games on Xbox](https://www.xbox.com/en-us/games/store/p/9N1NLJK9SKRN).
+Naruto: The Setting Dawn uses a custom pixel-art poster made with the
+built-in image generator ([prompt](prompts.json#L45)),
 a [Stage 1-1 gameplay screenshot](https://cartfasr902.weebly.com/uploads/1/2/6/3/126392228/406265636.jpg)
 and a playlist of recordings and arrangements of themes from the anime.
 

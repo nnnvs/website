@@ -245,6 +245,13 @@ function World({ game, onClose }) {
    );
 }
 
+const posterStyles = {
+   firered: styles.boxArt,
+   nfs2se: styles.boxArt,
+   roadrash: styles.boxArt,
+   smb2: styles.mario,
+};
+
 export default function Games() {
    const [selected, setSelected] = useState(null);
    return (
@@ -256,7 +263,7 @@ export default function Games() {
             {games.map((game, i) => (
                <button key={game.scene} aria-haspopup="dialog" aria-label={(game.tracks.length ? 'Play ' : 'Explore ') + game.title}
                   title={game.title} onClick={() => setSelected(game)}>
-                  <img className={['nfs2se', 'roadrash', 'smb2', 'firered', 'ntsd'].includes(game.scene) ? styles.boxArt : undefined}
+                  <img className={posterStyles[game.scene]}
                      src={game.cover} loading={i < 4 ? 'eager' : 'lazy'} alt={game.title} width="300" height="450" />
                </button>
             ))}

@@ -21,6 +21,8 @@
    }
    img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
    img.boxArt { object-fit: contain; background: #101218; }
+   // Keep the original scan intact and clip its 50px frame inside the poster.
+   img.mario { object-fit: contain; transform: scale(1.156); }
    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       button:hover { transform: translateY(-5px); box-shadow: 0 10px 20px #06111e44; }
    }

@@ -413,4 +413,5 @@ export const unfinished = [
       cover: 'what-if',
       alias: 'xkcd Serious Scientific Answers to Absurd Hypothetical Questions',
    },
+   { title: 'The Namesake', author: 'Jhumpa Lahiri', cover: 'the-namesake' },
 ];

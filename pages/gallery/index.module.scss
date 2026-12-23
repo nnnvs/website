@@ -82,9 +82,12 @@
       height: calc(100vh - 195px);
       height: calc(100dvh - 195px);
       object-fit: contain;
+      touch-action: pan-y pinch-zoom;
       // Match the cached thumbnail to the photograph while it downloads.
       background: center / contain no-repeat;
    }
+   .caption span + span::before { content: ' · '; }
+   .info { display: none; }
    figcaption {
       display: flex;
       justify-content: space-between;
@@ -93,5 +96,50 @@
       text-align: center;
       margin: 10px auto 0;
       max-width: 760px;
+   }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+   .viewer {
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      background: #0b0f14;
+      img { height: 100%; }
+      figure { height: 100%; }
+      button, .caption > span:first-child {
+         position: absolute;
+         background: #080c13ad;
+      }
+      > button, .info { right: max(8px, env(safe-area-inset-right)); }
+      > button { top: 6px; }
+      .info { display: block; bottom: 6px; font-size: 21px; }
+      figcaption {
+         margin: 0;
+         button:not(.info) { top: calc(50% - 22px); }
+         button:first-child { left: max(8px, env(safe-area-inset-left)); }
+         button:nth-of-type(2) { right: max(8px, env(safe-area-inset-right)); }
+      }
+      .caption > span:first-child {
+         left: max(8px, env(safe-area-inset-left));
+         bottom: 14px;
+         font-size: 12px;
+         padding: 5px 8px;
+         border-radius: 16px;
+      }
+      .caption span + span {
+         position: absolute;
+         bottom: 12px;
+         left: 50%;
+         transform: translateX(-50%);
+         width: min(65%, 640px);
+         background: #080c13dc;
+         border-radius: 8px;
+         padding: 8px 12px;
+         &::before { content: none; }
+      }
+      .caption[data-expanded="false"] span + span { display: none; }
    }
 }

@@ -45,11 +45,15 @@ let api;
 function youtubeReady() {
    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
    if (!api) {
-      api = new Promise(resolve => {
+      api = new Promise((resolve, reject) => {
          window.onYouTubeIframeAPIReady = () => resolve(window.YT);
          const script = document.createElement('script');
          script.src = 'https://www.youtube.com/iframe_api';
-         script.onerror = () => { api = null; };
+         script.onerror = () => {
+            api = null;
+            script.remove();
+            reject(new Error('YouTube controls unavailable'));
+         };
          document.head.appendChild(script);
       });
    }
@@ -58,9 +62,8 @@ function youtubeReady() {
 
 // Start the embed directly on selection. The API adds automatic track changes
 // once available, so even a blocked API script leaves native playback controls.
-function Player({ item, onEnd, controls, onPlaying }) {
+function Player({ item, onEnd, controls, status, onStatus }) {
    const host = useRef(null);
-   const [failed, setFailed] = useState(false);
    useEffect(() => {
       const container = host.current;
       const frame = document.createElement('iframe');
@@ -76,40 +79,54 @@ function Player({ item, onEnd, controls, onPlaying }) {
       container.appendChild(frame);
       let player;
       let disposed = false;
+      // The embed can play even when its separate control script is blocked.
+      function useNativePlayer() {
+         if (!disposed && !controls.current) onStatus('native');
+      }
+      const timeout = setTimeout(useNativePlayer, 8000);
       youtubeReady().then(YT => {
          if (disposed) return;
          player = new YT.Player(frame, {
             events: {
                onReady({ target }) {
                   if (disposed) return;
+                  clearTimeout(timeout);
                   controls.current = target;
                   // Autoplay can start before the API has registered the state listener.
-                  onPlaying(target.getPlayerState() === YT.PlayerState.PLAYING);
+                  onStatus(target.getPlayerState() === YT.PlayerState.PLAYING ? 'playing' : 'paused');
                },
                onStateChange(event) {
-                  if (disposed) return;
-                  if (event.data === YT.PlayerState.BUFFERING) return;
-                  onPlaying(event.data === YT.PlayerState.PLAYING);
+                  if (disposed || !controls.current || event.data === YT.PlayerState.BUFFERING) return;
+                  onStatus(event.data === YT.PlayerState.PLAYING ? 'playing' : 'paused');
                   if (event.data === YT.PlayerState.ENDED) onEnd();
                },
                onError() {
-                  if (!disposed) setFailed(true);
+                  if (disposed) return;
+                  clearTimeout(timeout);
+                  controls.current = null;
+                  onStatus('failed');
                },
             },
          });
-      });
+      }).catch(useNativePlayer);
       return () => {
          disposed = true;
+         clearTimeout(timeout);
          controls.current = null;
          if (player) player.destroy();
          frame.remove();
       };
-   }, [item, onEnd, controls, onPlaying]);
+   }, [item, onEnd, controls, onStatus]);
 
    return (
       <div className={styles.video}>
          <div ref={host} />
-         {failed && <p role="alert">Playback unavailable. <a href={watch(item)} target="_blank" rel="noreferrer">Open on YouTube ↗</a></p>}
+         {(status === 'native' || status === 'failed') && (
+            <p role="status">
+               {status === 'native' ? 'Use the video controls.' : 'Playback unavailable.'}{' '}
+               <a href={watch(item)} target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+            </p>
+         )}
       </div>
    );
 }
@@ -120,7 +137,8 @@ function World({ game, onClose }) {
    const menu = useRef(null);
    const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData));
    const [open, setOpen] = useState(false);
-   const [playing, setPlaying] = useState(false);
+   const [status, setStatus] = useState('loading');
+   const playing = status === 'playing';
    const [current, setCurrent] = useState(game.tracks[0]);
    const hasAmbience = game.mix && game.mix.label !== 'Full album';
    const cinema = Boolean(hasAmbience && current === game.mix);
@@ -129,7 +147,7 @@ function World({ game, onClose }) {
    const last = game.tracks.length - 1;
    const select = React.useCallback(item => {
       if (item.views) lastSong.current = item;
-      setPlaying(false);
+      setStatus('loading');
       setCurrent(item);
    }, []);
    const next = React.useCallback(() => {
@@ -161,7 +179,7 @@ function World({ game, onClose }) {
    }, [open, current]);
 
    return (
-      <dialog ref={dialog} className={styles.world} data-cinema={cinema} data-silent={!current} onClose={onClose}
+      <dialog ref={dialog} className={styles.world} data-cinema={cinema} data-fallback={status === 'failed' || status === 'native'} data-silent={!current} onClose={onClose}
          onCancel={event => { if (open) { event.preventDefault(); dismiss(); } }}
          aria-label={game.title} style={{ '--accent': game.accent }}>
          <Environment scene={game.scene} className={styles.environment} staticImage={game.still} motion={motion && !cinema} />
@@ -212,12 +230,17 @@ function World({ game, onClose }) {
             <h2>{game.title}</h2>
             {current && <div className={styles.controls}>
                {last > 0 && <button aria-label="Previous track" onClick={previous}><Icon name="previous" /></button>}
-               <button className={styles.toggle} aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}><Icon name={playing ? 'pause' : 'play'} /></button>
+               {status === 'loading' && <span role="status" className={styles.loading}>Connecting…</span>}
+               {(playing || status === 'paused') && (
+                  <button className={styles.toggle} aria-label={playing ? 'Pause' : 'Play'} onClick={toggle}>
+                     <Icon name={playing ? 'pause' : 'play'} />
+                  </button>
+               )}
                {last > 0 && <button aria-label="Next track" onClick={next}><Icon name="next" /></button>}
                <strong aria-live="polite">{current.title}</strong>
             </div>}
          </div>}
-         {current && <Player key={current.video} item={current} onEnd={next} controls={player} onPlaying={setPlaying} />}
+         {current && <Player key={current.video} item={current} onEnd={next} controls={player} status={status} onStatus={setStatus} />}
       </dialog>
    );
 }
@@ -228,7 +251,7 @@ export default function Games() {
       <div className={'page ' + styles.library}>
          <NextSeo title="Games" description="Explore animated scenes inspired by my favorite games, with ranked soundtrack picks where available." canonical="https://nikhilvs.com/games" />
          <h1>Games <img src="/gamepad.svg" alt="" /></h1>
-         <p className={styles.intro}>Click a title to step back into its world and relive the nostalgia.</p>
+         <p className={styles.intro}>Choose a poster to step back into its world. Most games start with music.</p>
          <div className={styles.grid}>
             {games.map((game, i) => (
                <button key={game.scene} aria-haspopup="dialog" aria-label={(game.tracks.length ? 'Play ' : 'Explore ') + game.title}

@@ -47,13 +47,25 @@ const PhotoGrid = React.memo(function PhotoGrid({ onOpen }) {
 export default function Gallery() {
    const [index, setIndex] = useState(null);
    const dialog = useRef(null);
+   const swipe = useRef(null);
+   const [caption, setCaption] = useState(false);
    const current = photos[index];
    const openPhoto = useCallback((i) => {
+      setCaption(false);
       setIndex(i);
       dialog.current.showModal();
    }, []);
    function step(offset) {
       setIndex((i) => (i + offset + photos.length) % photos.length);
+   }
+   function finishSwipe(event) {
+      const start = swipe.current;
+      swipe.current = null;
+      if (!start || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
    }
    return (
       <div className={'page ' + styles.gallery}>
@@ -84,6 +96,9 @@ export default function Gallery() {
                <figure>
                   <img
                      key={current.src}
+                     onTouchStart={e => { swipe.current = e.touches.length === 1 ? e.touches[0] : null; }}
+                     onTouchCancel={() => { swipe.current = null; }}
+                     onTouchEnd={finishSwipe}
                      src={current.src}
                      alt={current.alt}
                      decoding="async"
@@ -98,11 +113,16 @@ export default function Gallery() {
                      <button type="button" aria-label="Previous photo" onClick={() => step(-1)}>
                         ←
                      </button>
-                     <span aria-live="polite">
-                        {index + 1} / {photos.length} · {current.alt}
+                     <span aria-live="polite" className={styles.caption} data-expanded={caption}>
+                        <span>{index + 1} / {photos.length}</span>
+                        <span id="photo-description">{current.alt}</span>
                      </span>
                      <button type="button" aria-label="Next photo" onClick={() => step(1)}>
                         →
+                     </button>
+                     <button type="button" className={styles.info} aria-label="Photo caption"
+                        aria-controls="photo-description" aria-expanded={caption} onClick={() => setCaption(!caption)}>
+                        ⓘ
                      </button>
                   </figcaption>
                </figure>

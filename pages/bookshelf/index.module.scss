@@ -45,7 +45,8 @@ $serif: Georgia, 'Times New Roman', serif;
    h2 {
       font: 28px/1.25 $serif;
       letter-spacing: -0.65px;
-      margin: 42px 0 22px;
+      flex: 1;
+      scroll-margin-top: 24px;
       gap: 12px;
 
       span {
@@ -70,6 +71,35 @@ $serif: Georgia, 'Times New Roman', serif;
       padding: 0;
    }
 }
+
+.heading, .jumps {
+   display: flex;
+   align-items: center;
+   gap: clamp(12px, 4vw, 28px);
+   a {
+      color: $ink;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      text-underline-offset: 4px;
+      text-decoration-color: $muted;
+      &:hover { color: var(--link); }
+   }
+}
+.jumps {
+   margin-top: 10px;
+   scroll-margin-top: 84px;
+   flex-wrap: wrap;
+   row-gap: 0;
+   font-size: clamp(13px, 3.7vw, 15px);
+   span { margin-left: 5px; color: $muted; font-variant-numeric: tabular-nums; }
+}
+.heading {
+   margin: 36px 0 18px;
+   gap: 8px;
+   a { width: 40px; justify-content: center; text-decoration: none; font-size: 20px; }
+}
+section:first-child .heading { margin-top: 18px; }
 
 .tools,
 .search,
@@ -389,7 +419,6 @@ $serif: Georgia, 'Times New Roman', serif;
          width: 46px;
       }
       h2 {
-         margin: 32px 0 18px;
          font-size: 25px;
       }
 
@@ -419,6 +448,7 @@ $serif: Georgia, 'Times New Roman', serif;
       grid-area: auto;
       margin-top: 4px;
    }
+   .search input { font-size: 16px; }
    .search,
    .search input {
       flex: 1;

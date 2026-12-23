@@ -176,15 +176,16 @@ th button { text-transform: inherit; letter-spacing: inherit; color: var(--accen
 th button::after { content: ' ↕'; }
 th[aria-sort=descending] button::after { content: ' ↓'; }
 th[aria-sort=ascending] button::after { content: ' ↑'; }
-@media (min-width: 741px) {
-  th:first-child, td:first-child {
-    position: sticky;
-    left: 0;
-    background: var(--surface);
-    border-right: 1px solid var(--line);
-  }
-  th:first-child { z-index: 2; }
+th:first-child, td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
 }
+th:first-child { z-index: 2; }
+.jump-column { display: none; }
+.back-to-filters { display: inline-block; margin-top: 16px; font-size: 14px; }
+#controls { scroll-margin-top: 72px; }
 #notes { margin: 36px 0; scroll-margin: 20px; }
 #notes > summary { font: 28px Georgia, serif; letter-spacing: -.03em; }
 .history, .stat-card, .footnote { margin: 20px 0; padding: 20px; border-radius: 10px; background: var(--surface); }
@@ -207,6 +208,28 @@ footer a { color: var(--muted); font-size: 14px; text-decoration: none; }
   .hero .wrap { padding-block: 36px; background-size: 56% auto; }
   .hero p { width: 55%; }
   #controls { flex-wrap: wrap; gap: 10px; }
+  .jump-column { display: block; width: 100%; margin-bottom: 12px; }
+  .table-shell {
+    container-type: inline-size;
+    --object-width: clamp(106px, 32vw, 168px);
+  }
+  .col-obj { width: var(--object-width); }
+  /* Fit a whole comparison field alongside the pinned name. */
+  @supports (width: 1cqw) {
+    table { min-width: 0; }
+    th:not(:first-child) { width: min(300px, 100cqw - var(--object-width) - 2px); }
+  }
+  th, td { padding: 10px; }
+  td[data-object] > * { display: none; }
+  td[data-object]::before {
+    content: attr(data-object);
+    display: block;
+    position: sticky;
+    top: 76px;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
   .search { flex: 1 0 100%; }
   select, #sort-select { width: calc(50% - 5px); font-size: 13px; }
   .columns { display: none; }

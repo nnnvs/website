@@ -7,13 +7,12 @@ drawn separately in the browser.
 
 Need for Speed II SE displays a static [main menu image](https://www.youtube.com/watch?v=BPgiCaUkzu8)
 without sound or interactive game controls. The retro poster sources are
-[Super Mario Bros. 2](https://mario.fandom.com/wiki/Super_Mario_Bros._2) and
+[Super Mario Bros. 2](https://www.imdb.com/title/tt0204659/mediaviewer/rm1898200577/) and
 [Road Rash for Windows](https://cdn.mobygames.com/covers/20516434-road-rash-windows-front-cover.jpg).
 
-The following [Pexels clips](https://www.pexels.com/license/) were encoded as
+The [Pexels clip](https://www.pexels.com/license/) was encoded as
 H.264 with no audio track and fast-start metadata for inline playback.
 
-- [Rider at sunset](https://www.pexels.com/video/a-man-riding-a-horse-8625206/) — frontier.mp4
 - [Aurora borealis](https://www.pexels.com/video/time-lapse-video-of-aurora-borealis-852435/) — aurora.mp4, slowed and looped forward and backward for the sky layer
 
 The soundtrack and ambience videos play through a single YouTube embed.

@@ -13,9 +13,9 @@ export const config = {
 };
 
 const shelves = [
-   { title: 'Currently reading', books: reading, featured: true },
-   { title: 'Finished', books: finished },
-   { title: 'Did not finish', books: unfinished },
+   { id: 'reading', title: 'Currently reading', books: reading, featured: true },
+   { id: 'finished', title: 'Finished', books: finished },
+   { id: 'unfinished', title: 'Did not finish', books: unfinished },
 ];
 
 const discussion = {
@@ -120,7 +120,7 @@ function Bookshelf() {
                         type="search"
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
-                        placeholder="Search books or authors"
+                        placeholder="Search library"
                         aria-label="Search books or authors"
                      />
                   </label>
@@ -154,15 +154,27 @@ function Bookshelf() {
                </div>
             </div>
 
+            {results.length > 0 && (
+               <nav id="shelves" className={styles.jumps} aria-label="Bookshelves" tabIndex={-1}>
+                  {results.map(({ id, title, books, featured }) => (
+                     <a key={id} href={'#' + id}>
+                        {featured ? 'Reading' : title} <span>{books.length}</span>
+                     </a>
+                  ))}
+               </nav>
+            )}
             <span role="status" className="sr-only">
                {count} matching {count === 1 ? 'book' : 'books'}
             </span>
             <div>
-               {results.map(({ title, books, featured }) => (
+               {results.map(({ id, title, books, featured }) => (
                   <section key={title}>
-                     <h2>
-                        {title} <span>{books.length}</span>
-                     </h2>
+                     <div className={styles.heading}>
+                        <h2 id={id} tabIndex={-1}>
+                           {title} <span>{books.length}</span>
+                        </h2>
+                        {!featured && <a href="#shelves" aria-label="Back to shelves" title="Back to shelves">↑</a>}
+                     </div>
                      <ul className={list ? styles.list : featured ? styles.reading : styles.grid}>
                         {books.map((book) => (
                            <Book

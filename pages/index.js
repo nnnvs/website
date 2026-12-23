@@ -47,6 +47,10 @@ export default function Home() {
                <img className={styles.sky} src="/astronomy/sky.svg" alt="" />
                Astronomy
             </a>
+            <Link href="/games">
+               <img src={require('../data/worlds/red.webp?tile')} alt="" />
+               Games
+            </Link>
          </nav>
          <h2 className="section-title">Writing</h2>
          {writing.slice(0, 3).map((post) => (

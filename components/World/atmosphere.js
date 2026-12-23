@@ -1,5 +1,6 @@
 // Positions are relative to the artwork, including the part clipped by object-fit.
 const lighting = {
+   red: [[.676,.284,.17,'#ffae52'],[.611,.417,.035,'#ff9834']],
    smb2: [[.506,.196,.23,'#9fcbff'],[.16,.18,.31,'#ffc475']],
    roadrash: [[.437,.403,.064,'#ff2900'],[.487,.387,.064,'#ff2900'],[.828,.07,.23,'#ffad51']],
    hogwarts: [[.33,.60,.13,'#ff901c'],[.68,.60,.15,'#ffac3a'],[.5,.12,.15,'#aedfff']],
@@ -15,6 +16,7 @@ const lighting = {
 
 // Wind, vertical velocity and density for each kind of airborne material.
 const weather = {
+   red: [32,-7,100],
    smb2: [3,-5,60],
    mw2: [250,135,540], skyrim: [12,23,126], witcher3: [71,410,385],
    cs: [38,-6,96], clair: [-24,27,45], val: [23,31,40], vvvvvv: [0,56,80],
@@ -108,7 +110,7 @@ export function atmosphere(canvas, scene) {
       canvas.height = Math.round(height*ratio);
       c.scale(ratio,ratio);
       scale = Math.max(width/16,height/9);
-      left = (width-16*scale)/2;
+      left = (width-16*scale) * (scene === 'red' ? .63 : .5);
       top = (height-9*scale)/2;
       draw();
    });

@@ -59,6 +59,8 @@ function makeEntry(row, categories, level, size) {
   const summary = element('summary');
   const name = row.querySelector('.obj-name').textContent;
   const [title, ...description] = name.split(' — ');
+  // Only the table needs a short pinned label. Preserve the full cell in List.
+  row.cells[0].dataset.object = title;
   const object = element('span', '', 'object');
   object.append(element('strong', title));
   object.append(element('span', description.join(' — ') || row.querySelector('.obj-sub')?.textContent));
@@ -173,7 +175,29 @@ function sortRows() {
   }
 }
 
+// A column shortcut avoids repeated horizontal swipes on narrow screens.
+const jump = element('select', '', 'jump-column');
+jump.setAttribute('aria-label', 'Jump to column');
+jump.add(new Option('Jump to column…', ''));
+const headings = table.tHead.rows[0].cells;
+for (const cell of Array.from(headings).slice(1)) {
+  jump.add(new Option(cell.textContent.trim(), cell.cellIndex));
+}
+jump.addEventListener('change', () => {
+  if (!jump.value) return;
+  const shell = table.parentElement;
+  const column = headings[jump.value];
+  shell.scrollLeft += column.getBoundingClientRect().left - headings[0].getBoundingClientRect().right;
+  jump.value = '';
+  shell.focus({ preventScroll: true });
+});
+table.parentElement.before(jump);
+const back = element('a', '↑ Back to filters', 'back-to-filters');
+back.href = '#controls';
+table.parentElement.after(back);
+
 function setTableMode(enabled) {
+  jump.hidden = !enabled;
   results.hidden = enabled;
   table.parentElement.hidden = !enabled;
   listView.setAttribute('aria-pressed', !enabled);

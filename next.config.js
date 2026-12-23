@@ -45,6 +45,7 @@ const config = {
          oneOf: [
             ...(!dev
                ? [
+                    preview(/\.webp$/, 480, 75, /^\?tile$/),
                     preview(/\.jpg$/, 246, 79, /^\?compact$/),
                     preview(/[\\/]data[\\/]games[\\/]/, 450, 84),
                     preview(/[\\/]public[\\/]books[\\/]/, 430, 79),

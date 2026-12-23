@@ -78,10 +78,6 @@ body { background: var(--page-bg); }
    font-size: 14px;
    font-weight: 500;
 }
-.site-nav .site-actions a[aria-current] {
-   text-decoration: none;
-   box-shadow: 0 0 0 2px var(--page-bg), 0 0 0 3px var(--secondary);
-}
 .site-actions a::before {
    content: '';
    width: 20px;
@@ -103,9 +99,9 @@ body { background: var(--page-bg); }
 .site-nav .games-link { color: #254761; background: #e4f1fa; }
 .site-actions .games-link::before { background-image: url('/gamepad.svg'); }
 .site-nav .games-link:hover { background: #cde5f7; }
-.site-nav .astronomy-link { background: #192339; color: white; }
+.site-nav .astronomy-link { background: #e8edf9; color: #283e69; }
 .site-actions .astronomy-link::before { background-image: url('/astronomy/orbit.svg'); }
-.site-nav .astronomy-link:hover { background: #34476e; }
+.site-nav .astronomy-link:hover { background: #d6e0f6; }
 [data-theme="dark"] .site-nav .about-link { background: #472f2b; color: #ffcfbf; }
 [data-theme="dark"] .site-nav .about-link:hover { background: #613f37; }
 [data-theme="dark"] .site-nav .notes-link { background: #353051; color: #ded5ff; }
@@ -116,8 +112,29 @@ body { background: var(--page-bg); }
 [data-theme="dark"] .site-nav .bookshelf-link:hover { background: #554635; }
 [data-theme="dark"] .site-nav .games-link { background: #20394e; color: #c7e6ff; }
 [data-theme="dark"] .site-nav .games-link:hover { background: #304e68; }
-[data-theme="dark"] .site-nav .astronomy-link { background: #28395c; }
+[data-theme="dark"] .site-nav .astronomy-link { background: #28395c; color: #dbe5ff; }
 [data-theme="dark"] .site-nav .astronomy-link:hover { background: #384f7d; }
+
+.site-nav .site-actions a[aria-current] {
+   background: #192339;
+   color: white;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 4px;
+}
+[data-theme="dark"] .site-nav .site-actions a[aria-current] {
+   background: #e6edff;
+   color: #192339;
+}
+.site-actions .astronomy-link:not([aria-current])::before,
+[data-theme="dark"] .site-actions .astronomy-link[aria-current]::before {
+   filter: brightness(.4);
+}
+[data-theme="dark"] .site-actions .astronomy-link:not([aria-current])::before {
+   filter: none;
+}
+.site-actions a[aria-current]:not(.astronomy-link)::before {
+   filter: drop-shadow(0 0 1px #fff);
+}
 
 .theme-toggle {
    display: grid;

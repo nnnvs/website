@@ -51,6 +51,18 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
    );
 }
 
+const collections = html('index').match(/<nav [^>]*id="work"[^>]*>(.*?)<\/nav>/s);
+assert(collections, 'Missing homepage collections');
+for (const page of ['bookshelf', 'gallery', 'astronomy', 'games']) {
+   assert(collections[1].includes('href="/' + page + '"'), 'Missing homepage tile for ' + page);
+}
+
+const bookshelf = html('bookshelf');
+for (const id of ['reading', 'finished', 'unfinished']) {
+   assert(bookshelf.includes('href="#' + id + '"'), 'Missing book section link for ' + id);
+   assert(bookshelf.includes('<h2 id="' + id + '"'), 'Missing book section heading for ' + id);
+}
+
 const games = html('games');
 assert(!games.includes('<iframe') && !games.includes('youtube.com/iframe_api'), 'Soundtrack loaded before play');
 assert(games.includes('aria-haspopup="dialog"'), 'Missing game controls');

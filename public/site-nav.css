@@ -100,6 +100,9 @@ body { background: var(--page-bg); }
 .site-nav .bookshelf-link { color: #473a27; background: #f6f1e8; }
 .site-actions .bookshelf-link::before { background-image: url('/books/stack.svg'); }
 .site-nav .bookshelf-link:hover { background: #eee4d4; }
+.site-nav .games-link { color: #254761; background: #e4f1fa; }
+.site-actions .games-link::before { background-image: url('/gamepad.svg'); }
+.site-nav .games-link:hover { background: #cde5f7; }
 .site-nav .astronomy-link { background: #192339; color: white; }
 .site-actions .astronomy-link::before { background-image: url('/astronomy/orbit.svg'); }
 .site-nav .astronomy-link:hover { background: #34476e; }
@@ -111,6 +114,8 @@ body { background: var(--page-bg); }
 [data-theme="dark"] .site-nav .gallery-link:hover { background: #305447; }
 [data-theme="dark"] .site-nav .bookshelf-link { background: #403529; color: #ffdfb4; }
 [data-theme="dark"] .site-nav .bookshelf-link:hover { background: #554635; }
+[data-theme="dark"] .site-nav .games-link { background: #20394e; color: #c7e6ff; }
+[data-theme="dark"] .site-nav .games-link:hover { background: #304e68; }
 [data-theme="dark"] .site-nav .astronomy-link { background: #28395c; }
 [data-theme="dark"] .site-nav .astronomy-link:hover { background: #384f7d; }
 
@@ -135,7 +140,7 @@ body { background: var(--page-bg); }
 .theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
 [data-theme="dark"] .theme-toggle .sun { display: block; }
 
-@media (max-width: 910px) {
+@media (max-width: 1020px) {
    .site-nav { padding: 12px 20px; }
    .site-nav .site-name { font-size: 15px; }
    .site-nav .site-actions a { padding-inline: 10px; }
@@ -143,7 +148,7 @@ body { background: var(--page-bg); }
 }
 
 .menu-toggle { display: none; }
-@media (max-width: 800px) {
+@media (max-width: 910px) {
    .site-nav { position: relative; padding-block: 6px; gap: 6px; }
    .theme-toggle { width: 44px; height: 44px; }
    .site-nav .site-name { display: flex; align-items: center; min-height: 44px; }

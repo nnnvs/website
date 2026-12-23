@@ -1,0 +1,132 @@
+.games {
+   h1 img {
+      width: .9em;
+      vertical-align: -.02em;
+      margin-left: 4px;
+   }
+   > p { margin: 10px 0 28px; }
+   .source { color: var(--secondary); font-size: 13px; margin: 20px 0 0; }
+}
+
+.list {
+   display: grid;
+   grid-template-columns: 1.15fr 1fr;
+   column-gap: 6%;
+   padding: 0;
+   margin: 0;
+   list-style: none;
+   li { display: contents; }
+}
+
+.row {
+   display: grid;
+   grid-column: 1;
+   grid-template-columns: 24px 42px 1fr 34px;
+   gap: 16px;
+   align-items: center;
+   padding: 12px 10px;
+   border-radius: 12px;
+   color: var(--secondary);
+   text-decoration: none;
+   font-size: 14px;
+   line-height: 1.45;
+   strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+   }
+   img {
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: 0 2px 5px #14202f24;
+   }
+   &:hover, &:focus-visible, &[aria-current] {
+      color: var(--link);
+      background: var(--panel, #edf6fc);
+      .icon { background: var(--link); color: var(--page-bg); }
+   }
+}
+.rank {
+   font-variant-numeric: tabular-nums;
+   text-align: center;
+   font-size: 13px;
+}
+.icon, .poster span {
+   display: grid;
+   place-items: center;
+   border-radius: 50%;
+   svg { width: 55%; }
+}
+.icon {
+   width: 34px;
+   height: 34px;
+   box-shadow: inset 0 0 0 1px var(--rule);
+   color: var(--link);
+}
+.player {
+   grid-column: 2;
+   grid-row: 1 / span var(--count);
+   position: sticky;
+   top: 24px;
+   align-self: start;
+   min-width: 0;
+   margin: 12px 0;
+   border-radius: 16px;
+   overflow: hidden;
+   background: var(--panel, #f4f6f9);
+   scroll-margin: 12px;
+   iframe, .poster {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 200px;
+      border: 0;
+      background: #101723;
+   }
+}
+.poster {
+   position: relative;
+   img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+   }
+   span {
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      background: white;
+      color: #192339;
+      width: 48px;
+      height: 48px;
+   }
+   &:hover span { background: #e4f1fa; }
+   &:focus-visible { outline-offset: -4px; }
+}
+.caption {
+   padding: 20px 24px;
+   p { margin: 4px 0 0; font-size: 15px; color: var(--secondary); }
+   a { display: inline-block; margin-top: 14px; font-size: 14px; }
+}
+
+@media (max-width: 780px) {
+   .list, .list li { display: block; }
+   .player {
+      position: static;
+      margin: 8px 0 20px;
+      &[data-active='false'] { display: none; }
+   }
+   .caption {
+      padding: 12px 16px;
+      h2, p { display: none; }
+      a { margin: 0; }
+   }
+   .row {
+      gap: 10px;
+      padding: 10px 4px;
+      strong { font-size: 16px; }
+   }
+}

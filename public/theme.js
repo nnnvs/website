@@ -52,7 +52,7 @@
          // Keep the session usable even when the preference cannot be saved.
       }
    });
-   const mobile = window.matchMedia('(max-width: 800px)');
+   const mobile = window.matchMedia('(max-width: 910px)');
    if (mobile.addEventListener) mobile.addEventListener('change', closeMenu);
    root.classList.add('has-menu');
 })();

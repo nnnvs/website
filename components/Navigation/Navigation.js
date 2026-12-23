@@ -32,6 +32,9 @@ const Navigation = () => {
             <Link className="bookshelf-link" href="/bookshelf" aria-current={current('bookshelf')}>
                Bookshelf
             </Link>
+            <Link className="games-link" href="/games" aria-current={current('games')}>
+               Games
+            </Link>
             <a className="astronomy-link" href="/astronomy">
                Astronomy
             </a>

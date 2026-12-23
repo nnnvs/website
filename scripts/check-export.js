@@ -46,5 +46,9 @@ for (const name of fs.readdirSync(out, { recursive: true })) {
    );
 }
 
+const games = html('games');
+assert(!games.includes('<iframe'), 'Soundtrack loaded before play');
+assert(games.includes('youtube.com/watch?v='), 'Missing soundtrack links');
+
 assert(!html('notes/computer-vision-fundamentals').includes('<iframe'), 'Video loaded before play');
 assert(fs.existsSync(path.join(out, '_headers')), 'Missing static cache rules');

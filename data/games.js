@@ -53,6 +53,21 @@ const games = [
       views: 309938,
    },
    {
+      title: 'Portal',
+      article: 'Portal (video game)',
+      track: 'Still Alive',
+      cover: require('./games/portal.jpg'),
+      video: 'Y6ljFaKRTrI',
+      views: 287318,
+   },
+   {
+      title: 'Portal 2',
+      track: 'Want You Gone',
+      cover: require('./games/portal2.jpg'),
+      video: 'dVVZaZ8yO6o',
+      views: 231156,
+   },
+   {
       title: 'Rocket League',
       track: 'Rocket League Theme',
       cover: require('./games/rocket.jpg'),

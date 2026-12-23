@@ -4,10 +4,20 @@ import games from '../../data/games';
 import styles from './index.module.scss';
 
 const watch = game => 'https://www.youtube.com/watch?v=' + game.video;
-const ranking =
+const pageviews =
    'https://pageviews.wmcloud.org/?project=en.wikipedia.org&platform=all-access&agent=user' +
-   '&start=2025-12-01&end=2026-11-30&pages=' +
-   games.map(game => encodeURIComponent(game.article || game.title)).join('|');
+   '&start=2025-12-01&end=2026-11-30&pages=';
+
+// Pageviews Analysis accepts up to ten articles per comparison.
+const groupSize = Math.ceil(games.length / Math.ceil(games.length / 10));
+const sources = [];
+for (let start = 0; start < games.length; start += groupSize) {
+   const group = games.slice(start, start + groupSize);
+   sources.push({
+      range: `${start + 1}–${start + group.length}`,
+      url: pageviews + group.map(game => encodeURIComponent(game.article || game.title)).join('|'),
+   });
+}
 
 function PlayIcon({ stop }) {
    return (
@@ -92,7 +102,10 @@ export default function Games() {
             })}
          </ol>
          <p className={styles.source}>
-            Ranked by <a href={ranking}>English Wikipedia pageviews</a> · Dec 2025 – Nov 2026
+            Ranked by English Wikipedia pageviews · Dec 2025 – Nov 2026
+            {sources.map(({ range, url }) => (
+               <span key={range}> · <a href={url}>Ranks {range}</a></span>
+            ))}
          </p>
       </div>
    );

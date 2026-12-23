@@ -21,7 +21,9 @@ function wing(c, side, phase, beat, bank) {
    c.fill();
 }
 
-export function drawDragon(c, time, width, height) {
+export function drawDragon(c, elapsed, width, height) {
+   // Slow the entire flight, including the wingbeats, independently of the snow.
+   const time = elapsed * .6;
    // Alternate crossings with a short interval out of sight beyond the trees.
    const flight = (time + 6) / 21;
    const direction = Math.floor(flight) % 2 ? -1 : 1;
@@ -33,7 +35,7 @@ export function drawDragon(c, time, width, height) {
    const bank = 17 + 6 * sin(time * .62);
    const rise = .075 * sin(PI * u);
    const y = height * (.302 - rise) + 3 * beat * sin(phase);
-   const size = Math.min(width * .18, height * .15) / 150;
+   const size = Math.min(width * .108, height * .09) / 150;
    const tail = sin(time * 2.1) * 5;
    c.save();
    c.translate(x * width, y);

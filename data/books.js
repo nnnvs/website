@@ -205,6 +205,7 @@ export const finished = [
       cover: 'around-the-world-in-eighty-days',
       alias: 'Around the World in 80 Days',
    },
+   { title: 'Oliver Twist', author: 'Charles Dickens', cover: 'oliver-twist' },
    { title: 'Lord of the Flies', author: 'William Golding', cover: 'lord-of-the-flies' },
    {
       title: 'Charlie and the Chocolate Factory',

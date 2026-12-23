@@ -71,6 +71,7 @@ $serif: Georgia, 'Times New Roman', serif;
    }
 }
 
+.header,
 .tools,
 .search,
 .views {
@@ -79,42 +80,11 @@ $serif: Georgia, 'Times New Roman', serif;
 }
 
 .header {
-   display: grid;
-   grid-template-columns: 1fr auto;
-   align-items: center;
-   gap: 16px 24px;
-}
-
-.intro {
-   grid-column: 1 / -1;
-   max-width: 72ch;
-
-   p {
-      margin: 0;
-      line-height: 1.55;
-   }
-
-   p:first-child {
-      font: 19px/1.5 $serif;
-      text-wrap: pretty;
-   }
-
-   p:last-child {
-      margin-top: 8px;
-      color: $muted;
-      font-size: 14px;
-   }
-
-   a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      &:hover { color: $ink; }
-   }
+   justify-content: space-between;
+   gap: 24px;
 }
 
 .tools {
-   grid-area: 1 / 2;
    gap: 14px;
    color: $muted;
 
@@ -410,14 +380,8 @@ $serif: Georgia, 'Times New Roman', serif;
       }
    }
    .header {
-      grid-template-columns: minmax(0, 1fr);
-   }
-   .intro p:first-child {
-      font-size: 17px;
-   }
-   .tools {
-      grid-area: auto;
-      margin-top: 4px;
+      flex-direction: column;
+      align-items: stretch;
    }
    .search,
    .search input {

@@ -21,6 +21,10 @@ and the [Far Cry 4 poster and screenshot](https://store.steampowered.com/app/298
 Assassin’s Creed II plays Jesper Kyd’s soundtrack from Ubisoft Music, starting with
 [Ezio’s Family](https://www.youtube.com/watch?v=FSVHx23ByhM). Far Cry 4 uses one silent view of Kyrat.
 
+Cuphead pairs the [Steam poster](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/268910/library_600x900_2x.jpg)
+with a [carnival screenshot](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/ss_615455299355eaf552c638c7ea5b24a8b46e02dd.1920x1080.jpg)
+and [Kristofer Maddigan’s original soundtrack](https://www.youtube.com/playlist?list=OLAK5uy_kQEA6u7fhi0TwxhUI-uJlq4sceB9NZzB8).
+
 Assassin’s Creed II moves from Florence through Tuscany to Venice. Batman: Arkham City
 is silent and visits a snowy skyline, a theater, a chapel, a steel mill and a waterfront.
 Both sequences use original illustrations. The [Arkham City poster](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/200260/library_600x900_2x.jpg)

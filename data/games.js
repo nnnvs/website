@@ -161,6 +161,15 @@ const games = [
       still: true,
    },
    {
+      title: 'Cuphead',
+      accent: '#ffda60',
+      slug: 'cuphead',
+      scene: 'cuphead',
+      cover: require('./games/cuphead.jpg'),
+      still: true,
+      soundtrack: () => import('./soundtracks/cuphead'),
+   },
+   {
       title: 'Pokémon FireRed',
       slug: 'pokemon-firered',
       scene: 'firered',

@@ -256,6 +256,14 @@
       mask-image: linear-gradient(black 20%, transparent 95%);
    }
    &[data-scene="witcher3"] img { object-position: 45% center; }
+   &[data-scene="cuphead"] {
+      background: radial-gradient(ellipse, #75332c, #100e18 75%);
+      img {
+         object-fit: contain;
+         object-position: center top;
+         @media (orientation: portrait) { object-position: center; }
+      }
+   }
    &[data-scene="ntsd"] { --glow: #674221; }
    &[data-scene="cricket07"] { --glow: #325b3a; }
    &[data-scene="fifa05"] { --glow: #334966; }

@@ -363,4 +363,5 @@ export const unfinished = [
       cover: 'chess-workbook',
       alias: 'Everyone’s First Chess Handbook',
    },
+   { title: 'Open', author: 'Andre Agassi', cover: 'open-agassi', alias: 'An Autobiography' },
 ];

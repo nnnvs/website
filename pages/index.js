@@ -23,9 +23,8 @@ export default function Home() {
             <div>
                <h1>Hi, I’m Nikhil.</h1>
                <p>
-                  I’m a <Link href="/about">machine learning engineer</Link> in New York. I spend my
-                  free time searching telescope archives for distant worlds and taking photographs
-                  closer to home.
+                  I’m a <Link href="/about">machine learning engineer</Link> in New York. Outside
+                  work, I like taking photos and comparing telescope images to see what’s moved.
                </p>
                <Socials />
             </div>

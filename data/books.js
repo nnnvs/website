@@ -48,12 +48,6 @@ export const finished = [
    { title: 'The Three-Body Problem', author: 'Cixin Liu', cover: 'three-body-problem' },
    { title: 'The Dark Forest', author: 'Cixin Liu', cover: 'dark-forest' },
    { title: 'Death’s End', author: 'Cixin Liu', cover: 'deaths-end' },
-   {
-      title: 'A Game of Thrones',
-      author: 'George R. R. Martin',
-      cover: 'a-game-of-thrones',
-      alias: 'GOT A Song of Ice and Fire',
-   },
    { title: 'Looking for Alaska', author: 'John Green', cover: 'looking-for-alaska' },
    { title: 'The Fault in Our Stars', author: 'John Green', cover: 'fault-in-our-stars' },
    { title: 'Norwegian Wood', author: 'Haruki Murakami', cover: 'norwegian-wood' },
@@ -414,4 +408,10 @@ export const unfinished = [
       alias: 'xkcd Serious Scientific Answers to Absurd Hypothetical Questions',
    },
    { title: 'The Namesake', author: 'Jhumpa Lahiri', cover: 'the-namesake' },
+   {
+      title: 'A Game of Thrones',
+      author: 'George R. R. Martin',
+      cover: 'a-game-of-thrones',
+      alias: 'GOT A Song of Ice and Fire',
+   },
 ];

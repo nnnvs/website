@@ -36,13 +36,6 @@ export const finished = [
    { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
    { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    { title: 'Normal People', author: 'Sally Rooney', cover: 'normal-people' },
-   { title: 'The Catcher in the Rye', author: 'J. D. Salinger', cover: 'catcher-in-the-rye' },
-   {
-      title: 'The Old Man and the Sea',
-      author: 'Ernest Hemingway',
-      cover: 'old-man-and-the-sea',
-      alias: 'The Old Man & the Sea',
-   },
    { title: 'Zero to One', author: 'Peter Thiel with Blake Masters', cover: 'zero-to-one' },
    { title: 'Sapiens', author: 'Yuval Noah Harari', cover: 'sapiens' },
    { title: 'Outliers', author: 'Malcolm Gladwell', cover: 'outliers', alias: 'The Story of Success' },
@@ -239,6 +232,13 @@ export const finished = [
    },
    { title: 'Oliver Twist', author: 'Charles Dickens', cover: 'oliver-twist' },
    { title: 'Lord of the Flies', author: 'William Golding', cover: 'lord-of-the-flies' },
+   { title: 'The Catcher in the Rye', author: 'J. D. Salinger', cover: 'catcher-in-the-rye' },
+   {
+      title: 'The Old Man and the Sea',
+      author: 'Ernest Hemingway',
+      cover: 'old-man-and-the-sea',
+      alias: 'The Old Man & the Sea',
+   },
    {
       title: 'Charlie and the Chocolate Factory',
       author: 'Roald Dahl',

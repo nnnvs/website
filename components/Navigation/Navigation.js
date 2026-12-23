@@ -11,15 +11,21 @@ const Navigation = () => {
          <Link href="/" aria-current={current('')} className="site-name">
             Nikhil Vinay Sharma
          </Link>
-         <div className="site-actions site-info">
+         <button
+            type="button"
+            className="menu-toggle"
+            aria-controls="site-links"
+            aria-expanded="false"
+         >
+            Menu
+         </button>
+         <div className="site-actions" id="site-links">
             <Link className="about-link" href="/about" aria-current={current('about')}>
                About
             </Link>
             <Link className="notes-link" href="/notes" aria-current={current('notes')}>
                Notes
             </Link>
-         </div>
-         <div className="site-actions site-collections">
             <Link className="gallery-link" href="/gallery" aria-current={current('gallery')}>
                Gallery
             </Link>

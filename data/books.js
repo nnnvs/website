@@ -364,4 +364,16 @@ export const unfinished = [
       alias: 'Everyone’s First Chess Handbook',
    },
    { title: 'Open', author: 'Andre Agassi', cover: 'open-agassi', alias: 'An Autobiography' },
+   {
+      title: 'How the Internet Happened',
+      author: 'Brian McCullough',
+      cover: 'how-the-internet-happened',
+      alias: 'From Netscape to the iPhone',
+   },
+   {
+      title: 'What If?',
+      author: 'Randall Munroe',
+      cover: 'what-if',
+      alias: 'xkcd Serious Scientific Answers to Absurd Hypothetical Questions',
+   },
 ];

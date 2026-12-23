@@ -240,8 +240,11 @@
       mask-image: linear-gradient(black 20%, transparent 95%);
    }
    &[data-scene="witcher3"] img { object-position: 45% center; }
-   &[data-scene="ntsd"] {
-      background: radial-gradient(ellipse, #674221, #101827 75%);
+   &[data-scene="ntsd"] { --glow: #674221; }
+   &[data-scene="cricket07"] { --glow: #325b3a; }
+   &[data-scene="fifa05"] { --glow: #334966; }
+   &[data-scene="ntsd"], &[data-scene="cricket07"], &[data-scene="fifa05"] {
+      background: radial-gradient(ellipse, var(--glow), #101827 75%);
       img {
          top: calc(var(--top) + 58px);
          height: calc(100% - var(--top) - var(--bottom) - 272px);
@@ -326,7 +329,7 @@
          top: 62px;
          bottom: 260px;
       }
-      &[data-scene="ntsd"] {
+      &[data-scene="ntsd"], &[data-scene="cricket07"], &[data-scene="fifa05"] {
          bottom: 290px;
          mask-image: linear-gradient(black 91%, transparent);
          img { height: calc(100% - var(--top) - 68px); }

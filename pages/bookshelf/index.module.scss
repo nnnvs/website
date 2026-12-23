@@ -272,7 +272,7 @@ section:first-child .heading { margin-top: 18px; }
 }
 
 .page .reading {
-   grid-template-columns: repeat(4, minmax(0, 1fr));
+   grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
    gap: 24px;
    padding: 28px 32px;
    background: var(--warm-panel, #f7f5ef);
@@ -280,6 +280,7 @@ section:first-child .heading { margin-top: 18px; }
 
    .cover {
       width: 36%;
+      max-width: 108px;
       aspect-ratio: 2 / 3;
    }
 

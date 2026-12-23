@@ -11,7 +11,6 @@ export const reading = [
       cover: 'astrophysics',
    },
    { title: 'Red Rising', author: 'Pierce Brown', cover: 'red-rising' },
-   { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn' },
 ];
 
 export const finished = [
@@ -34,6 +33,7 @@ export const finished = [
    { title: 'Jaya', author: 'Devdutt Pattanaik', cover: 'jaya' },
    { title: 'Flowers for Algernon', author: 'Daniel Keyes', cover: 'flowers-for-algernon' },
    { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu', row: 3 },
+   { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn', row: 3 },
    { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
    { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    { title: 'Normal People', author: 'Sally Rooney', cover: 'normal-people' },

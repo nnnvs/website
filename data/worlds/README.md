@@ -26,7 +26,7 @@ is from the Windows edition.
 
 Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
 with the silent [Snorlax encounter from Nintendo’s FireRed gallery](https://www.nintendo.com/us/store/products/english-pokemon-firered-version-switch/).
-The VALORANT poster comes from [Riot Games on Xbox](https://www.xbox.com/en-us/games/store/p/9N1NLJK9SKRN).
+VALORANT uses a supplied poster featuring Jett and Phoenix.
 Naruto: The Setting Dawn uses a supplied Naruto Shippuden poster,
 a [Stage 1-1 gameplay screenshot](https://cartfasr902.weebly.com/uploads/1/2/6/3/126392228/406265636.jpg)
 and a playlist of recordings and arrangements of themes from the anime.

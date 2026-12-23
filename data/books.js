@@ -459,4 +459,9 @@ export const unfinished = [
       cover: '12-rules-for-life',
       alias: 'An Antidote to Chaos Twelve Rules for Life',
    },
+   {
+      title: 'Man’s Search for Meaning',
+      author: 'Viktor E. Frankl',
+      cover: 'mans-search-for-meaning',
+   },
 ];

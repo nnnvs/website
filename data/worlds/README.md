@@ -23,8 +23,8 @@ Assassin’s Creed II plays Jesper Kyd’s soundtrack from Ubisoft Music, starti
 
 Assassin’s Creed II moves from Florence through Tuscany to Venice. Batman: Arkham City
 is silent and visits a snowy skyline, a theater, a chapel, a steel mill and a waterfront.
-Both sequences use original illustrations. The Arkham City poster prompt is also in
-`prompts.json` under `arkham-poster`.
+Both sequences use original illustrations. The [Arkham City poster](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/200260/library_600x900_2x.jpg)
+comes from the [Game of the Year Edition on Steam](https://store.steampowered.com/app/200260/).
 
 Blur uses the muted MP4 version of [Bboneboy65’s racing GIF](https://tenor.com/view/blur-racing-game-racing-game-missile-gif-1903843292385171991)
 and a still from the same clip for reduced motion. The [poster comes from IGDB](https://www.igdb.com/games/blur).

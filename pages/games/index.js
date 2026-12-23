@@ -266,7 +266,7 @@ export default function Games() {
                   title={game.title} onClick={() => setSelected(game)}>
                   <img className={posterStyles[game.scene]}
                      src={game.cover} loading={i < 4 ? 'eager' : 'lazy'} alt={game.title} width="300" height="450" />
-                  {game.posterTitle && <span className={styles.posterTitle} aria-hidden="true">{game.posterTitle}</span>}
+                  {game.scene === 'ntsd' && <span className={styles.ntsdTitle} aria-hidden="true" />}
                </button>
             ))}
          </div>

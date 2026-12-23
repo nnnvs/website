@@ -24,6 +24,13 @@ const games = [
       views: 635437,
    },
    {
+      title: 'The Witcher 3: Wild Hunt',
+      track: 'Geralt of Rivia',
+      cover: require('./games/witcher3.jpg'),
+      video: 'H1XRvZGJAMk',
+      views: 590188,
+   },
+   {
       title: 'Hogwarts Legacy',
       track: 'Overture to the Unwritten',
       cover: require('./games/hogwarts.jpg'),

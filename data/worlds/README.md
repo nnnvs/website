@@ -21,8 +21,7 @@ and a still from the same clip for reduced motion. The [poster comes from IGDB](
 
 Need for Speed II SE displays a static [main menu image](https://www.youtube.com/watch?v=BPgiCaUkzu8)
 without sound or interactive game controls. The Mario poster is a supplied
-image of Super Mario Bros. World 1-1. The [Road Rash poster](https://cdn.mobygames.com/covers/20516434-road-rash-windows-front-cover.jpg)
-is from the Windows edition.
+image of Super Mario Bros. World 1-1. Road Rash uses the supplied poster of two riders.
 
 Pokémon FireRed pairs the [Game Boy Advance box art](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/blob/master/Named_Boxarts/Pokemon%20-%20FireRed%20Version%20%28USA%2C%20Europe%29.png)
 with the silent [Snorlax encounter from Nintendo’s FireRed gallery](https://www.nintendo.com/us/store/products/english-pokemon-firered-version-switch/).

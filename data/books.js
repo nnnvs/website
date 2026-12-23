@@ -350,6 +350,7 @@ export const finished = [
       alias: 'The Adventures of Tintin',
    },
    { title: 'Chandra Shekhar Azad', author: 'Amar Chitra Katha', cover: 'chandra-shekhar-azad' },
+   { title: 'Bhagat Singh', author: 'Amar Chitra Katha', cover: 'bhagat-singh' },
    {
       title: 'Phantom of the Auditorium',
       author: 'R. L. Stine',

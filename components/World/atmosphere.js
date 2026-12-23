@@ -7,6 +7,7 @@ const lighting = {
    roadrash: [[.437,.403,.064,'#ff2900'],[.487,.387,.064,'#ff2900'],[.828,.07,.23,'#ffad51']],
    hogwarts: [[.33,.60,.13,'#ff901c'],[.68,.60,.15,'#ffac3a'],[.5,.12,.15,'#aedfff']],
    clair: [[.421,.105,.15,'#ffb472']],
+   'clair-camp': [[.502,.66,.135,'#ff801e']],
    mw2: [[.19,.22,.09,'#ffdbb5'],[.924,.26,.015,'#ff4800']],
    portal: [[.35,.436,.19,'#03ccff'],[.647,.436,.19,'#ff720c']],
    portal2: [[.27,.04,.35,'#ffdc8a']],
@@ -22,13 +23,24 @@ const weather = {
    mw2: [250,135,540], skyrim: [12,23,126], witcher3: [13,-4,48],
    cs: [38,-6,96], clair: [-24,27,45], val: [23,31,40], vvvvvv: [0,56,80],
    portal2: [4,15,110], hogwarts: [-4,-9,78], rocket: [29,-5,72],
+   'skyrim-high': [12,23,120], 'skyrim-blackreach': [6,-5,42],
+   'red-colter': [46,42,180], 'hogwarts-hogsmeade': [9,23,119],
+   'halo-control': [14,24,95], 'val-icebox': [28,21,100],
+   'clair-lumiere': [-19,24,40], 'clair-meadows': [-16,15,46],
+   'clair-waters': [5,-15,54], 'mw2-rust': [45,-2,57],
 };
+
+export function hasAtmosphere(scene) {
+   return Boolean(lighting[scene] || weather[scene]);
+}
 
 const { sin, cos, PI } = Math;
 const wrap = (x, size) => ((x%size)+size)%size;
 export function atmosphere(canvas, scene) {
    const c = canvas.getContext('2d');
    const [wind, fall, count] = weather[scene] || [0,0,0];
+   const petal = ['clair','clair-meadows','clair-lumiere','val'].includes(scene);
+   const snow = ['skyrim','skyrim-high','red-colter','hogwarts-hogsmeade','halo-control','val-icebox'].includes(scene);
    const motes = Array.from({ length: count }, () => ({
       x: Math.random(), y: Math.random(), phase: Math.random()*PI*2,
       depth: .28 + Math.random()**3 * 1.6,
@@ -66,7 +78,6 @@ export function atmosphere(canvas, scene) {
    }
 
    function particles() {
-      const petal = scene === 'clair' || scene === 'val';
       const pixel = scene === 'vvvvvv';
       const flurry = scene === 'mw2';
       for (const {x,y,phase,depth} of motes) {
@@ -87,7 +98,7 @@ export function atmosphere(canvas, scene) {
             c.fillStyle = x<.5 ? '#ff77ea' : '#57ffff';
             c.fillRect(Math.round(px/3)*3,Math.round(py/3)*3,3,depth>1 ? 9 : 3);
          } else {
-            c.fillStyle = petal ? (phase>3 ? '#ffb5b9' : '#ffe0b8') : scene==='skyrim' ? '#eaffff' : '#fff3be';
+            c.fillStyle = petal ? (phase>3 ? '#ffb5b9' : '#ffe0b8') : snow ? '#eaffff' : '#fff3be';
             c.beginPath();
             c.ellipse(px,py,depth*(petal ? 5 : 1.45),depth*(petal ? .35+2*Math.abs(cos(a)) : 1.45),a,0,2*PI);
             c.fill();

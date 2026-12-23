@@ -67,5 +67,14 @@ const games = html('games');
 assert(!games.includes('<iframe') && !games.includes('youtube.com/iframe_api'), 'Soundtrack loaded before play');
 assert(games.includes('aria-haspopup="dialog"'), 'Missing game controls');
 
+// The HTML alone can't tell us whether the player leaked into the initial JS.
+const initialScripts = [...games.matchAll(/<script\b[^>]* src="(\/_next\/[^"]+\.js)"/g)]
+   .map(([, url]) => fs.readFileSync(path.join(out, url), 'utf8'));
+assert(initialScripts.length, 'No scripts found for the game grid');
+const initialGames = [games, ...initialScripts].join('\n');
+assert(!initialGames.includes('youtube-nocookie.com/embed/'), 'Game player loaded before selection');
+assert(!initialGames.includes('Far Horizons'), 'Skyrim soundtrack loaded before selection');
+assert(!initialGames.includes('skyrim-whiterun'), 'Scene rotation loaded before selection');
+
 assert(!html('notes/computer-vision-fundamentals').includes('<iframe'), 'Video loaded before play');
 assert(fs.existsSync(path.join(out, '_headers')), 'Missing static cache rules');

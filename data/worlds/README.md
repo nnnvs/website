@@ -1,6 +1,10 @@
 # Game environments
 
-The poster grid loads independently. Each scene opens with local artwork. Forty-three
+The poster grid in `data/games.js` loads independently. Selecting a poster loads
+the shared game dialog and its styles in parallel with that game's playlist
+from `data/soundtracks/`. Silent games omit the soundtrack import.
+
+Each scene opens with local artwork. Forty-three
 original backgrounds were produced with the built-in image generator using
 [these prompts](prompts.json), then converted to WebP. Lighting and weather are
 drawn separately in the browser.

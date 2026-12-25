@@ -2,6 +2,14 @@
 
 Use Node 22 and npm. Run `npm ci` and `npm run dev` to start the local site.
 
+## Kindle progress
+
+To refresh on request, sync Amazon Kindle on the Mac, then run `npm run kindle:sync` with Node 22.13 or newer.
+The script reads the app’s local library in read-only mode. It matches only Currently reading titles
+and skips ambiguous editions or missing positions. Percentages estimate the current position in the book.
+Review `data/reading-progress.json` before publishing. It contains only public cover slugs and percentages.
+Refresh the file when changing the reading list. Site builds never access Kindle.
+
 ## Production preview
 
 Run these commands in a clean checkout. Export replaces the contents of `out/`, which still contains tracked files from an older deployment.

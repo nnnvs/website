@@ -3,6 +3,7 @@ import { NextSeo } from 'next-seo';
 import Discussion from '../../components/Discussion';
 import Container from '../../components/Container/Container';
 import { reading, finished, unfinished } from '../../data/books';
+import progress from '../../data/reading-progress.json';
 import styles from './index.module.scss';
 
 export const config = {
@@ -39,7 +40,7 @@ function matches(book, terms) {
    return terms.every((term) => text.includes(term));
 }
 
-function Book({ book, onOpen, eager, compact }) {
+function Book({ book, onOpen, eager, compact, percent }) {
    const small = require(`../../public/books/${book.cover}.jpg?compact`);
    const large = compact ? null : require(`../../public/books/${book.cover}.jpg`);
    return (
@@ -62,6 +63,13 @@ function Book({ book, onOpen, eager, compact }) {
             <span>
                <span className={styles.title}>{book.title}</span>
                <span className={styles.author}>{book.author}</span>
+               {Number.isFinite(percent) && (
+                  <span className={styles.progress} title="Last synced Kindle position">
+                     <span aria-hidden="true"><span style={{ width: percent + '%' }} /></span>
+                     <span className="sr-only">Kindle position </span>
+                     {percent}%
+                  </span>
+               )}
                {book.recommended && <span className={styles.recommended}>★ Recommended</span>}
             </span>
          </button>
@@ -182,6 +190,7 @@ function Bookshelf() {
                               book={book}
                               compact={list || featured}
                               eager={featured}
+                              percent={featured ? progress[book.cover] : undefined}
                               onOpen={openCover}
                            />
                         ))}

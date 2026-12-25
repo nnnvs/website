@@ -7,7 +7,8 @@
       "build": "node --openssl-legacy-provider node_modules/next/dist/bin/next build",
       "start": "next start",
       "export": "next export",
-      "check:export": "node scripts/check-export.js"
+      "check:export": "node scripts/check-export.js",
+      "kindle:sync": "node scripts/sync-kindle.js"
    },
    "dependencies": {
       "classnames": "^2.2.6",

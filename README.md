@@ -4,11 +4,14 @@ Use Node 22 and npm. Run `npm ci` and `npm run dev` to start the local site.
 
 ## Kindle progress
 
-To refresh on request, sync Amazon Kindle on the Mac, then run `npm run kindle:sync` with Node 22.13 or newer.
-The script reads the app’s local library in read-only mode. It matches only Currently reading titles
-and skips ambiguous editions or missing positions. Percentages estimate the current position in the book.
-Review `data/reading-progress.json` before publishing. It contains only public cover slugs and percentages.
-Refresh the file when changing the reading list. Site builds never access Kindle.
+The daily Codex task **Sync Kindle progress** reads the Mac Kindle app’s local library in read-only mode.
+It works in a separate checkout and publishes only changes to `data/reading-progress.json`.
+Only Currently reading cover slugs and rounded percentages appear in the snapshot.
+Missing or ambiguous positions retain the last known percentage while the book stays on the shelf.
+
+For a manual refresh, sync Kindle on the Mac and run `npm run kindle:sync` with Node 22.13 or newer.
+Review the JSON before publishing. Phone progress appears once Kindle syncs it to the Mac.
+Site builds never access Kindle.
 
 ## Production preview
 

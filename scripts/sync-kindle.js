@@ -1,13 +1,17 @@
-// Run manually on the Mac with Kindle installed. The website only uses the JSON snapshot.
-const { writeFileSync } = require('node:fs');
+// Run on the Mac with Kindle installed. The website only uses the JSON snapshot.
+const { readFileSync, writeFileSync } = require('node:fs');
 const { homedir } = require('node:os');
 const { join } = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const { reading } = require('../data/books');
 
+const snapshot = join(__dirname, '../data/reading-progress.json');
+const original = readFileSync(snapshot, 'utf8');
+const previous = JSON.parse(original);
 const path = join(homedir(), 'Library/Containers/com.amazon.Lassen/Data/Library/Protected/BookData.sqlite');
 const db = new DatabaseSync(path, { readOnly: true });
 const progress = {};
+let matched = 0;
 try {
    // Some personal documents append the author in parentheses. Skip ambiguous editions.
    const positions = db.prepare(`
@@ -16,6 +20,9 @@ try {
          OR instr(lower(ZDISPLAYTITLE), lower(:title) || ' (') = 1
    `);
    for (const { title, cover } of reading) {
+      // An incomplete sync should not clear a published marker or restore a book off the shelf.
+      const last = previous[cover];
+      if (Number.isInteger(last) && last >= 0 && last <= 100) progress[cover] = last;
       const matches = positions.all({ title });
       if (matches.length !== 1) {
          console.warn(`Skipping ${title} (${matches.length} matches)`);
@@ -27,13 +34,19 @@ try {
          continue;
       }
       progress[cover] = Math.round(100 * position / total);
+      matched++;
    }
 } finally {
    db.close();
 }
 
-if (reading.length && !Object.keys(progress).length) {
+if (reading.length && !matched) {
    throw new Error('No usable Kindle positions. Sync the Mac app and retry. Snapshot unchanged.');
 }
-writeFileSync(join(__dirname, '../data/reading-progress.json'), JSON.stringify(progress, null, 3) + '\n');
-console.log(progress);
+const next = JSON.stringify(progress, null, 3) + '\n';
+if (next !== original) {
+   writeFileSync(snapshot, next);
+   console.log('Updated Kindle progress', progress);
+} else {
+   console.log('Kindle progress unchanged.');
+}

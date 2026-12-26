@@ -5,15 +5,15 @@ export const reading = [
       author: 'Héctor García and Francesc Miralles',
       cover: 'ikigai',
    },
+   { title: 'Red Rising', author: 'Pierce Brown', cover: 'red-rising' },
+];
+
+export const finished = [
    {
       title: 'Astrophysics for People in a Hurry',
       author: 'Neil deGrasse Tyson',
       cover: 'astrophysics',
    },
-   { title: 'Red Rising', author: 'Pierce Brown', cover: 'red-rising' },
-];
-
-export const finished = [
    { title: 'Careless People', author: 'Sarah Wynn-Williams', cover: 'careless-people' },
    { title: 'The Will of the Many', author: 'James Islington', cover: 'will-of-the-many' },
    { title: 'The Strength of the Few', author: 'James Islington', cover: 'strength-of-the-few' },

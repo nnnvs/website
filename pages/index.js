@@ -23,8 +23,8 @@ export default function Home() {
             <div>
                <h1>Hi, I’m Nikhil.</h1>
                <p>
-                  I’m a <Link href="/about">machine learning engineer</Link> in New York. Outside
-                  work, I enjoy photography and astronomy.
+                  I’m a machine learning engineer in New York. Outside work, I enjoy photography
+                  and astronomy.
                </p>
                <Socials />
             </div>

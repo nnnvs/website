@@ -470,4 +470,9 @@ export const unfinished = [
       author: 'Viktor E. Frankl',
       cover: 'mans-search-for-meaning',
    },
+   {
+      title: 'Born to Run: A Hidden Tribe, Superathletes, and the Greatest Race the World Has Never Seen',
+      author: 'Christopher McDougall',
+      cover: 'born-to-run',
+   },
 ];

@@ -323,6 +323,11 @@ export const finished = [
    },
    { title: 'The Tale of Peter Rabbit', author: 'Beatrix Potter', cover: 'the-tale-of-peter-rabbit' },
    {
+      title: 'The Secrets of Droon #18: Search for the Dragon Ship',
+      author: 'Tony Abbott',
+      cover: 'search-for-the-dragon-ship',
+   },
+   {
       title: 'The Secret of the Unicorn',
       author: 'Hergé',
       cover: 'secret-of-the-unicorn',

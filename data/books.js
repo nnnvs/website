@@ -25,6 +25,7 @@ export const finished = [
    { title: 'Project Hail Mary', author: 'Andy Weir', cover: 'project-hail-mary' },
    { title: 'Haikyu!!', author: 'Haruichi Furudate', cover: 'haikyu', alias: 'Haikyuu' },
    { title: 'One Piece', author: 'Eiichiro Oda', cover: 'one-piece', alias: 'Romance Dawn' },
+   { title: 'Acts of God', author: 'Kanan Gill', cover: 'acts-of-god' },
    { title: 'The Psychology of Money', author: 'Morgan Housel', cover: 'psychology-of-money' },
    { title: 'Mindset', author: 'Carol S. Dweck', cover: 'mindset' },
    {
@@ -70,7 +71,6 @@ export const finished = [
       cover: '2-states',
       alias: 'Two States',
    },
-   { title: 'Acts of God', author: 'Kanan Gill', cover: 'acts-of-god' },
    {
       title: 'The Perks of Being a Wallflower',
       author: 'Stephen Chbosky',

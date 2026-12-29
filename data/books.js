@@ -471,8 +471,9 @@ export const unfinished = [
       cover: 'mans-search-for-meaning',
    },
    {
-      title: 'Born to Run: A Hidden Tribe, Superathletes, and the Greatest Race the World Has Never Seen',
+      title: 'Born to Run',
       author: 'Christopher McDougall',
       cover: 'born-to-run',
+      alias: 'A Hidden Tribe, Superathletes, and the Greatest Race the World Has Never Seen',
    },
 ];

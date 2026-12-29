@@ -476,4 +476,5 @@ export const unfinished = [
       cover: 'born-to-run',
       alias: 'A Hidden Tribe, Superathletes, and the Greatest Race the World Has Never Seen',
    },
+   { title: 'Sacred Games', author: 'Vikram Chandra', cover: 'sacred-games' },
 ];

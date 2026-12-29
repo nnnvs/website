@@ -13,17 +13,19 @@ const db = new DatabaseSync(path, { readOnly: true });
 const progress = {};
 let matched = 0;
 try {
-   // Some personal documents append the author in parentheses. Skip ambiguous editions.
+   // Personal documents can use "Author - Title" and append details in parentheses.
    const positions = db.prepare(`
       SELECT ZRAWCURRENTPOSITION AS position, ZRAWMAXPOSITION AS total
       FROM ZBOOK WHERE lower(ZDISPLAYTITLE) = lower(:title)
          OR instr(lower(ZDISPLAYTITLE), lower(:title) || ' (') = 1
+         OR lower(ZDISPLAYTITLE) = lower(:authorTitle)
+         OR instr(lower(ZDISPLAYTITLE), lower(:authorTitle) || ' (') = 1
    `);
-   for (const { title, cover } of reading) {
+   for (const { title, author, cover } of reading) {
       // An incomplete sync should not clear a published marker or restore a book off the shelf.
       const last = previous[cover];
       if (Number.isInteger(last) && last >= 0 && last <= 100) progress[cover] = last;
-      const matches = positions.all({ title });
+      const matches = positions.all({ title, authorTitle: `${author} - ${title}` });
       if (matches.length !== 1) {
          console.warn(`Skipping ${title} (${matches.length} matches)`);
          continue;

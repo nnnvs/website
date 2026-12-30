@@ -1,5 +1,6 @@
 // Covers live in public/books. The order here is the order on the shelf.
 export const reading = [
+   { title: 'Convergence of Fates', author: 'Gladiusx', cover: 'convergence-of-fates' },
    { title: 'Heart Lamp', author: 'Banu Mushtaq', cover: 'heart-lamp' },
    {
       title: 'Ikigai',

@@ -8,6 +8,7 @@ The daily Codex task **Sync Kindle progress** reads the Mac Kindle app’s local
 It works in a separate checkout and publishes only changes to `data/reading-progress.json`.
 Only Currently reading cover slugs and rounded percentages appear in the snapshot.
 Missing or ambiguous positions retain the last known percentage while the book stays on the shelf.
+Sync only advances progress so a stale Mac marker cannot undo a manual update from another device.
 
 For a manual refresh, sync Kindle on the Mac and run `npm run kindle:sync` with Node 22.13 or newer.
 Review the JSON before publishing. Phone progress appears once Kindle syncs it to the Mac.

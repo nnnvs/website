@@ -35,7 +35,8 @@ try {
          console.warn(`No usable position for ${title}`);
          continue;
       }
-      progress[cover] = Math.round(100 * position / total);
+      // The Mac may lag behind a reading position reported from another device.
+      progress[cover] = Math.max(progress[cover] ?? 0, Math.round(100 * position / total));
       matched++;
    }
 } finally {
